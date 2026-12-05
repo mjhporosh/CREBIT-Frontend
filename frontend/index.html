@@ -3231,32 +3231,7 @@ header #crebit-auth-navbar {
  color:white!important;
 }
 </style>
-<script id="crebit-restore-account-script">
-(function(){
- function restore(){
-  const nav=document.querySelector('header nav');
-  if(!nav || document.getElementById('crebit-auth-navbar')) return;
 
-  const bar=document.createElement('div');
-  bar.id='crebit-auth-navbar';
-
-  const login=document.createElement('a');
-  login.href='#login';
-  login.textContent='Log In';
-
-  const register=document.createElement('a');
-  register.href='#register';
-  register.textContent='Create Account';
-
-  bar.append(login,register);
-  nav.appendChild(bar);
- }
- if(document.readyState==='loading')
-  document.addEventListener('DOMContentLoaded',restore);
- else restore();
- setTimeout(restore,700);
-})();
-</script>
 
 
 <style id="crebit-nav-hover-final">
