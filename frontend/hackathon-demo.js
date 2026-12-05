@@ -20,8 +20,9 @@ function addUI(){
  '<section class="crebit-role-view" data-role-view="officer"><div class="crebit-kpis"><article><small>Pending</small><b id="o-pending">0</b></article><article><small>Reviewed</small><b id="o-reviewed">0</b></article><article><small>Decision model</small><b>Human-led</b></article></div><div class="crebit-box"><h3>Officer review queue</h3><p>Review submitted sample context and update the demo status. This does not approve or reject a real loan.</p><div id="o-queue"></div></div></section>'+
  '<section class="crebit-role-view" data-role-view="admin"><div class="crebit-kpis"><article><small>Total applications</small><b id="a-total">0</b></article><article><small>Pending</small><b id="a-pending">0</b></article><article><small>Reviewed</small><b id="a-reviewed">0</b></article></div><div class="crebit-box"><h3>Operations analytics</h3><div id="a-breakdown"></div><h3>Recent activity</h3><div id="a-events"></div></div></section>'+
  '<p class="crebit-privacy">Privacy: demo profiles, applications and sample transactions are stored in localStorage on this device only. Passwords are never stored. Do not enter real NID, banking, wallet or personal information.</p>';
- host.insertBefore(el,host.firstChild);
- // Header toolbar is nested in the workspace section-head in the HTML.
+ var pageHeader=host.querySelector(':scope > .section-head');
+ if(pageHeader&&pageHeader.nextSibling)host.insertBefore(el,pageHeader.nextSibling);else host.insertBefore(el,host.firstChild);
+ // Keep the workspace intro above the interactive demo console.
 }
 function render(){
  var el=$('#crebit-demo-console');if(!el)return;
