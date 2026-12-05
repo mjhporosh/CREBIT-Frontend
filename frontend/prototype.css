@@ -1,0 +1,428 @@
+:root{
+ --page:#edf7e9;--surface:#e3f1df;--soft:#d3e8ce;--text:#173c29;
+ --muted:#52715d;--border:#bcd9c4;--accent:#25804a;--field:#f1f9ed;
+}
+html[data-theme="dark"]{
+ --page:#101a38;--surface:#1b2a50;--soft:#293960;--text:#edf0ff;
+ --muted:#c0c9e7;--border:#465782;--accent:#8299f5;--field:#202f50;
+ color-scheme:dark;
+}
+#financial-workspace{background:var(--page);color:var(--text);padding:70px 0}
+#financial-workspace *{box-sizing:border-box}
+#financial-workspace .workspace-card{
+ background:var(--surface);color:var(--text);border:1px solid var(--border);
+ border-radius:18px;padding:22px;min-width:0;
+}
+#financial-workspace .workspace-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px
+}
+#financial-workspace .workspace-grid.three{
+ grid-template-columns:repeat(3,minmax(0,1fr))
+}
+#financial-workspace h2,#financial-workspace h3,
+#financial-workspace h4{color:var(--text)}
+#financial-workspace p,#financial-workspace small{
+ color:var(--muted);line-height:1.7
+}
+#financial-workspace .workspace-input{
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid var(--border);background:var(--field);
+ color:var(--text);margin:6px 0 14px;font:inherit
+}
+#financial-workspace label{display:block;font-size:13px;font-weight:700}
+#financial-workspace .workspace-btn{
+ border:0;border-radius:10px;background:var(--accent);
+ color:#fff;padding:11px 16px;font-weight:700;cursor:pointer
+}
+#financial-workspace .workspace-btn.secondary{
+ background:var(--soft);color:var(--text);border:1px solid var(--border)
+}
+#financial-workspace .workspace-tabs{
+ display:flex;flex-wrap:wrap;gap:8px;margin:22px 0
+}
+#financial-workspace .workspace-tabs button{
+ padding:10px 15px;border-radius:10px;border:1px solid var(--border);
+ background:var(--surface);color:var(--text);cursor:pointer
+}
+#financial-workspace .workspace-tabs button.active{
+ background:var(--accent);color:#fff
+}
+#financial-workspace .workspace-panel{display:none}
+#financial-workspace .workspace-panel.active{display:block}
+#financial-workspace .workspace-result{
+ margin-top:14px;padding:15px;border-radius:12px;
+ background:var(--soft);border:1px solid var(--border);
+ color:var(--text);line-height:1.7
+}
+#financial-workspace .wallet{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--text);border-radius:14px;padding:16px;cursor:pointer;text-align:left
+}
+#financial-workspace .wallet.active{outline:2px solid var(--accent)}
+#financial-workspace .score-number{
+ font-size:48px;font-weight:800;color:var(--accent)
+}
+#financial-workspace .feature-label{
+ font-size:11px;font-weight:800;letter-spacing:.08em;
+ text-transform:uppercase;color:var(--accent)
+}
+#financial-workspace table{width:100%;border-collapse:collapse;font-size:13px}
+#financial-workspace th,#financial-workspace td{
+ padding:11px;text-align:left;border-bottom:1px solid var(--border)
+}
+#financial-workspace .workspace-notice{
+ background:var(--soft);border:1px solid var(--border);
+ border-radius:12px;padding:14px;margin-top:18px
+}
+#financial-workspace .workspace-hidden{display:none!important}
+@media(max-width:700px){
+ #financial-workspace{padding:45px 0}
+ #financial-workspace .workspace-grid,
+ #financial-workspace .workspace-grid.three{grid-template-columns:1fr}
+ #financial-workspace .workspace-card{padding:16px}
+ #financial-workspace .workspace-tabs{display:grid;grid-template-columns:1fr 1fr}
+ #financial-workspace table{font-size:11px}
+}
+
+
+/* Workspace accessibility and consistent indigo night mode. */
+#financial-workspace .workspace-card,
+#financial-workspace .wallet,
+#financial-workspace .workspace-tabs button {
+  transition:background .25s ease,border-color .25s ease,transform .2s ease;
+}
+#financial-workspace .wallet:hover,
+#financial-workspace .workspace-tabs button:hover {
+  transform:translateY(-2px);
+}
+#financial-workspace .workspace-btn:focus-visible,
+#financial-workspace .wallet:focus-visible,
+#financial-workspace .workspace-tabs button:focus-visible,
+#financial-workspace input:focus-visible,
+#financial-workspace select:focus-visible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+html[data-theme="dark"] #financial-workspace {
+  background:#101a38;
+  color:#edf0ff;
+}
+html[data-theme="dark"] #financial-workspace .workspace-card,
+html[data-theme="dark"] #financial-workspace .wallet,
+html[data-theme="dark"] #financial-workspace .workspace-tabs button {
+  background:#1b2a50;
+  color:#edf0ff;
+  border-color:#465782;
+}
+html[data-theme="dark"] #financial-workspace .workspace-result,
+html[data-theme="dark"] #financial-workspace .workspace-notice {
+  background:#293960;
+  color:#edf0ff;
+  border-color:#465782;
+}
+html[data-theme="dark"] #financial-workspace .workspace-input {
+  background:#202f50;
+  color:#edf0ff;
+  border-color:#52638b;
+}
+html[data-theme="dark"] #financial-workspace .workspace-input::placeholder {
+  color:#c0c9e7;
+}
+html[data-theme="dark"] #financial-workspace .workspace-btn {
+  background:#647de0;color:#fff;
+}
+html[data-theme="dark"] #financial-workspace .workspace-btn.secondary {
+  background:#293960;color:#edf0ff;border-color:#52638b;
+}
+html[data-theme="dark"] #financial-workspace .workspace-tabs button.active {
+  background:#647de0;color:#fff;
+}
+#financial-workspace .workspace-card h3,
+#financial-workspace .workspace-card h4 {overflow-wrap:anywhere}
+#financial-workspace table {min-width:520px}
+
+/* MFS brand logos */
+#financial-workspace .mfs-brand-logo {
+  display:block;
+  width:76px;
+  height:48px;
+  object-fit:contain;
+  margin:0 auto 10px;
+  border-radius:8px;
+}
+#financial-workspace .mfs-brand-logo.logo-unavailable {
+  display:none;
+}
+#financial-workspace .wallet {
+  text-align:center;
+  min-width:0;
+}
+
+/* MFS logos: keep original logos, remove old brand-colour card styling */
+#financial-workspace .wallet {
+  background: var(--card, transparent) !important;
+  color: inherit !important;
+  border-color: var(--border, rgba(128,128,128,.2)) !important;
+}
+
+#financial-workspace .wallet::before,
+#financial-workspace .wallet::after {
+  background: transparent !important;
+}
+
+#financial-workspace .wallet .mfs-brand-logo {
+  background: transparent !important;
+  object-fit: contain;
+  box-shadow: none !important;
+}
+
+/* MFS logo marks: crop wordmarks and show the symbol area only */
+#financial-workspace .mfs-logo-frame {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 0 auto 10px;
+  background: #fff;
+}
+#financial-workspace .mfs-brand-logo {
+  display: block;
+  width: 175%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  margin: 0;
+}
+#financial-workspace .wallet {
+  text-align: center;
+}
+@media (max-width: 600px) {
+  #financial-workspace .mfs-logo-frame {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* Clean MFS wallet logos: remove decorative colour badges and extra labels */
+#financial-workspace .wallet .mfs-brand-logo {
+  display: block !important;
+  width: 76px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* Remove extra logo captions/badges without hiding wallet names */
+#financial-workspace .wallet .mfs-brand-logo + small,
+#financial-workspace .wallet .mfs-brand-logo + .badge,
+#financial-workspace .wallet .mfs-brand-logo + .tag {
+  display: none !important;
+}
+
+/* MFS selector: icon-only buttons */
+#financial-workspace .wallet {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 82px !important;
+  padding: 14px !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+
+#financial-workspace .wallet .mfs-brand-logo {
+  display: block !important;
+  width: 76px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* ===== CREBIT UNIFIED THEME OVERRIDE ===== */
+
+/* LIGHT MODE — NATURAL GREEN */
+html[data-theme="light"],
+html:not([data-theme="dark"]) {
+  color-scheme: light;
+  --page: #f1f7f1 !important;
+  --surface: #ffffff !important;
+  --surface-soft: #e5f0e6 !important;
+  --text: #183426 !important;
+  --subtext: #607568 !important;
+  --border: #d3e3d5 !important;
+  --header-bg: rgba(245, 250, 245, .96) !important;
+  --field-bg: #ffffff !important;
+
+  --accent: #28734c !important;
+  --accent-strong: #195c3a !important;
+  --accent-soft: #dcefe1 !important;
+
+  --green: #28734c !important;
+  --greenbg: #e0f1e4 !important;
+
+  --rose: #28734c !important;
+  --rose-deep: #195c3a !important;
+  --rose2: #dcefe1 !important;
+
+  --shadow: 0 14px 40px rgba(30, 75, 48, .09) !important;
+}
+
+html[data-theme="light"] body,
+html:not([data-theme="dark"]) body {
+  background-color: var(--page) !important;
+  color: var(--text) !important;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .proof-card,
+html[data-theme="light"] .preview,
+html[data-theme="light"] .dash,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .stat,
+html[data-theme="light"] .mini,
+html[data-theme="light"] .step,
+html[data-theme="light"] .validation-card,
+html[data-theme="light"] .architecture-card,
+html[data-theme="light"] .cc-card {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="light"] .btn,
+html[data-theme="light"] .logo,
+html[data-theme="light"] .bd-ribbon-mark {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="light"] .accent,
+html[data-theme="light"] .kicker,
+html[data-theme="light"] .score,
+html[data-theme="light"] .text-link {
+  color: var(--accent) !important;
+}
+
+/* DARK MODE — INDIGO NIGHT */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #10152b !important;
+  --surface: #1b2340 !important;
+  --surface-soft: #242e50 !important;
+  --text: #f1f3ff !important;
+  --subtext: #b9c2df !important;
+  --border: #394568 !important;
+  --header-bg: rgba(16, 21, 43, .97) !important;
+  --field-bg: #242e50 !important;
+
+  --accent: #a5b4fc !important;
+  --accent-strong: #c2cbff !important;
+  --accent-soft: #303b68 !important;
+
+  --green: #8ed9b2 !important;
+  --greenbg: #203e3b !important;
+
+  --rose: #a5b4fc !important;
+  --rose-deep: #c2cbff !important;
+  --rose2: #303b68 !important;
+
+  --shadow: 0 16px 45px rgba(0, 0, 0, .28) !important;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--page) !important;
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .proof-card,
+html[data-theme="dark"] .preview,
+html[data-theme="dark"] .dash,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .step,
+html[data-theme="dark"] .faq details,
+html[data-theme="dark"] .validation-card,
+html[data-theme="dark"] .architecture-card,
+html[data-theme="dark"] .cc-card,
+html[data-theme="dark"] .floating {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .workflow,
+html[data-theme="dark"] .section-tint {
+  background: var(--surface-soft) !important;
+}
+
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea {
+  background: var(--field-bg) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] .logo,
+html[data-theme="dark"] .bd-ribbon-mark {
+  background: #5969ad !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .btn.secondary,
+html[data-theme="dark"] .pill {
+  background: var(--surface-soft) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .accent,
+html[data-theme="dark"] .kicker,
+html[data-theme="dark"] .score,
+html[data-theme="dark"] .text-link {
+  color: var(--accent) !important;
+}
+
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .proof-card p,
+html[data-theme="dark"] .step p,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .micro,
+html[data-theme="dark"] .label {
+  color: var(--subtext) !important;
+}
+
+/* Remove remaining pink-themed accent backgrounds */
+html[data-theme="light"] .icon,
+html[data-theme="light"] .eyebrow {
+  background: var(--accent-soft) !important;
+  color: var(--accent-strong) !important;
+}
+
+html[data-theme="dark"] .icon,
+html[data-theme="dark"] .eyebrow {
+  background: var(--accent-soft) !important;
+  color: var(--accent-strong) !important;
+}
+
+/* ===== END UNIFIED THEME ===== */

@@ -1,0 +1,558 @@
+/* CREBIT — Animated Natural Day / Night Theme */
+:root {
+  color-scheme: light;
+  --page:#eaf4e8;
+  --surface:rgba(241,250,237,.97);
+  --soft:#dcefd7;
+  --text:#203b2b;
+  --muted:#5c725f;
+  --line:#cbdcc8;
+  --accent:#34764b;
+  --accent-hover:#245c39;
+  --field:#f3faef;
+}
+
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --page:#111a35;
+  --surface:rgba(25,35,67,.97);
+  --soft:#29385f;
+  --text:#edf0ff;
+  --muted:#bbc5e5;
+  --line:#46547c;
+  --accent:#91a7ff;
+  --accent-hover:#afbdff;
+  --field:#202d50;
+}
+
+html {
+  min-height:100%;
+  background:var(--page);
+  isolation:isolate;
+}
+body {
+  min-height:100vh;
+  background:transparent!important;
+  color:var(--text)!important;
+  position:relative;
+  isolation:isolate;
+}
+
+/* Animated landscape scene */
+#nature-scene {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(180deg,#80c9ed 0%,#d8edee 57%,#e7edc7 100%);
+  transition:background 1.2s ease;
+}
+html[data-theme="dark"] #nature-scene {
+  background:linear-gradient(180deg,#091629 0%,#182c40 55%,#263e3b 100%);
+}
+#nature-scene .sun,
+#nature-scene .moon {
+  position:absolute;
+  width:clamp(55px,8vw,105px);
+  height:clamp(55px,8vw,105px);
+  border-radius:50%;
+  top:12%;
+  right:14%;
+}
+#nature-scene .sun {
+  background:radial-gradient(circle at 35% 35%,#fff8c9,#ffd35c 65%,#f4a83e);
+  box-shadow:0 0 35px 12px #ffe59b88,0 0 100px 35px #ffe59b55;
+  animation:sunGlow 5s ease-in-out infinite alternate;
+}
+#nature-scene .moon {
+  display:none;
+  background:radial-gradient(circle at 35% 35%,#fff,#dce8ff 68%,#a9c4ed);
+  box-shadow:0 0 35px 12px #c9dcff66,0 0 90px 25px #9bb9f044;
+}
+html[data-theme="dark"] #nature-scene .sun {display:none}
+html[data-theme="dark"] #nature-scene .moon {
+  display:block;
+  animation:moonGlow 5s ease-in-out infinite alternate;
+}
+#nature-scene .stars {
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 25% 30%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 42% 13%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 57% 25%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 72% 12%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 84% 32%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 92% 17%,#fff 98%,transparent);
+  animation:twinkle 3s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] #nature-scene .stars {opacity:.9}
+#nature-scene .cloud {
+  position:absolute;
+  width:115px;
+  height:30px;
+  border-radius:40px;
+  background:#ffffffa8;
+  top:24%;
+  left:8%;
+  filter:blur(.4px);
+  animation:cloudDrift 32s linear infinite alternate;
+}
+#nature-scene .cloud:before,
+#nature-scene .cloud:after {
+  content:"";
+  position:absolute;
+  bottom:8px;
+  border-radius:50%;
+  background:inherit;
+}
+#nature-scene .cloud:before {width:48px;height:48px;left:17px}
+#nature-scene .cloud:after {width:36px;height:36px;right:17px}
+#nature-scene .cloud.two {
+  top:37%;
+  left:58%;
+  transform:scale(.7);
+  opacity:.7;
+  animation-duration:43s;
+}
+html[data-theme="dark"] #nature-scene .cloud {opacity:.08}
+
+#nature-scene svg {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:55%;
+  min-height:260px;
+}
+#nature-scene .far-hill {fill:#a8c98c}
+#nature-scene .near-hill {fill:#6f9c65}
+#nature-scene .ground {fill:#477c4b}
+#nature-scene .tree {fill:#315e3b}
+#nature-scene .trunk {fill:#73563c}
+#nature-scene .animal {fill:#263b2b}
+html[data-theme="dark"] #nature-scene .far-hill {fill:#334d58}
+html[data-theme="dark"] #nature-scene .near-hill {fill:#263f43}
+html[data-theme="dark"] #nature-scene .ground {fill:#1c3533}
+html[data-theme="dark"] #nature-scene .tree {fill:#102c2b}
+html[data-theme="dark"] #nature-scene .trunk {fill:#293a38}
+html[data-theme="dark"] #nature-scene .animal {fill:#091b1c}
+#nature-scene .tree-sway {
+  transform-box:fill-box;
+  transform-origin:bottom center;
+  animation:treeSway 5s ease-in-out infinite alternate;
+}
+#nature-scene .tree-sway.delay {animation-delay:-2.5s}
+#nature-scene .animal-group {
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  animation:animalMove 4s ease-in-out infinite;
+}
+html[data-theme="dark"] #nature-scene .day-only {display:none}
+html[data-theme="light"] #nature-scene .night-only {display:none}
+
+body > :not(#nature-scene) {
+  position:relative;
+  z-index:1;
+}
+
+/* Whole interface palette */
+header,.pill,.btn.secondary,.nav-toggle {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+.logo,.btn:not(.secondary),.side button.active,.side button:hover {
+  background:var(--accent)!important;
+  color:#fff!important;
+}
+.btn:hover {background:var(--accent-hover)!important}
+.eyebrow,.icon,.avatar,.metric-icon,.proof-icon {
+  background:var(--soft)!important;
+  color:var(--accent)!important;
+}
+.accent,.kicker,.num,.text-link,.architecture-arrow,
+.proof-label,.navlinks a:hover {color:var(--accent)!important}
+.card,.step,.dash,.panel,.stat,.mini,.preview,.floating,
+.proof-card,.metric,.faq details,.validation-card,
+.architecture-card,.roadmap-item,.completion-card,
+.profile-chip,.status-card {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+.workflow,.section-tint,.model-band,.next-step {
+  background:var(--soft)!important;
+  border-color:var(--line)!important;
+}
+.side,.impact {
+  background:#244632!important;
+  color:#f3f8ef!important;
+}
+.side button {color:#e0eee0!important}
+.impact .section-head p,.impact-box p {color:#d6e5d5!important}
+.impact-box {border-color:#58745d!important}
+.impact-box strong {color:#c5e5a9!important}
+.field input,.field select,.field textarea {
+  background:var(--field)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+.field input::placeholder,.field textarea::placeholder {color:var(--muted)!important}
+.progress,.bar {background:var(--soft)!important}
+.progress span,.bar i {background:linear-gradient(90deg,#4d965d,#a5c987)!important}
+footer {background:var(--surface)!important;color:var(--text)!important}
+.toast {background:#244632!important;color:white!important}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .impact {background:#102522!important}
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .success {
+  background:#244638!important;color:#b9e6c7!important
+}
+html[data-theme="dark"] .status,
+html[data-theme="dark"] .status-pill {
+  background:#4a4028!important;color:#f2dca5!important
+}
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .metric-note {
+  background:#403a29!important;color:#f1dfb1!important;border-color:#655a3c!important
+}
+html[data-theme="dark"] .readiness-card {
+  background:linear-gradient(130deg,#1a302d,#29463d)!important
+}
+html[data-theme="dark"] .readiness-ring:before {background:#203a34!important}
+html[data-theme="dark"] .readiness-ring {background:conic-gradient(#9bc99b 0 72%,#ffffff22 72% 100%)!important}
+html[data-theme="dark"] .impact-box strong {color:#c5e5a9!important}
+
+@keyframes sunGlow {to{transform:scale(1.06);filter:brightness(1.08)}}
+@keyframes moonGlow {to{box-shadow:0 0 48px 17px #c9dcff88,0 0 110px 35px #9bb9f066}}
+@keyframes twinkle {to{opacity:.55}}
+@keyframes cloudDrift {to{translate:90px 0}}
+@keyframes treeSway {to{rotate:1.4deg}}
+@keyframes animalMove {50%{translate:5px 0}}
+
+/* Respect reduced-motion preferences */
+@media(prefers-reduced-motion:reduce) {
+  #nature-scene *,#nature-scene *:before,#nature-scene *:after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+@media(max-width:620px) {
+  #nature-scene svg {height:42%;min-height:190px}
+  #nature-scene .sun,#nature-scene .moon {top:10%;right:9%}
+}
+
+
+/* Final theme harmonisation: botanical green by day, indigo by night. */
+html[data-theme="light"] #nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(255,255,220,.55),transparent 28%),
+    linear-gradient(180deg,#75b9df 0%,#c6e4e4 48%,#e2edc8 100%);
+}
+html[data-theme="dark"] #nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(100,119,190,.15),transparent 30%),
+    linear-gradient(180deg,#090f29 0%,#17264b 54%,#26365a 100%);
+}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .impact {
+  background:#182448!important;
+  color:#edf0ff!important;
+}
+html[data-theme="dark"] .impact-box {
+  background:#202f55!important;
+  border-color:#485982!important;
+}
+html[data-theme="dark"] .impact-box strong {color:#b9c7ff!important}
+html[data-theme="dark"] .side button {color:#e1e7ff!important}
+html[data-theme="dark"] .side button.active,
+html[data-theme="dark"] .side button:hover {
+  background:#5269b8!important;color:#fff!important;
+}
+html[data-theme="dark"] .toast {
+  background:#26365f!important;color:#fff!important;
+}
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .success {
+  background:#26365d!important;color:#d4dcff!important;
+}
+html[data-theme="dark"] .status,
+html[data-theme="dark"] .status-pill {
+  background:#45416a!important;color:#f0eaff!important;
+}
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .metric-note {
+  background:#343452!important;color:#e6e7ff!important;border-color:#55577e!important;
+}
+html[data-theme="dark"] .readiness-card {
+  background:linear-gradient(130deg,#1b2850,#293b68)!important;
+}
+html[data-theme="dark"] .readiness-ring:before {background:#202f58!important}
+html[data-theme="dark"] .readiness-ring {
+  background:conic-gradient(#a9b8ff 0 72%,#ffffff22 72% 100%)!important;
+}
+#nature-scene svg {
+  filter:drop-shadow(0 -8px 18px rgba(30,65,42,.08));
+}
+#nature-scene .far-hill {fill:#b3d29a}
+#nature-scene .near-hill {fill:#7ba66d}
+#nature-scene .ground {fill:#4e854f}
+#nature-scene .tree {fill:#285c38}
+#nature-scene .trunk {fill:#79583d}
+html[data-theme="dark"] #nature-scene .far-hill {fill:#394c78}
+html[data-theme="dark"] #nature-scene .near-hill {fill:#293d62}
+html[data-theme="dark"] #nature-scene .ground {fill:#1c3550}
+html[data-theme="dark"] #nature-scene .tree {fill:#142b3b}
+html[data-theme="dark"] #nature-scene .trunk {fill:#35405b}
+html[data-theme="dark"] #nature-scene .animal {fill:#0b1729}
+
+@media (max-width:620px) {
+  #nature-scene .cloud {transform:scale(.72);transform-origin:left top}
+  #nature-scene svg {opacity:.94}
+}
+
+/* CREBIT customer readiness — final light/dark palette */
+html[data-theme="light"] .readiness-card {
+  background: linear-gradient(130deg,#e5f2e9,#cfe6d7) !important;
+  color: #173f2d !important;
+}
+html[data-theme="light"] .readiness-copy span {color:#426b53!important}
+html[data-theme="light"] .readiness-copy p {color:#42634f!important}
+html[data-theme="light"] .readiness-ring {
+  background:conic-gradient(#27875a 0 72%,#b9d8c4 72% 100%)!important;
+}
+html[data-theme="light"] .readiness-ring:before {background:#edf7f0!important}
+html[data-theme="light"] .readiness-ring b {color:#174b35!important}
+
+html[data-theme="dark"] .readiness-card {
+  background:linear-gradient(130deg,#1a302d,#29463d)!important;
+  color:#effaf2!important;
+}
+html[data-theme="dark"] .readiness-copy span {color:#c4e3cf!important}
+html[data-theme="dark"] .readiness-copy p {color:#d5e9dc!important}
+html[data-theme="dark"] .readiness-ring {
+  background:conic-gradient(#9bc99b 0 72%,#ffffff22 72% 100%)!important;
+}
+html[data-theme="dark"] .readiness-ring:before {background:#203a34!important}
+html[data-theme="dark"] .readiness-ring b {color:#f3fff5!important}
+
+/* CREBIT customer readiness — final light/dark palette */
+html[data-theme="light"] .readiness-card {
+  background: linear-gradient(130deg,#e5f2e9,#cfe6d7) !important;
+  color: #173f2d !important;
+}
+html[data-theme="light"] .readiness-copy span {color:#426b53!important}
+html[data-theme="light"] .readiness-copy p {color:#42634f!important}
+html[data-theme="light"] .readiness-ring {
+  background:conic-gradient(#27875a 0 72%,#b9d8c4 72% 100%)!important;
+}
+html[data-theme="light"] .readiness-ring:before {background:#edf7f0!important}
+html[data-theme="light"] .readiness-ring b {color:#174b35!important}
+
+html[data-theme="dark"] .readiness-card {
+  background:linear-gradient(130deg,#1a302d,#29463d)!important;
+  color:#effaf2!important;
+}
+html[data-theme="dark"] .readiness-copy span {color:#c4e3cf!important}
+html[data-theme="dark"] .readiness-copy p {color:#d5e9dc!important}
+html[data-theme="dark"] .readiness-ring {
+  background:conic-gradient(#9bc99b 0 72%,#ffffff22 72% 100%)!important;
+}
+html[data-theme="dark"] .readiness-ring:before {background:#203a34!important}
+html[data-theme="dark"] .readiness-ring b {color:#f3fff5!important}
+
+/* CREBIT — Consistent card spacing and layout */
+:root {
+  --crebit-card-gap: 22px;
+  --crebit-card-padding: 24px;
+}
+
+/* Keep cards separated inside common grids */
+.grid,
+.cards,
+.card-grid,
+.features-grid,
+.steps-grid,
+.metrics-grid,
+.proof-grid,
+.architecture-grid,
+.roadmap-grid,
+.validation-grid,
+.completion-grid {
+  gap: var(--crebit-card-gap) !important;
+}
+
+/* Individual cards */
+.card,
+.step,
+.dash,
+.panel,
+.stat,
+.mini,
+.preview,
+.floating,
+.proof-card,
+.metric,
+.validation-card,
+.architecture-card,
+.roadmap-item,
+.completion-card,
+.profile-chip,
+.status-card,
+.faq details {
+  box-sizing: border-box !important;
+  padding: var(--crebit-card-padding) !important;
+  margin: 0 0 18px !important;
+  border-radius: 18px !important;
+  min-width: 0;
+}
+
+/* Card content breathing room */
+.card h3,
+.step h3,
+.proof-card h3,
+.metric h3,
+.architecture-card h3 {
+  margin-top: 0 !important;
+  margin-bottom: 13px !important;
+}
+
+.card p,
+.step p,
+.proof-card p,
+.metric p,
+.architecture-card p {
+  line-height: 1.7 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Workspace cards */
+#financial-workspace .workspace-grid {
+  gap: 22px !important;
+}
+#financial-workspace .workspace-card {
+  padding: 25px !important;
+  margin: 0 0 18px !important;
+}
+
+/* Responsive spacing */
+@media (max-width: 760px) {
+  :root {
+    --crebit-card-gap: 15px;
+    --crebit-card-padding: 17px;
+  }
+  .card,
+  .step,
+  .dash,
+  .panel,
+  .stat,
+  .mini,
+  .preview,
+  .floating,
+  .proof-card,
+  .metric,
+  .validation-card,
+  .architecture-card,
+  .roadmap-item,
+  .completion-card,
+  .profile-chip,
+  .status-card,
+  .faq details {
+    margin-bottom: 14px !important;
+  }
+}
+
+/* CREBIT FINAL GRID SPACING FIX */
+.cards,
+.steps,
+.proof-grid,
+.validation-grid,
+.architecture-grid,
+.roadmap,
+.impact-grid,
+.cc-grid,
+.mini-grid,
+.metric-grid,
+.stats,
+.dash-grid,
+.dashboard-panels,
+.dash-lower,
+#financial-workspace .workspace-grid {
+  display: grid !important;
+  gap: 22px !important;
+  align-items: stretch !important;
+}
+
+/* Consistent card inner spacing */
+.cards > .card,
+.steps > .step,
+.proof-grid > .proof-card,
+.validation-grid > .validation-card,
+.architecture-grid > .architecture-card,
+.roadmap > .roadmap-item,
+.cc-grid > .cc-card,
+.metric-grid > .metric,
+.stats > .stat,
+.mini-grid > .mini,
+.dash-grid > *,
+.dashboard-panels > *,
+.dash-lower > *,
+#financial-workspace .workspace-grid > .workspace-card {
+  min-width: 0 !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* Space between section heading and card grid */
+.section-head {
+  margin-bottom: 32px !important;
+}
+
+/* Dashboard inner cards */
+.dash-grid,
+.dashboard-panels,
+.dash-lower {
+  margin-top: 20px !important;
+}
+
+.metric-grid,
+.stats {
+  margin-top: 18px !important;
+}
+
+/* Mobile */
+@media(max-width:760px) {
+  .cards,
+  .steps,
+  .proof-grid,
+  .validation-grid,
+  .architecture-grid,
+  .roadmap,
+  .impact-grid,
+  .cc-grid,
+  .metric-grid,
+  .stats,
+  .dash-grid,
+  .dashboard-panels,
+  .dash-lower,
+  #financial-workspace .workspace-grid {
+    gap: 15px !important;
+  }
+
+  .cards > .card,
+  .steps > .step,
+  .proof-grid > .proof-card,
+  .validation-grid > .validation-card,
+  .architecture-grid > .architecture-card,
+  .roadmap > .roadmap-item,
+  .cc-grid > .cc-card,
+  .metric-grid > .metric,
+  .stats > .stat {
+    padding: 19px !important;
+  }
+}

@@ -41,15 +41,15 @@ footer{padding:38px 0 28px;border-top:1px solid var(--line)}.foot{display:flex;j
 .dash-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .dash-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
 .dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
-.readiness-card{background:linear-gradient(130deg,#382f34,#514047);color:white;border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:170px;overflow:hidden;position:relative}
+.readiness-card{background:linear-gradient(130deg,#e5f2e9,#cfe6d7);color:#173f2d;border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:170px;overflow:hidden;position:relative}
 .readiness-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-48px;top:-80px;box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
 .readiness-copy{position:relative;z-index:1}
-.readiness-copy span{font-size:11px;color:#dfcfd2;text-transform:uppercase;letter-spacing:.09em}
+.readiness-copy span{font-size:11px;color:#426b53;text-transform:uppercase;letter-spacing:.09em}
 .readiness-copy strong{display:block;font:800 37px Manrope;margin:7px 0 3px}
-.readiness-copy p{font-size:11px;color:#d5c6c9;margin:0;line-height:1.5;max-width:260px}
-.readiness-ring{width:108px;height:108px;flex:0 0 108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e4b9b8 0 72%,rgba(255,255,255,.16) 72% 100%);position:relative;z-index:1}
-.readiness-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#463940}
-.readiness-ring b{position:relative;font:800 23px Manrope;color:#fff}
+.readiness-copy p{font-size:11px;color:#42634f;margin:0;line-height:1.5;max-width:260px}
+.readiness-ring{width:108px;height:108px;flex:0 0 108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#27875a 0 72%,#b9d8c4 72% 100%);position:relative;z-index:1}
+.readiness-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#edf7f0}
+.readiness-ring b{position:relative;font:800 23px Manrope;color:#174b35}
 .completion-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff}
 .completion-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:700}
 .completion-head b{color:var(--green)}
@@ -718,14 +718,934 @@ html[data-theme="dark"] .trust-inner{
 }
 
 </style>
+  <link rel="stylesheet" href="./natural-theme.css">
+<link rel="stylesheet" href="./prototype.css">
+
+<style>
+/* CREBIT FINAL THEME OVERRIDE — NO PINK */
+
+/* LIGHT: natural green */
+:root {
+  --ink:#183b2a !important;
+  --muted:#587060 !important;
+  --rose:#28764a !important;
+  --rose-deep:#205e3c !important;
+  --rose2:#dceedd !important;
+  --cream:#f1f7ed !important;
+  --paper:#ffffff !important;
+  --line:#d1e1d0 !important;
+  --green:#28764a !important;
+  --greenbg:#e2f1e3 !important;
+  --page:#eaf4e8 !important;
+  --surface:#f8fcf6 !important;
+  --surface-soft:#e0eddd !important;
+  --text:#183b2a !important;
+  --subtext:#587060 !important;
+  --border:#cbdcc8 !important;
+  --field-bg:#f6fbf3 !important;
+  --header-bg:rgba(248,252,246,.96) !important;
+  --accent:#28764a !important;
+  --accent-strong:#205e3c !important;
+  --accent-soft:#dceedd !important;
+  --hero-bg:linear-gradient(145deg,#dceedd,#f5faf1) !important;
+}
+
+html[data-theme="light"] body,
+html[data-theme="light"] header {
+  background-color:var(--page) !important;
+  color:var(--text) !important;
+}
+
+html[data-theme="light"] .hero-visual {
+  background:linear-gradient(145deg,#dceedd,#f5faf1) !important;
+}
+html[data-theme="light"] .orb {
+  background:#9bc99b !important;
+}
+html[data-theme="light"] .workflow,
+html[data-theme="light"] .section-tint,
+html[data-theme="light"] .model-band,
+html[data-theme="light"] .next-step {
+  background:#e0eddd !important;
+  border-color:#cbdcc8 !important;
+}
+html[data-theme="light"] .side,
+html[data-theme="light"] .impact {
+  background:#244b35 !important;
+  color:#f4faf2 !important;
+}
+html[data-theme="light"] .impact-box {
+  background:rgba(255,255,255,.08) !important;
+  border-color:#63836b !important;
+}
+html[data-theme="light"] .impact-box strong {
+  color:#c8edb9 !important;
+}
+html[data-theme="light"] .cta {
+  background:linear-gradient(120deg,#dceedd,#f2f8ed) !important;
+  border-color:#cbdcc8 !important;
+}
+html[data-theme="light"] .preview,
+html[data-theme="light"] .card,
+html[data-theme="light"] .dash,
+html[data-theme="light"] .panel,
+html[data-theme="light"] .stat,
+html[data-theme="light"] .mini,
+html[data-theme="light"] .step,
+html[data-theme="light"] .proof-card,
+html[data-theme="light"] .metric,
+html[data-theme="light"] .faq details {
+  background:#f8fcf6 !important;
+  color:#183b2a !important;
+  border-color:#cbdcc8 !important;
+}
+
+/* Remove legacy pink from buttons, labels, progress and highlights */
+.btn:not(.secondary),
+.logo,
+.eyebrow,
+.icon,
+.proof-icon,
+.accent,
+.kicker,
+.num,
+.text-link,
+.score,
+.progress span,
+.bar i {
+  background-color:var(--accent) !important;
+  color:#fff !important;
+}
+.accent,.kicker,.num,.text-link {
+  background:transparent !important;
+  color:var(--accent) !important;
+}
+.score {
+  background:transparent !important;
+  color:var(--accent) !important;
+}
+.progress span,.bar i {
+  background:linear-gradient(90deg,#28764a,#8fbd79) !important;
+}
+.eyebrow,.icon,.proof-icon {
+  background:var(--accent-soft) !important;
+  color:var(--accent-strong) !important;
+}
+.btn:hover {background:var(--accent-strong) !important}
+.navlinks a:hover {color:var(--accent) !important}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--accent) !important;
+}
+
+/* DARK: indigo / navy */
+html[data-theme="dark"] {
+  color-scheme:dark !important;
+  --ink:#edf2ff !important;
+  --muted:#bdc8e2 !important;
+  --rose:#a9b9ff !important;
+  --rose-deep:#c2ceff !important;
+  --rose2:#29385e !important;
+  --cream:#10182d !important;
+  --paper:#192541 !important;
+  --line:#3b4b70 !important;
+  --green:#91d5ad !important;
+  --greenbg:#203e36 !important;
+  --page:#10182d !important;
+  --surface:#192541 !important;
+  --surface-soft:#202f4d !important;
+  --text:#edf2ff !important;
+  --subtext:#bdc8e2 !important;
+  --border:#3b4b70 !important;
+  --field-bg:#202f4d !important;
+  --header-bg:rgba(16,24,45,.97) !important;
+  --accent:#a9b9ff !important;
+  --accent-strong:#c4ceff !important;
+  --accent-soft:#29385e !important;
+  --hero-bg:linear-gradient(145deg,#202f4d,#292b4d) !important;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] header {
+  background-color:#10182d !important;
+  color:#edf2ff !important;
+}
+html[data-theme="dark"] .hero-visual {
+  background:linear-gradient(145deg,#202f4d,#292b4d) !important;
+}
+html[data-theme="dark"] .orb {
+  background:#6677bd !important;
+}
+html[data-theme="dark"] .workflow,
+html[data-theme="dark"] .section-tint,
+html[data-theme="dark"] .model-band,
+html[data-theme="dark"] .next-step {
+  background:#202f4d !important;
+  border-color:#3b4b70 !important;
+}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .impact {
+  background:#182448 !important;
+  color:#edf2ff !important;
+}
+html[data-theme="dark"] .impact-box {
+  background:#202f55 !important;
+  color:#edf2ff !important;
+  border-color:#485982 !important;
+}
+html[data-theme="dark"] .impact-box strong {
+  color:#c4ceff !important;
+}
+html[data-theme="dark"] .cta {
+  background:linear-gradient(120deg,#202f4d,#292b4d) !important;
+  border-color:#3b4b70 !important;
+}
+html[data-theme="dark"] .preview,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dash,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .step,
+html[data-theme="dark"] .proof-card,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .faq details,
+html[data-theme="dark"] .validation-card,
+html[data-theme="dark"] .architecture-card,
+html[data-theme="dark"] .roadmap-item,
+html[data-theme="dark"] .completion-card,
+html[data-theme="dark"] .profile-chip,
+html[data-theme="dark"] .status-card {
+  background:#192541 !important;
+  color:#edf2ff !important;
+  border-color:#3b4b70 !important;
+  box-shadow:0 12px 35px rgba(0,0,0,.18) !important;
+}
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .stat {
+  background:#202f4d !important;
+}
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea {
+  background:#202f4d !important;
+  color:#edf2ff !important;
+  border-color:#465982 !important;
+}
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder {
+  color:#bdc8e2 !important;
+}
+html[data-theme="dark"] .btn:not(.secondary),
+html[data-theme="dark"] .logo {
+  background:#596fc0 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .btn:hover {
+  background:#7186d5 !important;
+}
+html[data-theme="dark"] .btn.secondary,
+html[data-theme="dark"] .pill {
+  background:#202f4d !important;
+  color:#edf2ff !important;
+  border-color:#465982 !important;
+}
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .icon,
+html[data-theme="dark"] .proof-icon {
+  background:#29385e !important;
+  color:#c4ceff !important;
+}
+html[data-theme="dark"] .accent,
+html[data-theme="dark"] .kicker,
+html[data-theme="dark"] .num,
+html[data-theme="dark"] .text-link {
+  background:transparent !important;
+  color:#a9b9ff !important;
+}
+html[data-theme="dark"] .score {
+  background:transparent !important;
+  color:#a9b9ff !important;
+}
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .bar {
+  background:#354563 !important;
+}
+html[data-theme="dark"] .progress span,
+html[data-theme="dark"] .bar i {
+  background:linear-gradient(90deg,#7186d5,#a9b9ff) !important;
+}
+html[data-theme="dark"] .side button {
+  color:#d5def5 !important;
+}
+html[data-theme="dark"] .side button.active,
+html[data-theme="dark"] .side button:hover {
+  background:#5269b8 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] footer {
+  background:#0c1427 !important;
+  color:#edf2ff !important;
+}
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .success {
+  background:#203e36 !important;
+  color:#a9e2bd !important;
+  border-color:#3d6858 !important;
+}
+html[data-theme="dark"] .toast {
+  background:#29385e !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .metric-note {
+  background:#3c3528 !important;
+  color:#f1dfb1 !important;
+  border-color:#655a3c !important;
+}
+
+/* Keep financial workspace consistent in both modes */
+html[data-theme="light"] #financial-workspace {
+  background:#eaf4e8 !important;
+  color:#183b2a !important;
+}
+html[data-theme="light"] #financial-workspace .workspace-card,
+html[data-theme="light"] #financial-workspace .wallet,
+html[data-theme="light"] #financial-workspace .workspace-tabs button {
+  background:#f8fcf6 !important;
+  color:#183b2a !important;
+  border-color:#cbdcc8 !important;
+}
+html[data-theme="dark"] #financial-workspace {
+  background:#10182d !important;
+  color:#edf2ff !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-card,
+html[data-theme="dark"] #financial-workspace .wallet,
+html[data-theme="dark"] #financial-workspace .workspace-tabs button {
+  background:#192541 !important;
+  color:#edf2ff !important;
+  border-color:#3b4b70 !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-result,
+html[data-theme="dark"] #financial-workspace .workspace-notice {
+  background:#202f4d !important;
+  color:#edf2ff !important;
+  border-color:#3b4b70 !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-input {
+  background:#202f4d !important;
+  color:#edf2ff !important;
+  border-color:#465982 !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-input::placeholder {
+  color:#bdc8e2 !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-btn {
+  background:#596fc0 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-tabs button.active {
+  background:#596fc0 !important;
+  color:#fff !important;
+}
+</style>
+
+
+<style>
+/* CREBIT ONE FINAL THEME — BOTANICAL DAY / INDIGO NIGHT */
+:root {
+  color-scheme:light;
+  --page:#edf5e9;
+  --surface:#f8fcf5;
+  --surface-soft:#e1eedc;
+  --text:#183b2b;
+  --subtext:#506b59;
+  --muted:#506b59;
+  --border:#c5d9c1;
+  --line:#c5d9c1;
+  --field-bg:#f8fcf5;
+  --field:#f8fcf5;
+  --header-bg:rgba(244,250,240,.94);
+  --accent:#287548;
+  --accent-strong:#1c6038;
+  --accent-soft:#d9ebd5;
+  --accent-hover:#1c6038;
+  --rose:#287548;
+  --rose2:#d9ebd5;
+  --cream:#edf5e9;
+  --paper:#f8fcf5;
+  --green:#287548;
+  --greenbg:#d9ebd5;
+  --shadow:0 12px 34px rgba(35,75,45,.08);
+}
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --page:#10172f;
+  --surface:#1a2545;
+  --surface-soft:#222f54;
+  --text:#eef1ff;
+  --subtext:#c1cbe7;
+  --muted:#c1cbe7;
+  --border:#3b4a73;
+  --line:#3b4a73;
+  --field-bg:#202d50;
+  --field:#202d50;
+  --header-bg:rgba(15,22,46,.96);
+  --accent:#9aabff;
+  --accent-strong:#c1cbff;
+  --accent-soft:#2c3964;
+  --accent-hover:#b8c4ff;
+  --rose:#9aabff;
+  --rose2:#2c3964;
+  --cream:#10172f;
+  --paper:#1a2545;
+  --green:#a8b8ff;
+  --greenbg:#29375f;
+  --shadow:0 14px 38px rgba(0,0,0,.25);
+}
+html,body {
+  background:var(--page)!important;
+  color:var(--text)!important;
+}
+body {
+  font-family:'DM Sans','Hind Siliguri','Noto Sans Bengali',sans-serif!important;
+  line-height:1.62;
+}
+header {
+  background:var(--header-bg)!important;
+  border-color:var(--border)!important;
+  color:var(--text)!important;
+  backdrop-filter:blur(18px);
+}
+h1,h2,h3,h4,h5,.brand,.score,.stat strong {
+  color:var(--text);
+}
+p,.micro,.muted,.label,.section-head p,.hero p,
+.card p,.step p,.faq p,.foot p {
+  color:var(--subtext);
+}
+.navlinks {color:var(--subtext)}
+.navlinks a:hover,.accent,.kicker,.num,.text-link {
+  color:var(--accent)!important;
+}
+.logo,.btn:not(.secondary),.side button.active,.side button:hover {
+  background:var(--accent)!important;
+  color:#fff!important;
+  border-color:var(--accent)!important;
+}
+.btn:hover {background:var(--accent-hover)!important}
+.pill,.btn.secondary,.nav-toggle {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+.card,.step,.dash,.panel,.stat,.preview,.floating,.mini,
+.proof-card,.metric,.faq details,.validation-card,
+.architecture-card,.roadmap-item,.completion-card,
+.profile-chip,.status-card,.impact-box,.activity,
+.review,.insight,.chart-card,.signal-card {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--shadow);
+}
+.workflow,.section-tint,.model-band,.next-step {
+  background:var(--surface-soft)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+.eyebrow,.icon,.avatar,.metric-icon,.proof-icon,.tag,.success {
+  background:var(--accent-soft)!important;
+  color:var(--accent-strong)!important;
+}
+.field input,.field select,.field textarea,
+#financial-workspace .workspace-input {
+  background:var(--field-bg)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+.field input::placeholder,.field textarea::placeholder,
+#financial-workspace .workspace-input::placeholder {
+  color:var(--subtext)!important;
+  opacity:1;
+}
+.side,.impact {
+  background:#dcebd7!important;
+  color:#183b2b!important;
+}
+.side button {color:#31563c!important}
+.side button.active,.side button:hover {
+  background:#287548!important;color:#fff!important;
+}
+.impact .section-head p,.impact-box p {color:#506b59!important}
+.impact-box {background:#f8fcf5!important}
+.impact-box strong {color:#1c6038!important}
+.progress,.bar {background:var(--surface-soft)!important}
+.progress span,.bar i {
+  background:linear-gradient(90deg,#287548,#80b77c)!important;
+}
+footer {background:var(--surface)!important;color:var(--text)!important}
+.toast {background:#1c6038!important;color:#fff!important}
+#crebit-complete {
+  background:var(--page)!important;
+  color:var(--text)!important;
+}
+#crebit-complete .cc-card {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+  box-shadow:var(--shadow);
+}
+#crebit-complete .cc-card h3,
+#crebit-complete .cc-heading h2 {color:var(--text)!important}
+#crebit-complete .cc-card p,
+#crebit-complete .cc-card li,
+#crebit-complete .cc-heading p {color:var(--subtext)!important}
+#crebit-complete .cc-flow span,
+#crebit-complete .cc-highlight {
+  background:var(--surface-soft)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+#crebit-complete .cc-highlight strong,
+#crebit-complete .cc-flow b {color:var(--accent)!important}
+#crebit-complete .cc-tag,
+#crebit-complete .cc-number {
+  background:var(--accent-soft)!important;
+  color:var(--accent-strong)!important;
+}
+#financial-workspace {
+  background:var(--page)!important;
+  color:var(--text)!important;
+}
+#financial-workspace .workspace-card,
+#financial-workspace .wallet,
+#financial-workspace .workspace-tabs button {
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+#financial-workspace .workspace-result,
+#financial-workspace .workspace-notice {
+  background:var(--surface-soft)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+#financial-workspace .workspace-btn {
+  background:var(--accent)!important;color:#fff!important;
+}
+#financial-workspace .workspace-btn.secondary {
+  background:var(--surface-soft)!important;color:var(--text)!important;
+}
+#financial-workspace .score-number {color:var(--accent)!important}
+#nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(255,255,220,.45),transparent 29%),
+    linear-gradient(180deg,#78b9dc 0%,#c5e2dc 52%,#e0edc4 100%)!important;
+}
+html[data-theme="dark"] #nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(133,151,225,.14),transparent 30%),
+    linear-gradient(180deg,#080f28 0%,#172448 55%,#27365b 100%)!important;
+}
+#nature-scene .far-hill {fill:#b5d39a!important}
+#nature-scene .near-hill {fill:#7da76c!important}
+#nature-scene .ground {fill:#4b824c!important}
+#nature-scene .tree {fill:#285a36!important}
+#nature-scene .trunk {fill:#79583d!important}
+#nature-scene .animal {fill:#263b2b!important}
+html[data-theme="dark"] #nature-scene .far-hill {fill:#394b78!important}
+html[data-theme="dark"] #nature-scene .near-hill {fill:#293c64!important}
+html[data-theme="dark"] #nature-scene .ground {fill:#1b3150!important}
+html[data-theme="dark"] #nature-scene .tree {fill:#142b3d!important}
+html[data-theme="dark"] #nature-scene .trunk {fill:#35405c!important}
+html[data-theme="dark"] #nature-scene .animal {fill:#0b1729!important}
+html[data-theme="dark"] .side,
+html[data-theme="dark"] .impact {
+  background:#182448!important;color:#edf1ff!important;
+}
+html[data-theme="dark"] .side button {color:#dce4ff!important}
+html[data-theme="dark"] .side button.active,
+html[data-theme="dark"] .side button:hover {
+  background:#5269b8!important;color:#fff!important;
+}
+html[data-theme="dark"] .impact-box {
+  background:#202f55!important;
+  color:#edf1ff!important;
+  border-color:#485982!important;
+}
+html[data-theme="dark"] .impact-box p {color:#c1cbe7!important}
+html[data-theme="dark"] .impact-box strong {color:#b9c7ff!important}
+html[data-theme="dark"] .status,
+html[data-theme="dark"] .status-pill {
+  background:#45416a!important;color:#f0eaff!important;
+}
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .metric-note {
+  background:#343452!important;color:#e6e7ff!important;border-color:#55577e!important;
+}
+html[data-theme="dark"] .readiness-card {
+  background:linear-gradient(130deg,#1b2850,#293b68)!important;
+}
+html[data-theme="dark"] .readiness-ring:before {background:#202f58!important}
+html[data-theme="dark"] .readiness-ring {
+  background:conic-gradient(#a9b8ff 0 72%,#ffffff22 72% 100%)!important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-card,
+html[data-theme="dark"] #financial-workspace .wallet,
+html[data-theme="dark"] #financial-workspace .workspace-tabs button {
+  background:#1a2545!important;color:#eef1ff!important;border-color:#3b4a73!important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-input {
+  background:#202d50!important;color:#eef1ff!important;border-color:#3b4a73!important;
+}
+html[data-theme="dark"] #financial-workspace .workspace-result,
+html[data-theme="dark"] #financial-workspace .workspace-notice {
+  background:#222f54!important;color:#eef1ff!important;border-color:#3b4a73!important;
+}
+html[data-theme="dark"] #crebit-complete .cc-card {
+  background:#1a2545!important;color:#eef1ff!important;border-color:#3b4a73!important;
+}
+html[data-theme="dark"] #crebit-complete .cc-card p,
+html[data-theme="dark"] #crebit-complete .cc-card li,
+html[data-theme="dark"] #crebit-complete .cc-heading p {
+  color:#c1cbe7!important;
+}
+html[data-theme="dark"] #crebit-complete .cc-flow span,
+html[data-theme="dark"] #crebit-complete .cc-highlight {
+  background:#222f54!important;color:#eef1ff!important;border-color:#3b4a73!important;
+}
+html[data-theme="dark"] footer {background:#10172f!important;color:#eef1ff!important}
+html[data-theme="dark"] .toast {background:#29375f!important;color:#fff!important}
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .success {
+  background:#29375f!important;color:#d4dcff!important;
+}
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .bar {background:#303e63!important}
+html[lang="bn"] body,
+html[lang="bn"] body *:not(svg):not(path) {
+  font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif!important;
+  letter-spacing:0!important;
+}
+html[lang="bn"] body {font-size:16px;line-height:1.75}
+html[lang="bn"] h1 {line-height:1.28}
+html[lang="bn"] h2 {line-height:1.35}
+html[lang="bn"] h3 {line-height:1.45}
+#financial-workspace table {min-width:520px}
+@media(max-width:640px) {
+  #crebit-complete {padding:48px 0!important}
+  #crebit-complete .cc-wrap {width:calc(100% - 32px)!important}
+  #crebit-complete .cc-grid {grid-template-columns:1fr!important}
+  #crebit-complete .cc-wide,
+  #crebit-complete .cc-two {grid-column:span 1!important}
+  #financial-workspace {padding:45px 0!important}
+  #financial-workspace .workspace-grid,
+  #financial-workspace .workspace-grid.three {grid-template-columns:1fr!important}
+  #financial-workspace .workspace-card {padding:16px!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  #nature-scene *,#nature-scene *:before,#nature-scene *:after {
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
+
+<style>
+#crebit-complete{padding:76px 0;background:var(--page);color:var(--text)}
+#crebit-complete .cc-wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+#crebit-complete .cc-heading{text-align:center;max-width:820px;margin:0 auto 38px}
+#crebit-complete .cc-heading h2{font-size:clamp(30px,4vw,46px);margin:12px 0}
+#crebit-complete .cc-heading p{color:var(--subtext);line-height:1.8}
+#crebit-complete .cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#crebit-complete .cc-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;min-width:0}
+#crebit-complete .cc-card h3{font-size:17px;margin:0 0 12px;color:var(--text)}
+#crebit-complete .cc-card p,#crebit-complete .cc-card li{font-size:13px;line-height:1.75;color:var(--subtext)}
+#crebit-complete .cc-card ul{padding-left:19px;margin:8px 0}
+#crebit-complete .cc-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-weight:800;margin-bottom:13px}
+#crebit-complete .cc-wide{grid-column:span 3}
+#crebit-complete .cc-two{grid-column:span 2}
+#crebit-complete .cc-tag{display:inline-block;padding:5px 9px;border-radius:30px;background:var(--accent-soft);color:var(--accent);font-size:10px;font-weight:800;margin:3px}
+#crebit-complete .cc-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#crebit-complete .cc-flow span{background:var(--surface-soft);border:1px solid var(--border);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:700}
+#crebit-complete .cc-flow b{color:var(--accent)}
+#crebit-complete .cc-highlight{background:var(--surface-soft);border:1px solid var(--border);padding:20px;border-radius:16px;margin-top:18px}
+#crebit-complete .cc-highlight strong{color:var(--accent)}
+#crebit-complete .cc-disclaimer{font-size:12px;line-height:1.7;padding:15px;border-radius:12px;background:var(--accent-soft);color:var(--text);margin-top:20px}
+@media(max-width:850px){#crebit-complete .cc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#crebit-complete .cc-wide{grid-column:span 2}}
+@media(max-width:560px){#crebit-complete .cc-grid{grid-template-columns:1fr}#crebit-complete .cc-wide,#crebit-complete .cc-two{grid-column:span 1}#crebit-complete{padding:48px 0}}
+</style>
+
+<style>
+/* CREBIT FINAL LOCKED THEME: GREEN DAY / INDIGO NIGHT */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --page:#eaf4e8 !important;
+  --surface:rgba(246,252,243,.96) !important;
+  --surface-soft:#dcebd8 !important;
+  --text:#193b29 !important;
+  --subtext:#536d5b !important;
+  --muted:#536d5b !important;
+  --border:#c6dac3 !important;
+  --line:#c6dac3 !important;
+  --field-bg:#f5faf2 !important;
+  --field:#f5faf2 !important;
+  --header-bg:rgba(239,248,235,.96) !important;
+  --accent:#28734c !important;
+  --accent-strong:#195c3a !important;
+  --accent-soft:#dcefe1 !important;
+  --green:#28734c !important;
+  --greenbg:#e0f1e4 !important;
+  --rose:#28734c !important;
+  --rose-deep:#195c3a !important;
+  --rose2:#dcefe1 !important;
+  --ink:#193b29 !important;
+  --cream:#eaf4e8 !important;
+  --paper:#f6fcf3 !important;
+  --shadow:0 14px 40px rgba(30,75,48,.09) !important;
+}
+
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --page:#10152b !important;
+  --surface:#1b2340 !important;
+  --surface-soft:#242e50 !important;
+  --text:#f1f3ff !important;
+  --subtext:#b9c2df !important;
+  --muted:#b9c2df !important;
+  --border:#394568 !important;
+  --line:#394568 !important;
+  --field-bg:#242e50 !important;
+  --field:#242e50 !important;
+  --header-bg:rgba(16,21,43,.97) !important;
+  --accent:#a5b4fc !important;
+  --accent-strong:#c2cbff !important;
+  --accent-soft:#303b68 !important;
+  --green:#8ed9b2 !important;
+  --greenbg:#203e3b !important;
+  --rose:#a5b4fc !important;
+  --rose-deep:#c2cbff !important;
+  --rose2:#303b68 !important;
+  --ink:#f1f3ff !important;
+  --cream:#10152b !important;
+  --paper:#1b2340 !important;
+  --shadow:0 16px 45px rgba(0,0,0,.28) !important;
+}
+
+html, body {
+  min-height:100%;
+  color:var(--text) !important;
+}
+body {
+  background:transparent !important;
+  font-family:'DM Sans','Hind Siliguri','Noto Sans Bengali',sans-serif !important;
+}
+header {
+  background:var(--header-bg) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+.card,.proof-card,.preview,.dash,.panel,.stat,.mini,.step,
+.validation-card,.architecture-card,.cc-card,.floating,
+.metric,.next-step,.profile-chip,.activity,.review,
+.insight,.roadmap-item,.chart-card,.signal-card,
+.workspace-card,.readiness-card,.completion-card,.status-card {
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+  box-shadow:var(--shadow) !important;
+}
+.workflow,.section-tint,.model-band,
+.mini,.stat,.workspace-result,.workspace-notice {
+  background:var(--surface-soft) !important;
+  color:var(--text) !important;
+}
+.field input,.field select,.field textarea,
+.workspace-input {
+  background:var(--field-bg) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+.field input::placeholder,.field textarea::placeholder,
+.workspace-input::placeholder {
+  color:var(--subtext) !important;
+}
+.btn:not(.secondary),.logo,.bd-ribbon-mark,
+.workspace-btn:not(.secondary) {
+  background:var(--accent) !important;
+  color:#fff !important;
+  border-color:var(--accent) !important;
+}
+.btn:hover,.workspace-btn:hover {
+  background:var(--accent-strong) !important;
+}
+.btn.secondary,.pill,.wallet,.workspace-tabs button {
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+.eyebrow,.icon,.proof-icon,.tag,.status,
+.workspace-tabs button.active {
+  background:var(--accent-soft) !important;
+  color:var(--accent-strong) !important;
+  border-color:var(--border) !important;
+}
+.accent,.kicker,.num,.score,.text-link,
+.cc-number,.navlinks a:hover {
+  color:var(--accent) !important;
+}
+.card p,.proof-card p,.step p,.section-head p,
+.hero p,.micro,.label,.muted,.cc-card p,
+.cc-card li,.cc-heading p,.workspace-card p {
+  color:var(--subtext) !important;
+}
+.progress,.bar {
+  background:var(--surface-soft) !important;
+}
+.progress span,.bar i {
+  background:linear-gradient(90deg,var(--accent),var(--accent-strong)) !important;
+}
+.side,.impact {
+  background:var(--surface-soft) !important;
+  color:var(--text) !important;
+}
+.side button {
+  color:var(--text) !important;
+}
+.side button.active,.side button:hover {
+  background:var(--accent) !important;
+  color:#fff !important;
+}
+.impact-box {
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+.impact-box p,.impact .section-head p {
+  color:var(--subtext) !important;
+}
+.impact-box strong {
+  color:var(--accent) !important;
+}
+.cta,.hero-visual {
+  background:var(--surface-soft) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+footer {
+  background:var(--surface-soft) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+html[data-theme="dark"] .toast {
+  background:#303b68 !important;
+  color:#f1f3ff !important;
+}
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .metric-note {
+  background:#343452 !important;
+  color:#e6e7ff !important;
+  border-color:#55577e !important;
+}
+html[data-theme="dark"] [style*="background:#fff"],
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:white"],
+html[data-theme="dark"] [style*="background: white"] {
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  border-color:var(--border) !important;
+}
+html[data-theme="dark"] #financial-workspace,
+html[data-theme="dark"] #crebit-complete {
+  color:var(--text) !important;
+}
+html[data-theme="dark"] #nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(133,151,225,.14),transparent 30%),
+    linear-gradient(180deg,#080f28 0%,#172448 55%,#27365b 100%) !important;
+}
+html[data-theme="light"] #nature-scene {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(255,255,220,.45),transparent 29%),
+    linear-gradient(180deg,#78b9dc 0%,#c5e2dc 52%,#e0edc4 100%) !important;
+}
+html[lang="bn"] body,
+html[lang="bn"] body *:not(svg):not(path) {
+  font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif !important;
+  letter-spacing:0 !important;
+}
+@media(max-width:640px) {
+  .navright .control-pill {
+    display:inline-flex !important;
+    visibility:visible !important;
+  }
+}
+</style>
+
 </head>
 <body>
+
+<div id="nature-scene" aria-hidden="true">
+  <div class="sun"></div><div class="moon"></div>
+  <div class="stars"></div>
+  <div class="cloud"></div><div class="cloud two"></div>
+  <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice">
+    <path class="far-hill" d="M0 300 Q180 100 360 270 T720 245 T1080 230 T1440 260 V560 H0Z"/>
+    <path class="near-hill" d="M0 370 Q220 220 430 350 T850 330 T1200 300 T1440 360 V560 H0Z"/>
+    <path class="ground" d="M0 430 Q250 385 480 430 T950 415 T1440 430 V560 H0Z"/>
+    <g class="tree-sway">
+      <path class="trunk" d="M120 470 L138 470 L145 300 L126 300Z"/>
+      <path class="tree" d="M135 130 L65 315 H205Z M135 205 L48 385 H222Z"/>
+    </g>
+    <g class="tree-sway delay">
+      <path class="trunk" d="M1280 470 L1300 470 L1305 285 L1287 285Z"/>
+      <path class="tree" d="M1295 105 L1220 300 H1370Z M1295 190 L1205 390 H1385Z"/>
+    </g>
+    <g class="tree-sway">
+      <path class="trunk" d="M350 480 L365 480 L370 365 L355 365Z"/>
+      <path class="tree" d="M362 260 L305 390 H420Z M362 310 L292 445 H432Z"/>
+    </g>
+    <g class="animal-group day-only">
+      <g class="animal" transform="translate(760 415)">
+        <path d="M0 20 Q20 0 52 13 L68 4 L79 9 L72 23 L60 25 L55 48 L48 48 L47 27 L20 29 L15 48 L8 48 L9 27 L0 25Z"/>
+        <path d="M67 5 L64 -12 L69 -10 L73 4 M76 7 L83 -8 L87 -5 L80 12"/>
+      </g>
+      <g class="animal" transform="translate(930 450) scale(.55)">
+        <path d="M0 20 Q20 0 52 13 L68 4 L79 9 L72 23 L60 25 L55 48 L48 48 L47 27 L20 29 L15 48 L8 48 L9 27 L0 25Z"/>
+        <path d="M67 5 L64 -12 L69 -10 L73 4 M76 7 L83 -8 L87 -5 L80 12"/>
+      </g>
+    </g>
+    <g class="animal-group night-only">
+      <path class="animal" d="M540 455 q18 -25 40 -4 l12 -22 7 2 -5 27 q-10 15 -28 7 l-10 23 -7 -1 5 -24 -14 20 -7 -2 9 -26Z"/>
+    </g>
+    <g class="day-only" fill="#fff" opacity=".8">
+      <path d="M500 125 q12 -12 24 0 q12 -12 24 0 q-12 -5 -24 6 q-12 -11 -24 -6Z"/>
+      <path d="M610 175 q10 -10 20 0 q10 -10 20 0 q-10 -4 -20 5 q-10 -9 -20 -5Z"/>
+    </g>
+  </svg>
+</div>
+
 <a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">C</span> CREBIT</a>
 <nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></nav>
 <div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><button class="pill" onclick="scrollToId('demo')">Explore demo</button><a class="btn small" href="#demo">View prototype ↗</a></div>
 </div></header>
+<section id="auth-choice-dashboard" style="max-width:1000px;margin:35px auto;padding:25px;border-radius:22px;background:var(--card,#f5fbf2);color:var(--text);border:1px solid var(--line);">
+<h2 style="text-align:center;color:var(--text)">Account Access</h2>
+<p style="text-align:center;color:var(--muted)">Choose an option to continue to CREBIT.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+<a href="#login" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
+<h3 style="color:var(--text)">Log In</h3><p style="color:var(--muted)">Access your existing account.</p><strong>Continue →</strong>
+</a>
+<a href="#register" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
+<h3 style="color:var(--text)">Create Account</h3><p style="color:var(--muted)">Create a new demo account.</p><strong>Get Started →</strong>
+</a>
+</div></section>
+
 <main id="home" tabindex="-1">
 <div class="wrap hero">
 <div><span class="eyebrow"><span class="dot"></span> Inclusive finance technology</span>
@@ -745,10 +1665,60 @@ html[data-theme="dark"] .trust-inner{
 <div class="cards"><article class="card"><div class="icon">◷</div><h3>Thin credit history</h3><p>New-to-credit and informal earners may have little formal borrowing history, even when they manage money responsibly.</p></article><article class="card"><div class="icon">⇄</div><h3>Fragmented signals</h3><p>Income, savings and payment behaviour can sit across different places, making the overall picture hard to interpret.</p></article><article class="card"><div class="icon">?</div><h3>Unclear decisions</h3><p>Applicants need understandable feedback and a fair process — not an unexplained number or automated promise.</p></article></div></div></section>
 
 <section id="solution" style="padding-top:10px"><div class="wrap"><div class="section-head"><span class="kicker">02 · The concept</span><h2>A clearer financial story, not a black-box verdict.</h2><p>CREBIT organises illustrative financial signals into a simple profile that can help a customer and an authorised reviewer have a more informed conversation.</p></div>
-<div class="cards"><article class="card"><div class="icon">▤</div><h3>Bring signals together</h3><p>Present income consistency, savings behaviour and repayment history in one easy-to-read profile.</p></article><article class="card"><div class="icon">⌕</div><h3>Explain what matters</h3><p>Show positive indicators and areas to strengthen, using plain language rather than opaque labels.</p></article><article class="card"><div class="icon">♧</div><h3>Keep people in control</h3><p>Use the profile as decision support. An authorised human reviewer remains responsible for any lending decision.</p></article></div></div></section>
+<div class="cards"><article class="card"><div class="icon">▤</div><h3>Bring signals together</h3><p>Present income consistency, savings behaviour and repayment history in one easy-to-read profile.</p></article><article class="card"><div class="icon">⌕</div><h3>Explain what matters</h3><p>Show positive indicators and areas to strengthen, using plain language rather than opaque labels.</p></article><article class="card"><div class="icon">♧</div><h3>Keep people in control</h3><p>Use the profile as decision support. An authorised human reviewer remains responsible for any lending decision.</p></article></div></div>
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Proposed Financial Intelligence Capabilities</h2><p>A collection of proposed tools to organise financial information and support transparent human review.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card">
+   <div class="cc-number">01</div><h3>AI Credit Scoring</h3>
+   <p>আয়, ব্যয়, লেনদেন, বিদ্যমান ঋণ এবং repayment behaviour বিশ্লেষণের মাধ্যমে প্রস্তাবিত credit score ও financial profile তৈরি।</p>
+   <span class="cc-tag">Income Analysis</span><span class="cc-tag">Expense Analysis</span><span class="cc-tag">Credit Profile</span>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">02</div><h3>MFS Transaction Analysis</h3>
+   <p>অনুমোদিত তথ্যপ্রাপ্তির ভিত্তিতে bKash, Nagad and Rocket-এর লেনদেন বিশ্লেষণ করে আয় ও cash-flow pattern বোঝার পরিকল্পনা।</p>
+   <span class="cc-tag">bKash</span><span class="cc-tag">Nagad</span><span class="cc-tag">Rocket</span>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">03</div><h3>Financial Health Assessment</h3>
+   <p>গ্রাহকের আয়, ব্যয়, ঋণের বোঝা, cash flow এবং কিস্তি পরিশোধের সম্ভাব্য সক্ষমতা মূল্যায়ন।</p>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">04</div><h3>Asset Verification</h3>
+   <ul><li><b>Land:</b> A proposed process for checking land deeds, khatian records and mutation documents.</li><li><b>Vehicle:</b> Verification of car and motorcycle ownership.</li><li><b>FDR:</b> Verification of fixed deposits through the relevant bank.</li></ul>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">05</div><h3>Business &amp; Guarantor Verification</h3>
+   <ul><li>Assessment of business legitimacy, ownership and financial condition.</li><li>Verification of the guarantor's identity and financial capacity.</li><li>Review of supporting evidence where required.</li></ul>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">06</div><h3>AI Fraud Detection &amp; Risk Assessment</h3>
+   <p>Proposed risk indicators to help identify forged or altered documents, duplicate submissions and suspicious transaction patterns.</p>
+   <span class="cc-tag">Low Risk</span><span class="cc-tag">Medium Risk</span><span class="cc-tag">High Risk</span>
+  </article>
+</div></div>
+</section>
 
 <section class="workflow" id="how"><div class="wrap"><div class="section-head center"><span class="kicker">03 · How it could work</span><h2>Four simple steps</h2><p>A proposed journey from a customer's financial story to a transparent review.</p></div>
-<div class="steps"><article class="step"><div class="num">STEP 01</div><h3>Build a profile</h3><p>Customer shares relevant information and understands how it may be used.</p></article><article class="step"><div class="num">STEP 02</div><h3>Organise signals</h3><p>Financial behaviour is grouped into clear, explainable categories.</p></article><article class="step"><div class="num">STEP 03</div><h3>Review together</h3><p>Customer and authorised reviewer can inspect the profile and supporting context.</p></article><article class="step"><div class="num">STEP 04</div><h3>Make an informed decision</h3><p>The institution follows its own policy and human review process.</p></article></div></div></section>
+<div class="steps"><article class="step"><div class="num">STEP 01</div><h3>Build a profile</h3><p>Customer shares relevant information and understands how it may be used.</p></article><article class="step"><div class="num">STEP 02</div><h3>Organise signals</h3><p>Financial behaviour is grouped into clear, explainable categories.</p></article><article class="step"><div class="num">STEP 03</div><h3>Review together</h3><p>Customer and authorised reviewer can inspect the profile and supporting context.</p></article><article class="step"><div class="num">STEP 04</div><h3>Make an informed decision</h3><p>The institution follows its own policy and human review process.</p></article></div></div>
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>End-to-End Proposed Loan Workflow</h2><p>A proposed journey from registration to a final decision by an authorised human reviewer.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card cc-wide">
+   <div class="cc-number">10</div><h3>How CREBIT Works — Proposed Workflow</h3>
+   <div class="cc-flow">
+    <span>Registration</span><b>→</b><span>Identity Verification</span><b>→</b><span>Document Submission</span><b>→</b><span>Financial Analysis</span><b>→</b><span>Asset Verification</span><b>→</b><span>AI Credit Scoring</span><b>→</b><span>Fraud Detection</span><b>→</b><span>Risk Report</span><b>→</b><span>Bank Review</span><b>→</b><span>Final Loan Decision</span>
+   </div>
+   <div class="cc-highlight"><strong>Important:</strong> CREBIT is designed to provide supporting information and risk assessments only. The final decision to approve or reject a loan will be made by an authorised officer of the relevant bank or financial institution.</div>
+  </article>
+</div></div>
+</section>
 
 <section class="section-tint" id="audience"><div class="wrap">
  <div class="section-head"><span class="kicker">04 · Who we design for</span><h2>Built around people whose financial story is often incomplete on paper.</h2><p>CREBIT's initial focus is a concept hypothesis for people who may have income or savings activity but limited traditional credit history. The first step is to validate their needs through interviews and partner feedback.</p></div>
@@ -765,7 +1735,23 @@ html[data-theme="dark"] .trust-inner{
   <article class="proof-card"><div class="proof-icon">◎</div><h3>Customer-first access</h3><p>Keep the customer experience understandable and transparent. Any fees, consent and data use would need clear disclosure.</p><span class="proof-label">Trust principle</span></article>
  </div>
  <div class="model-band"><h3>What must be validated next?</h3><p>Interview prospective customers and lending institutions; test willingness to adopt; confirm acceptable data sources, consent requirements, operational costs and applicable regulations before making market-size or revenue claims.</p></div>
-</div></section>
+</div>
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Potential Partners & Revenue Streams</h2><p>Potential institutional relationships and proposed service models, subject to future validation.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card">
+   <div class="cc-number">11</div><h3>Potential Partners</h3>
+   <ul><li>Commercial Banks and Non-Bank Financial Institutions (NBFIs)</li><li>bKash, Nagad and Rocket</li><li>Bangladesh Bank and Credit Bureaus</li><li>Ministry of Land</li><li>BRTA ও RJSC</li><li>NBR</li><li>Authorised Asset Verification Organisations</li></ul>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">13</div><h3>Revenue Model</h3>
+   <ul><li>Monthly Credit Score Subscription</li><li>One-Time Loan Assessment Fee</li><li>Business Loan Assessment Fee</li><li>Asset Verification Fee</li><li>Service Fees from Banks and NBFIs</li><li>Premium Financial Report</li></ul>
+  </article>
+</div></div>
+</section>
 
 <section class="section-tint" id="validation"><div class="wrap">
  <div class="section-head"><span class="kicker">06 · Market discovery plan</span><h2>Validate the problem before scaling the solution.</h2><p>CREBIT is an early concept. These are the questions the team must test with real people and institutions before making market-size, adoption or impact claims.</p></div>
@@ -800,7 +1786,20 @@ html[data-theme="dark"] .trust-inner{
   <article class="architecture-card"><h3>Human accountability</h3><p>Authorised institutions retain control of eligibility rules and final lending decisions. The system supports review; it does not approve loans.</p></article>
  </div>
  <div class="metric-note"><b>Build-phase scope:</b> API, database, security controls and any model will be implemented only after the permitted build window opens and after feasibility, consent and compliance requirements are reviewed.</div>
-</div></section>
+</div>
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Proposed Technology Stack</h2><p>Technologies proposed for a future development phase. None of these systems is connected in Round 1.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card">
+   <div class="cc-number">12</div><h3>Technology Stack</h3>
+   <span class="cc-tag">Python</span><span class="cc-tag">Machine Learning</span><span class="cc-tag">OCR</span><span class="cc-tag">Computer Vision</span><span class="cc-tag">React.js</span><span class="cc-tag">PostgreSQL</span><span class="cc-tag">Secure API Integration</span>
+   <p>Technologies proposed for implementation during a future development phase.</p>
+  </article>
+</div></div>
+</section>
 
 <section id="demo"><div class="wrap"><div class="section-head"><span class="kicker">08 · Interactive prototype</span><h2>Explore the CREBIT experience.</h2><p>Switch between the sample customer dashboard, application journey, insights and reviewer workspace. All information below is fictional and stays in this browser demo.</p></div>
 <div class="automation-toolbar"><div><strong>Guided demo automation</strong><span>Automatically walks through the sample customer and reviewer journey. Browser-only demo; no data is sent.</span></div><button class="btn small" id="guidedDemo" type="button">▶ Run guided demo</button></div>
@@ -864,12 +1863,181 @@ html[data-theme="dark"] .trust-inner{
 <div class="tabcontent" id="officer"><div class="dash-head"><div><div class="label">Institution workspace / Concept</div><h3>Reviewer overview</h3></div><span class="tag">Human review</span></div><div class="stats"><div class="stat"><span>Sample queue</span><strong>08</strong><small>Illustrative</small></div><div class="stat"><span>Awaiting review</span><strong>05</strong><small>Illustrative</small></div><div class="stat"><span>Reviewed today</span><strong>03</strong><small>Illustrative</small></div></div><div class="panel" style="margin-top:15px"><h4>Sample applications</h4><div class="table-wrap"><table class="officer-table"><thead><tr><th>Applicant</th><th>Profile type</th><th>Signals</th><th>Status</th></tr></thead><tbody id="reviewQueue"><tr><td>Ayesha R.</td><td>Small business</td><td>Regular income</td><td><span class="status">Needs review</span></td></tr><tr><td>Rahim K.</td><td>Freelancer</td><td>Growing savings</td><td><span class="status">Needs review</span></td></tr><tr><td>Nusrat J.</td><td>Gig worker</td><td>Short history</td><td><span class="status">Needs review</span></td></tr></tbody></table></div></div><div class="review"><span><b>Decision responsibility</b><br><span style="color:var(--muted)">A qualified officer reviews context and institutional policy.</span></span><span class="tag">Human-led</span></div><div class="demo-disclaimer">This reviewer screen is a static illustration. It does not process applications or approve/reject anyone.</div></div>
 </div></div></div></section>
 
-<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div></section>
+
+<section id="financial-workspace">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="kicker">CREBIT FINANCIAL WORKSPACE</span>
+   <h2>One workspace for financial readiness</h2>
+   <p>এক জায়গায় account demo, MFS analysis, financial health ও verification workflow। সব তথ্য কাল্পনিক।</p>
+  </div>
+
+  <div class="workspace-card">
+   <div class="feature-label">01 · Demo account</div>
+   <h3>Login / Create Account</h3>
+   <p id="ws-user">No demo account signed in</p>
+   <div class="workspace-grid">
+    <form id="ws-register">
+     <h4>Create Account</h4>
+     <label>Full name</label><input class="workspace-input" id="ws-name" required>
+     <label>Email</label><input class="workspace-input" id="ws-email" type="email" required>
+     <label>Demo password</label><input class="workspace-input" id="ws-password" type="password" minlength="6" required>
+     <button class="workspace-btn">Create demo account</button>
+    </form>
+    <form id="ws-login">
+     <h4>Login</h4>
+     <label>Email</label><input class="workspace-input" id="ws-login-email" type="email" required>
+     <label>Demo password</label><input class="workspace-input" id="ws-login-password" type="password" required>
+     <button class="workspace-btn">Start demo session</button>
+     <button type="button" class="workspace-btn secondary workspace-hidden" id="ws-logout">Logout</button>
+    </form>
+   </div>
+   <div id="ws-auth-result" class="workspace-result" aria-live="polite">Demo account only. No real authentication.</div>
+  </div>
+
+  <div class="workspace-tabs" role="tablist">
+   <button class="active" data-ws="mfs">MFS Analysis</button>
+   <button data-ws="credit">Credit Scoring</button>
+   <button data-ws="verification">Verification</button>
+   <button data-ws="fraud">Fraud Detection</button>
+   <button data-ws="default">Default Risk</button>
+  </div>
+
+  <div class="workspace-panel active" id="ws-mfs">
+   <div class="workspace-card">
+    <div class="feature-label">02 · Mobile financial services</div>
+    <h3>bKash · Nagad · Rocket · Upay</h3>
+    <p>Select a wallet to explore fictional transactions.</p>
+    <div class="workspace-grid three">
+     <button class="wallet active" data-wallet="bKash" aria-label="bKash" title="bKash"></button>
+     <button class="wallet" data-wallet="Nagad" aria-label="Nagad" title="Nagad"></button>
+     <button class="wallet" data-wallet="Rocket" aria-label="Rocket" title="Rocket"></button>
+     <button class="wallet" data-wallet="Upay" aria-label="Upay" title="Upay"></button>
+    </div>
+    <h4 id="ws-wallet-title">bKash sample transactions</h4>
+    <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Type</th></tr></thead><tbody id="ws-transactions"></tbody></table></div>
+    <h4>Add a sample transaction</h4>
+    <div class="workspace-grid">
+     <div><label>Amount (BDT)</label><input class="workspace-input" id="ws-amount" type="number" min="1" placeholder="1500"></div>
+     <div><label>Type</label><select class="workspace-input" id="ws-type"><option>Income</option><option>Expense</option></select></div>
+    </div>
+    <label>Description</label><input class="workspace-input" id="ws-note" placeholder="Sample payment">
+    <button class="workspace-btn" id="ws-add-transaction">Add sample transaction</button>
+    <div class="workspace-result" id="ws-wallet-result" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-credit">
+   <div class="workspace-card">
+    <div class="feature-label">03 · Financial health & credit readiness</div>
+    <h3>Income, expense, savings and repayment analysis</h3>
+    <form id="ws-score-form">
+     <div class="workspace-grid">
+      <div><label>Monthly income (BDT)</label><input class="workspace-input" id="ws-income" type="number" min="1" required placeholder="50000"></div>
+      <div><label>Monthly expenses (BDT)</label><input class="workspace-input" id="ws-expense" type="number" min="0" required placeholder="25000"></div>
+      <div><label>Monthly savings (BDT)</label><input class="workspace-input" id="ws-savings" type="number" min="0" required placeholder="5000"></div>
+      <div><label>On-time payment percentage</label><input class="workspace-input" id="ws-ontime" type="number" min="0" max="100" required placeholder="90"></div>
+     </div>
+     <button class="workspace-btn">Generate illustrative analysis</button>
+    </form>
+    <div id="ws-score-result" class="workspace-result" aria-live="polite">Enter sample values to see a demonstration.</div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-verification">
+   <div class="feature-label">04 · Verification workspace</div>
+   <h3>Document & ownership verification demos</h3>
+   <div class="workspace-grid">
+    <div class="workspace-card"><h4>Land Verification</h4><p>দলিল, খতিয়ান ও নামজারি</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Vehicle Verification</h4><p>গাড়ি ও মোটরসাইকেলের মালিকানা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>FDR Verification</h4><p>ব্যাংকের Fixed Deposit তথ্য</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Business Verification</h4><p>ব্যবসার বৈধতা, মালিকানা ও আর্থিক অবস্থা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Guarantor Verification</h4><p>জামিনদারের পরিচয় ও আর্থিক সক্ষমতা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-fraud">
+   <div class="workspace-card">
+    <div class="feature-label">05 · Fraud detection concept</div>
+    <h3>Suspicious transaction signal demo</h3>
+    <div class="workspace-grid">
+     <div><label>Sample transaction amount (BDT)</label><input class="workspace-input" id="ws-fraud-amount" type="number" value="65000"></div>
+     <div><label>Transactions in a short period</label><input class="workspace-input" id="ws-fraud-count" type="number" value="9"></div>
+    </div>
+    <button class="workspace-btn" id="ws-fraud-run" type="button">Check sample signals</button>
+    <div id="ws-fraud-result" class="workspace-result">No sample analysis run.</div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-default">
+   <div class="workspace-card">
+    <div class="feature-label">06 · Loan default risk concept</div>
+    <h3>Repayment burden demonstration</h3>
+    <div class="workspace-grid">
+     <div><label>Monthly income (BDT)</label><input class="workspace-input" id="ws-default-income" type="number" value="40000"></div>
+     <div><label>Monthly loan instalment (BDT)</label><input class="workspace-input" id="ws-default-instalment" type="number" value="18000"></div>
+    </div>
+    <button class="workspace-btn" id="ws-default-run" type="button">Estimate sample repayment burden</button>
+    <div id="ws-default-result" class="workspace-result">No sample calculation run.</div>
+   </div>
+  </div>
+
+  <div class="workspace-notice">
+   <b>Prototype limitation / প্রোটোটাইপের সীমাবদ্ধতা</b>
+   <p>All accounts, transactions, scores and risk signals are fictional. Document selection stays in this browser and files are not uploaded. No real MFS connection, government or bank verification, fraud detection, AI model, credit bureau or loan decision is performed.</p>
+  </div>
+ </div>
+
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Business Loan Documentation & Security</h2><p>Illustrative document, repayment and security review tools. No real verification is performed in this prototype.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card cc-wide">
+   <div class="cc-number">07</div><h3>Business Loan — Document Verification Checklist</h3>
+   <p>A proposed checklist of documents based on the type of business and the requested loan amount.</p>
+   <div class="cc-grid">
+    <div><h3>Legal and Ownership Documents</h3><ul><li>Trade License</li><li>TIN and BIN Certificates</li><li>RJSC Registration Certificate</li><li>Certificate of Incorporation</li><li>Partnership Deed</li><li>MOA ও AOA</li><li>National ID documents of owners and directors</li></ul></div>
+    <div><h3>Land and Business Premises Documents</h3><ul><li>Land deed, mutation and khatian records</li><li>Stamp Paper Agreement</li><li>Rental / Lease Agreement</li><li>Documents for offices, factories and warehouses</li><li>Business address and photographs of the premises</li></ul></div>
+    <div><h3>Financial Documents</h3><ul><li>Business Bank Statement</li><li>Income Statement</li><li>Profit &amp; Loss Statement</li><li>Balance Sheet</li><li>Tax returns and VAT returns</li><li>Sales &amp; Purchase Records</li><li>Existing Loan Information</li></ul></div>
+    <div><h3>Business Operations and Assets</h3><ul><li>Employee and payroll information</li><li>Inventory Records</li><li>Machinery and equipment records</li><li>Business-owned vehicles</li><li>Asset ownership and valuation records</li><li>Evidence of business operations</li></ul></div>
+   </div>
+  </article>
+<article class="cc-card cc-two">
+   <div class="cc-number">08</div><h3>Loan Security System</h3>
+   <ul><li><b>Repayment Capacity:</b> Whether the customer is likely to make instalment payments regularly.</li><li><b>Collateral Security:</b> Ownership and estimated value of land, buildings, vehicles, fixed deposits and other assets.</li><li><b>Guarantor Security:</b> The guarantor's identity and financial capacity.</li></ul>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">09</div><h3>Loan Default Management</h3>
+   <ul><li>Automated Payment Reminder</li><li>Overdue Alert</li><li>AI Early Warning Concept</li><li>Loan Rescheduling Assessment</li><li>Collateral and Guarantor Information</li></ul>
+  </article>
+</div></div>
+</section>
+<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div>
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Mission & Sustainable Development Goals</h2><p>CREBIT's proposed contribution to financial inclusion and productive enterprise.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card cc-wide">
+   <div class="cc-number">14</div><h3>Our Mission — A New Horizon for Financial Inclusion</h3>
+   <p>CREBIT aims to build a smarter financial ecosystem where an individual's or business's financial capacity is not judged only by bank balance or traditional credit history. By analysing income, business activity, transactions, assets and repayment behaviour, banks can make more informed and responsible lending decisions.</p>
+   <div class="cc-highlight"><strong>CREBIT — Making Credit Smarter, Safer &amp; More Inclusive.</strong><br>Primary SDG: SDG 8 — Decent Work and Economic Growth (Target 8.3).<br>Supporting SDG: SDG 9 — Industry, Innovation and Infrastructure.</div>
+  </article>
+</div></div>
+
+<div class="wrap cc-wrap"><div class="cc-disclaimer"><b>Prototype &amp; Data Disclaimer:</b> This Round 1 frontend is a static concept demonstration. It is not connected to any real bank, mobile financial service, government registry or credit bureau API. No actual AI model, document verification, fraud detection or loan decision is operating. All workflows and features shown are proposals; no real financial information is collected or stored.</div></div>
+</section>
 
 <section><div class="wrap"><div class="section-head center"><span class="kicker">10 · Frequently asked</span><h2>Questions, answered.</h2></div><div class="faq"><details><summary>Is this a real credit score?</summary><p>No. The dashboard uses fictional sample values to demonstrate a possible interface. It is not a credit bureau score, eligibility assessment or lending decision.</p></details><details><summary>Does this prototype collect personal data?</summary><p>No. The sample form runs in the browser only. Do not enter real personal, identity, bank or mobile wallet information.</p></details><details><summary>Can CREBIT approve a loan automatically?</summary><p>No. The concept is decision support only. Any real lending decision must follow an institution's policies and an authorised human review process.</p></details><details><summary>Is this connected to banks or mobile financial services?</summary><p>No. This Round 1 prototype has no backend, database, API integration or live financial data connection.</p></details></div></div></section>
 
 <div class="wrap" style="padding:0 0 72px"><div class="cta"><div><span class="kicker">CREBIT · Aethermind 2026</span><h2>Make every financial story easier to understand.</h2><p>A concept prototype exploring a more inclusive way to present financial readiness.</p></div><a class="btn" href="#demo">Explore the demo ↑</a></div></div>
 </main>
+
+
+
 <footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">C</span> CREBIT</a><p>Static concept prototype for Aethermind 2026. All names, values, queues and examples are fictional. No backend, database, API or AI model is connected.</p></div><div class="footlinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></div></div></footer>
 <div class="toast" id="toast">This is a static demo interaction.</div>
 <script>
@@ -1313,6 +2481,261 @@ Object.assign(translations,{
   'This is a static demo interaction.':'এটি একটি স্থির নমুনা প্রদর্শনী।'
 });
 
+
+// CREBIT Financial Workspace — bilingual copy.
+Object.assign(translations, {
+  'CREBIT FINANCIAL WORKSPACE':'CREBIT আর্থিক কর্মক্ষেত্র',
+  'One workspace for financial readiness':'আর্থিক সক্ষমতা বোঝার একটি সমন্বিত কর্মক্ষেত্র',
+  'এক জায়গায় account demo, MFS analysis, financial health ও verification workflow। সব তথ্য কাল্পনিক।':'এক জায়গায় অ্যাকাউন্ট ডেমো, মোবাইল আর্থিক সেবা বিশ্লেষণ, আর্থিক অবস্থা ও যাচাইয়ের নমুনা ব্যবস্থা। সব তথ্য কাল্পনিক।',
+  '01 · Demo account':'০১ · নমুনা অ্যাকাউন্ট',
+  'Login / Create Account':'লগইন / অ্যাকাউন্ট তৈরি',
+  'No demo account signed in':'কোনো নমুনা অ্যাকাউন্টে লগইন করা নেই',
+  'Create Account':'অ্যাকাউন্ট তৈরি করুন',
+  'Full name':'পুরো নাম',
+  'Email':'ইমেইল',
+  'Demo password':'নমুনা পাসওয়ার্ড',
+  'Create demo account':'নমুনা অ্যাকাউন্ট তৈরি করুন',
+  'Login':'লগইন',
+  'Start demo session':'নমুনা সেশন শুরু করুন',
+  'Logout':'লগআউট',
+  'Demo account only. No real authentication.':'শুধু নমুনা অ্যাকাউন্ট। প্রকৃত পরিচয় যাচাই হয় না।',
+  'MFS Analysis':'মোবাইল আর্থিক সেবা বিশ্লেষণ',
+  'Credit Scoring':'আর্থিক সক্ষমতা বিশ্লেষণ',
+  'Verification':'তথ্য যাচাই',
+  'Fraud Detection':'সন্দেহজনক লেনদেন শনাক্তকরণ',
+  'Default Risk':'ঋণ পরিশোধ ঝুঁকি',
+  '02 · Mobile financial services':'০২ · মোবাইল আর্থিক সেবা',
+  'Select a wallet to explore fictional transactions.':'কাল্পনিক লেনদেন দেখতে একটি ওয়ালেট নির্বাচন করুন।',
+  'bKash sample transactions':'বিকাশের নমুনা লেনদেন',
+  'Nagad sample transactions':'নগদের নমুনা লেনদেন',
+  'Rocket sample transactions':'রকেটের নমুনা লেনদেন',
+  'Upay sample transactions':'উপায়ের নমুনা লেনদেন',
+  'Date':'তারিখ',
+  'Description':'বিবরণ',
+  'Amount':'পরিমাণ',
+  'Type':'ধরন',
+  'Income':'আয়',
+  'Expense':'ব্যয়',
+  'Add a sample transaction':'নমুনা লেনদেন যোগ করুন',
+  'Amount (BDT)':'পরিমাণ (টাকা)',
+  'Sample payment':'নমুনা পেমেন্ট',
+  'Add sample transaction':'নমুনা লেনদেন যোগ করুন',
+  '03 · Financial health & credit readiness':'০৩ · আর্থিক অবস্থা ও ঋণ প্রস্তুতি',
+  'Income, expense, savings and repayment analysis':'আয়, ব্যয়, সঞ্চয় ও পরিশোধের বিশ্লেষণ',
+  'Monthly income (BDT)':'মাসিক আয় (টাকা)',
+  'Monthly expenses (BDT)':'মাসিক ব্যয় (টাকা)',
+  'Monthly savings (BDT)':'মাসিক সঞ্চয় (টাকা)',
+  'On-time payment percentage':'সময়মতো পেমেন্টের হার',
+  'Generate illustrative analysis':'নমুনা বিশ্লেষণ তৈরি করুন',
+  'Enter sample values to see a demonstration.':'নমুনা ফলাফল দেখতে তথ্য দিন।',
+  '04 · Verification workspace':'০৪ · তথ্য যাচাইয়ের কর্মক্ষেত্র',
+  'Document & ownership verification demos':'নথি ও মালিকানা যাচাইয়ের নমুনা',
+  'Land Verification':'জমির তথ্য যাচাই',
+  'Vehicle Verification':'যানবাহনের মালিকানা যাচাই',
+  'FDR Verification':'এফডিআর যাচাই',
+  'Business Verification':'ব্যবসার তথ্য যাচাই',
+  'Guarantor Verification':'জামিনদারের তথ্য যাচাই',
+  'Select sample document':'নমুনা নথি নির্বাচন করুন',
+  'Preview selection':'নির্বাচিত নথির নমুনা দেখুন',
+  'No document selected.':'কোনো নথি নির্বাচন করা হয়নি।',
+  '05 · Fraud detection concept':'০৫ · সন্দেহজনক লেনদেন শনাক্তকরণের ধারণা',
+  'Suspicious transaction signal demo':'সন্দেহজনক লেনদেনের সংকেতের নমুনা',
+  'Sample transaction amount (BDT)':'নমুনা লেনদেনের পরিমাণ (টাকা)',
+  'Transactions in a short period':'অল্প সময়ে লেনদেনের সংখ্যা',
+  'Check sample signals':'নমুনা সংকেত যাচাই করুন',
+  'No sample analysis run.':'এখনো কোনো নমুনা বিশ্লেষণ করা হয়নি।',
+  '06 · Loan default risk concept':'০৬ · ঋণ পরিশোধ ঝুঁকির ধারণা',
+  'Repayment burden demonstration':'ঋণের কিস্তির চাপের নমুনা',
+  'Monthly loan instalment (BDT)':'মাসিক ঋণের কিস্তি (টাকা)',
+  'Estimate sample repayment burden':'নমুনা কিস্তির চাপ হিসাব করুন',
+  'Prototype limitation / প্রোটোটাইপের সীমাবদ্ধতা':'প্রোটোটাইপের সীমাবদ্ধতা',
+  'All accounts, transactions, scores and risk signals are fictional. Document selection stays in this browser and files are not uploaded. No real MFS connection, government or bank verification, fraud detection, AI model, credit bureau or loan decision is performed.':'সব অ্যাকাউন্ট, লেনদেন, স্কোর ও ঝুঁকির সংকেত কাল্পনিক। নির্বাচিত নথি শুধু এই ব্রাউজারেই থাকে; কোথাও আপলোড হয় না। কোনো বাস্তব মোবাইল আর্থিক সেবা, সরকারি বা ব্যাংক যাচাই, জালিয়াতি শনাক্তকরণ, AI মডেল, ক্রেডিট ব্যুরো বা ঋণের সিদ্ধান্ত এখানে ব্যবহৃত হয় না।',
+  'Please enter a name, email and a demo password of at least 6 characters.':'নাম, ইমেইল এবং কমপক্ষে ৬ অক্ষরের নমুনা পাসওয়ার্ড দিন।',
+  'Demo account created for ':'এর জন্য নমুনা অ্যাকাউন্ট তৈরি হয়েছে: ',
+  '. Session only; nothing was transmitted or permanently saved.':'. এটি শুধু সাময়িক সেশন; কোনো তথ্য পাঠানো বা স্থায়ীভাবে সংরক্ষণ করা হয়নি।',
+  'Enter the demo email and password.':'নমুনা ইমেইল ও পাসওয়ার্ড দিন।',
+  'Demo session started. This is not real authentication.':'নমুনা সেশন শুরু হয়েছে। এটি প্রকৃত লগইন ব্যবস্থা নয়।',
+  'Demo session ended.':'নমুনা সেশন শেষ হয়েছে।',
+  'Signed in: ':'লগইন করেছেন: ',
+  'Today':'আজ',
+  'Sample transaction':'নমুনা লেনদেন',
+  'Enter a valid positive amount.':'সঠিক ধনাত্মক পরিমাণ লিখুন।',
+  'Sample transaction added to this temporary demo session.':'এই সাময়িক নমুনা সেশনে লেনদেন যোগ হয়েছে।',
+  'Please enter valid financial values.':'সঠিক আর্থিক তথ্য লিখুন।',
+  'Illustrative readiness indicator':'নমুনা আর্থিক প্রস্তুতির সূচক',
+  'Monthly surplus: ':'মাসিক উদ্বৃত্ত: ',
+  'Sample risk band: ':'নমুনা ঝুঁকির স্তর: ',
+  'Lower (illustrative)':'তুলনামূলক কম (নমুনা)',
+  'Moderate (illustrative)':'মাঝারি (নমুনা)',
+  'High':'উচ্চ',
+  'This is a transparent arithmetic demonstration, not an AI credit score, bureau score, eligibility decision or lending recommendation.':'এটি সাধারণ গাণিতিক হিসাবের নমুনা; AI ক্রেডিট স্কোর, ক্রেডিট ব্যুরোর স্কোর, ঋণ পাওয়ার যোগ্যতা বা ঋণের সুপারিশ নয়।',
+  'Choose a sample document first.':'আগে একটি নমুনা নথি নির্বাচন করুন।',
+  'Demo document selected: ':'নমুনা নথি নির্বাচন করা হয়েছে: ',
+  '. No upload, authenticity check, registry lookup or ownership verification was performed.':'. কোনো আপলোড, সত্যতা যাচাই, রেজিস্ট্রি অনুসন্ধান বা মালিকানা যাচাই করা হয়নি।',
+  'Enter valid sample transaction values.':'সঠিক নমুনা লেনদেনের তথ্য দিন।',
+  'Illustrative review flags':'নমুনা পর্যালোচনার সংকেত',
+  'Unusually large sample amount':'নমুনা লেনদেনের পরিমাণ অস্বাভাবিক বেশি',
+  'High sample transaction frequency':'নমুনা লেনদেনের সংখ্যা অস্বাভাবিক বেশি',
+  'Not a fraud finding. No real transaction was analysed.':'এটি জালিয়াতির প্রমাণ নয়। কোনো বাস্তব লেনদেন বিশ্লেষণ করা হয়নি।',
+  'No demo flags triggered.':'নমুনায় কোনো সতর্ক সংকেত পাওয়া যায়নি।',
+  'This does not establish that a transaction is safe or genuine.':'এতে কোনো লেনদেন নিরাপদ বা আসল প্রমাণিত হয় না।',
+  'Enter valid sample amounts.':'সঠিক নমুনা পরিমাণ লিখুন।',
+  'High illustrative burden':'উচ্চ কিস্তির চাপ (নমুনা)',
+  'Moderate illustrative burden':'মাঝারি কিস্তির চাপ (নমুনা)',
+  'Lower illustrative burden':'তুলনামূলক কম কিস্তির চাপ (নমুনা)',
+  'Sample instalment-to-income ratio: ':'আয়ের তুলনায় নমুনা কিস্তির অনুপাত: ',
+  'This is a simple ratio demonstration, not a trained default-prediction model.':'এটি একটি সাধারণ অনুপাতের হিসাব; প্রশিক্ষিত ঋণখেলাপি পূর্বাভাস মডেল নয়।'
+});
+
+
+
+// CREBIT FINAL FEATURE TRANSLATIONS
+Object.assign(translations, {
+  "CREBIT · FINANCIAL INTELLIGENCE": "CREBIT · আর্থিক বুদ্ধিমত্তা",
+  "CREBIT AI-Powered Credit Intelligence & Loan Risk Management": "CREBIT: AI-চালিত ক্রেডিট বিশ্লেষণ ও ঋণ ঝুঁকি ব্যবস্থাপনা",
+  "Your Financial Potential Goes Beyond Your Bank Balance.": "আপনার আর্থিক সক্ষমতা শুধু ব্যাংক ব্যালেন্সের মধ্যে সীমাবদ্ধ নয়।",
+  "CREBIT is a proposed AI-powered FinTech platform. Its goal is to help banks and financial institutions understand an individual's or business's financial capacity, income, expenses, transactions, assets and repayment behaviour before lending.": "CREBIT একটি প্রস্তাবিত AI-চালিত ফিনটেক প্ল্যাটফর্ম। ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বুঝতে ব্যাংক ও আর্থিক প্রতিষ্ঠানকে সহায়তা করাই এর লক্ষ্য।",
+  "AI Credit Scoring": "AI-ভিত্তিক ক্রেডিট স্কোরিং",
+  "Analyse income, expenses, transactions, existing loans and repayment behaviour to prepare a proposed credit score and financial profile.": "A proposed credit score and financial profile based on income, expenses, transactions, existing loans and repayment behaviour.",
+  "Income Analysis": "আয় বিশ্লেষণ",
+  "Expense Analysis": "ব্যয় বিশ্লেষণ",
+  "Credit Profile": "ক্রেডিট প্রোফাইল",
+  "MFS Transaction Analysis": "মোবাইল আর্থিক সেবা লেনদেন বিশ্লেষণ",
+  "Subject to authorised data access, the proposed system would analyse bKash, Nagad and Rocket transactions to understand income and cash-flow patterns.": "A proposed way to understand income and cash-flow patterns by analysing bKash, Nagad and Rocket transactions, subject to authorised data access.",
+  "Financial Health Assessment": "আর্থিক সুস্থতা মূল্যায়ন",
+  "Assess income, expenses, debt burden, cash flow and the customer's potential ability to repay instalments.": "An assessment of a customer's income, expenses, debt burden, cash flow and potential ability to repay instalments.",
+  "Asset Verification": "সম্পদ যাচাই",
+  "Land: Proposed workflow to review deeds, land records and mutation documents.": "জমি: দলিল, খতিয়ান ও নামজারি নথি পর্যালোচনার প্রস্তাবিত ব্যবস্থা।",
+  "Vehicle: Ownership verification for cars and motorcycles.": "যানবাহন: গাড়ি ও মোটরসাইকেলের মালিকানা যাচাইয়ের প্রস্তাবিত ব্যবস্থা।",
+  "FDR: Fixed deposit verification through the relevant bank.": "এফডিআর: সংশ্লিষ্ট ব্যাংকের মাধ্যমে স্থায়ী আমানত যাচাইয়ের প্রস্তাবিত ব্যবস্থা।",
+  "Business & Guarantor Verification": "ব্যবসা ও জামিনদার যাচাই",
+  "Review business legitimacy, ownership and financial condition.": "ব্যবসার বৈধতা, মালিকানা ও আর্থিক অবস্থা পর্যালোচনা।",
+  "Review the guarantor's identity and financial capacity.": "জামিনদারের পরিচয় ও আর্থিক সক্ষমতা পর্যালোচনা।",
+  "Review supporting evidence where required.": "প্রয়োজন অনুযায়ী সহায়ক প্রমাণপত্র পর্যালোচনা।",
+  "AI Fraud Detection & Risk Assessment": "AI-ভিত্তিক জালিয়াতি শনাক্তকরণ ও ঝুঁকি মূল্যায়ন",
+  "Proposed risk indicators to help identify forged or altered documents, duplicate files and suspicious transaction patterns.": "জাল বা পরিবর্তিত নথি, একই নথির একাধিক কপি এবং সন্দেহজনক লেনদেনের ধরন শনাক্তে সহায়ক ঝুঁকির সংকেত তৈরির প্রস্তাব।",
+  "Low Risk": "কম ঝুঁকি",
+  "Medium Risk": "মাঝারি ঝুঁকি",
+  "High Risk": "উচ্চ ঝুঁকি",
+  "Business Loan — Document Verification Checklist": "ব্যবসায়িক ঋণ — নথি যাচাইয়ের তালিকা",
+  "A proposed checklist for identifying the documents required according to the business type and loan amount.": "ব্যবসার ধরন ও ঋণের পরিমাণ অনুযায়ী প্রয়োজনীয় কাগজপত্র নির্ধারণের প্রস্তাবিত তালিকা।",
+  "Legal & Ownership Documents": "Legal and Ownership Documents নথি",
+  "Land & Business Premises Documents": "জমি ও ব্যবসা প্রতিষ্ঠানের নথি",
+  "Financial Documents": "আর্থিক নথি",
+  "Business Operations & Assets": "Business Operations and Assets",
+  "Trade License": "ট্রেড লাইসেন্স",
+  "TIN and BIN Certificates": "টিআইএন ও বিআইএন সনদ",
+  "RJSC Registration Certificate": "আরজেএসসি নিবন্ধন সনদ",
+  "Certificate of Incorporation": "কোম্পানি নিবন্ধন সনদ",
+  "Partnership Deed": "অংশীদারি চুক্তিপত্র",
+  "MOA and AOA": "মেমোরেন্ডাম ও আর্টিকেলস অব অ্যাসোসিয়েশন",
+  "Owners' and directors' NID documents": "মালিক ও পরিচালকদের জাতীয় পরিচয়পত্র",
+  "Land Deed, Mutation and Khatian": "জমির দলিল, নামজারি ও খতিয়ান",
+  "Stamp Paper Agreement": "স্ট্যাম্প পেপারে সম্পাদিত চুক্তি",
+  "Rental / Lease Agreement": "ভাড়া বা লিজ চুক্তি",
+  "Office, factory and warehouse documents": "অফিস, কারখানা ও গুদামের নথি",
+  "Business address and premises photographs": "Business address and photographs of the premises",
+  "Business Bank Statement": "ব্যবসায়িক ব্যাংক বিবরণী",
+  "Income Statement": "আয় বিবরণী",
+  "Profit & Loss Statement": "লাভ-ক্ষতির হিসাব",
+  "Balance Sheet": "ব্যালেন্স শিট",
+  "Tax Return and VAT Return": "কর রিটার্ন ও ভ্যাট রিটার্ন",
+  "Sales & Purchase Records": "বিক্রয় ও ক্রয় সংক্রান্ত হিসাব",
+  "Existing Loan Information": "বিদ্যমান ঋণের তথ্য",
+  "Employee and payroll information": "Employee and payroll information",
+  "Inventory Records": "মজুত পণ্যের হিসাব",
+  "Machinery and Equipment": "যন্ত্রপাতি ও সরঞ্জাম",
+  "Business vehicles": "Business-owned vehicles",
+  "Asset ownership and valuation": "Asset ownership and valuation records",
+  "Evidence of business operations": "Evidence of business operations",
+  "Loan Security System": "ঋণের নিরাপত্তা ব্যবস্থা",
+  "Repayment Capacity: Whether the customer can make regular instalment payments.": "কিস্তি পরিশোধের সক্ষমতা: গ্রাহক নিয়মিত কিস্তি দিতে পারবেন কি না।",
+  "Collateral Security: Ownership and value of land, houses, vehicles, FDRs and other assets.": "জামানত: জমি, বাড়ি, গাড়ি, এফডিআর ও অন্যান্য সম্পদের মালিকানা এবং মূল্য।",
+  "Guarantor Security: The guarantor's identity and financial capacity.": "জামিনদারের নিশ্চয়তা: The guarantor's identity and financial capacity.",
+  "Loan Default Management": "ঋণ খেলাপি ঝুঁকি ব্যবস্থাপনা",
+  "Automated Payment Reminder": "স্বয়ংক্রিয় কিস্তি পরিশোধের স্মরণবার্তা",
+  "Overdue Alert": "বকেয়া কিস্তির সতর্কবার্তা",
+  "AI Early Warning Concept": "AI-ভিত্তিক আগাম সতর্কতার ধারণা",
+  "Loan Rescheduling Assessment": "ঋণ পুনঃতফসিল মূল্যায়ন",
+  "Collateral and Guarantor Information": "জামানত ও জামিনদারের তথ্য",
+  "How CREBIT Works — Proposed Workflow": "CREBIT যেভাবে কাজ করবে — প্রস্তাবিত ধাপ",
+  "Registration": "নিবন্ধন",
+  "Identity Verification": "পরিচয় যাচাই",
+  "Document Submission": "নথি জমা",
+  "Financial Analysis": "আর্থিক বিশ্লেষণ",
+  "Fraud Detection": "জালিয়াতি শনাক্তকরণ",
+  "Risk Report": "ঝুঁকি প্রতিবেদন",
+  "Bank Review": "ব্যাংকের পর্যালোচনা",
+  "Final Loan Decision": "ঋণের চূড়ান্ত সিদ্ধান্ত",
+  "Important: CREBIT is intended to provide supporting information and risk assessments only. The final decision to approve or reject a loan remains with an authorised officer of the relevant bank or financial institution.": "গুরুত্বপূর্ণ: CREBIT-এর উদ্দেশ্য শুধু সিদ্ধান্ত গ্রহণে সহায়ক তথ্য ও ঝুঁকি মূল্যায়ন দেওয়া। ঋণ অনুমোদন বা বাতিলের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট ব্যাংক বা আর্থিক প্রতিষ্ঠানের অনুমোদিত কর্মকর্তা নেবেন।",
+  "Potential Partners": "সম্ভাব্য সহযোগী প্রতিষ্ঠান",
+  "Commercial Banks and NBFIs": "বাণিজ্যিক ব্যাংক ও আর্থিক প্রতিষ্ঠান",
+  "Bangladesh Bank and Credit Bureau": "বাংলাদেশ ব্যাংক ও ক্রেডিট ব্যুরো",
+  "Ministry of Land": "Ministry of Land",
+  "Authorised asset verification organisations": "অনুমোদিত সম্পদ যাচাইকারী প্রতিষ্ঠান",
+  "Technology Stack": "প্রস্তাবিত প্রযুক্তি কাঠামো",
+  "Machine Learning": "মেশিন লার্নিং",
+  "Computer Vision": "কম্পিউটার ভিশন",
+  "Secure API Integration": "নিরাপদ API সংযোগ",
+  "Proposed technologies for implementation in a future development phase.": "পরবর্তী উন্নয়ন পর্যায়ে বাস্তবায়নের জন্য প্রস্তাবিত প্রযুক্তি।",
+  "Revenue Model": "আয়ের মডেল",
+  "Monthly Credit Score Subscription": "মাসিক ক্রেডিট স্কোর সাবস্ক্রিপশন",
+  "One-Time Loan Assessment Fee": "এককালীন ঋণ মূল্যায়ন ফি",
+  "Business Loan Assessment Fee": "ব্যবসায়িক ঋণ মূল্যায়ন ফি",
+  "Asset Verification Fee": "সম্পদ যাচাই ফি",
+  "Bank and NBFI Service Fee": "ব্যাংক ও আর্থিক প্রতিষ্ঠানের সেবা ফি",
+  "Premium Financial Report": "প্রিমিয়াম আর্থিক প্রতিবেদন",
+  "Our Mission — A New Horizon for Financial Inclusion": "আমাদের লক্ষ্য — আর্থিক অন্তর্ভুক্তির নতুন দিগন্ত",
+  "CREBIT aims to build a smart financial ecosystem where individuals and businesses are not assessed only by bank balance or conventional credit history. By analysing income, business activity, transactions, assets and repayment behaviour, banks could make more informed and responsible lending decisions.": "CREBIT-এর লক্ষ্য এমন একটি স্মার্ট আর্থিক ব্যবস্থা গড়ে তোলা, যেখানে ব্যক্তি বা ব্যবসার আর্থিক সক্ষমতা শুধু ব্যাংক ব্যালেন্স বা প্রচলিত ক্রেডিট ইতিহাস দিয়ে বিচার করা হবে না। প্রকৃত আয়, ব্যবসা, লেনদেন, সম্পদ ও ঋণ পরিশোধের আচরণ বিশ্লেষণের মাধ্যমে ব্যাংক আরও তথ্যভিত্তিক ও দায়িত্বশীল ঋণ প্রদানের সিদ্ধান্ত নিতে পারবে।",
+  "CREBIT — Making Credit Smarter, Safer & More Inclusive.": "CREBIT — ঋণ ব্যবস্থাকে আরও বুদ্ধিমান, নিরাপদ ও অন্তর্ভুক্তিমূলক করা।",
+  "Primary SDG: SDG 8 — Decent Work and Economic Growth (Target 8.3).": "প্রধান টেকসই উন্নয়ন লক্ষ্য: SDG 8 — শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি (লক্ষ্য ৮.৩)।",
+  "Supporting SDG: SDG 9 — Industry, Innovation and Infrastructure.": "সহায়ক টেকসই উন্নয়ন লক্ষ্য: SDG 9 — শিল্প, উদ্ভাবন ও অবকাঠামো।",
+  "Prototype & Data Disclaimer:": "প্রোটোটাইপ ও তথ্য ব্যবহারের ঘোষণা:",
+  "This Round 1 frontend is a static concept demonstration. No real bank, MFS, government registry or credit bureau API is connected. No actual AI model, document verification, fraud detection or loan decision is running. All workflows and features shown are proposals; no real financial information is collected or stored.": "এই Round 1 ফ্রন্টএন্ডটি একটি স্থির ধারণাভিত্তিক প্রদর্শনী। এখানে কোনো বাস্তব ব্যাংক, মোবাইল আর্থিক সেবা, সরকারি নিবন্ধন ব্যবস্থা বা ক্রেডিট ব্যুরোর API সংযুক্ত নেই। কোনো প্রকৃত AI মডেল, নথি যাচাই, জালিয়াতি শনাক্তকরণ বা ঋণের সিদ্ধান্ত কার্যকর নয়। প্রদর্শিত সব ব্যবস্থা ও ফিচার প্রস্তাবিত; কোনো বাস্তব আর্থিক তথ্য সংগ্রহ বা সংরক্ষণ করা হয় না।"
+});
+
+const englishTranslations = {
+  "CREBIT একটি প্রস্তাবিত AI-powered FinTech Platform। ব্যাংক ও আর্থিক প্রতিষ্ঠানকে ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে সহায়তা করাই এর লক্ষ্য।": "CREBIT একটি প্রস্তাবিত AI-চালিত ফিনটেক প্ল্যাটফর্ম। ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বুঝতে ব্যাংক ও আর্থিক প্রতিষ্ঠানকে সহায়তা করাই এর লক্ষ্য।",
+  "আয়, ব্যয়, লেনদেন, বিদ্যমান ঋণ এবং repayment behaviour বিশ্লেষণের মাধ্যমে প্রস্তাবিত credit score ও financial profile তৈরি।": "A proposed credit score and financial profile based on income, expenses, transactions, existing loans and repayment behaviour.",
+  "অনুমোদিত তথ্যপ্রাপ্তির ভিত্তিতে bKash, Nagad and Rocket-এর লেনদেন বিশ্লেষণ করে আয় ও cash-flow pattern বোঝার পরিকল্পনা।": "A proposed way to understand income and cash-flow patterns by analysing bKash, Nagad and Rocket transactions, subject to authorised data access.",
+  "গ্রাহকের আয়, ব্যয়, ঋণের বোঝা, cash flow এবং কিস্তি পরিশোধের সম্ভাব্য সক্ষমতা মূল্যায়ন।": "An assessment of a customer's income, expenses, debt burden, cash flow and potential ability to repay instalments.",
+  "Proposed risk indicators to help identify forged or altered documents, duplicate submissions and suspicious transaction patterns.": "জাল বা পরিবর্তিত নথি, একই নথির একাধিক কপি এবং সন্দেহজনক লেনদেনের ধরন শনাক্তে সহায়ক ঝুঁকির সংকেত তৈরির প্রস্তাব।",
+  "A proposed checklist of documents based on the type of business and the requested loan amount.": "ব্যবসার ধরন ও ঋণের পরিমাণ অনুযায়ী প্রয়োজনীয় কাগজপত্র নির্ধারণের প্রস্তাবিত তালিকা।",
+  "CREBIT is designed to provide supporting information and risk assessments only. The final decision to approve or reject a loan will be made by an authorised officer of the relevant bank or financial institution.": "CREBIT-এর উদ্দেশ্য শুধু সিদ্ধান্ত গ্রহণে সহায়ক তথ্য ও ঝুঁকি মূল্যায়ন দেওয়া। ঋণ অনুমোদন বা বাতিলের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট ব্যাংক বা আর্থিক প্রতিষ্ঠানের অনুমোদিত কর্মকর্তা নেবেন।",
+  "Technologies proposed for implementation during a future development phase.": "পরবর্তী উন্নয়ন পর্যায়ে বাস্তবায়নের জন্য প্রস্তাবিত প্রযুক্তি।",
+  "CREBIT aims to build a smarter financial ecosystem where an individual's or business's financial capacity is not judged only by bank balance or traditional credit history. By analysing income, business activity, transactions, assets and repayment behaviour, banks can make more informed and responsible lending decisions.": "CREBIT-এর লক্ষ্য এমন একটি স্মার্ট আর্থিক ব্যবস্থা গড়ে তোলা, যেখানে ব্যক্তি বা ব্যবসার আর্থিক সক্ষমতা শুধু ব্যাংক ব্যালেন্স বা প্রচলিত ক্রেডিট ইতিহাস দিয়ে বিচার করা হবে না। প্রকৃত আয়, ব্যবসা, লেনদেন, সম্পদ ও ঋণ পরিশোধের আচরণ বিশ্লেষণের মাধ্যমে ব্যাংক আরও তথ্যভিত্তিক ও দায়িত্বশীল ঋণ প্রদানের সিদ্ধান্ত নিতে পারবে।",
+  "This Round 1 frontend is a static concept demonstration. It is not connected to any real bank, mobile financial service, government registry or credit bureau API. No actual AI model, document verification, fraud detection or loan decision is operating. All workflows and features shown are proposals; no real financial information is collected or stored.": "এই Round 1 ফ্রন্টএন্ডটি একটি স্থির ধারণাভিত্তিক প্রদর্শনী। এখানে কোনো বাস্তব ব্যাংক, মোবাইল আর্থিক সেবা, সরকারি নিবন্ধন ব্যবস্থা বা ক্রেডিট ব্যুরোর API সংযুক্ত নেই। কোনো প্রকৃত AI মডেল, নথি যাচাই, জালিয়াতি শনাক্তকরণ বা ঋণের সিদ্ধান্ত কার্যকর নয়। প্রদর্শিত সব ব্যবস্থা ও ফিচার প্রস্তাবিত; কোনো বাস্তব আর্থিক তথ্য সংগ্রহ বা সংরক্ষণ করা হয় না।"
+};
+
+// CREBIT exact bilingual corrections.
+Object.assign(englishTranslations, {
+  'CREBIT একটি প্রস্তাবিত AI-powered FinTech Platform। ব্যাংক ও আর্থিক প্রতিষ্ঠানকে ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে সহায়তা করাই এর লক্ষ্য।': 'CREBIT is a proposed AI-powered fintech platform. Its goal is to help banks and financial institutions assess the true financial capacity, income, expenses, transactions, assets and repayment behaviour of individuals and businesses before lending.'
+});
+Object.assign(translations, {
+  'CREBIT is designed to provide supporting information and risk assessments only. The final decision to approve or reject a loan will be made by an authorised officer of the relevant bank or financial institution.': 'CREBIT-এর উদ্দেশ্য শুধু সিদ্ধান্ত গ্রহণে সহায়ক তথ্য ও ঝুঁকি মূল্যায়ন দেওয়া। ঋণ অনুমোদন বা বাতিলের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট ব্যাংক বা আর্থিক প্রতিষ্ঠানের অনুমোদিত কর্মকর্তা নেবেন।',
+  "Important:": "গুরুত্বপূর্ণ:"
+});
+
+
+// Corrected exact bilingual translations.
+Object.assign(englishTranslations, {
+  'CREBIT একটি প্রস্তাবিত AI-powered FinTech Platform। ব্যাংক ও আর্থিক প্রতিষ্ঠানকে ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে সহায়তা করাই এর লক্ষ্য।': 'CREBIT is a proposed AI-powered fintech platform. Its goal is to help banks and financial institutions assess the true financial capacity, income, expenses, transactions, assets and repayment behaviour of individuals and businesses before lending.'
+});
+Object.assign(translations, {
+  "Important:": "গুরুত্বপূর্ণ:",
+  "CREBIT একটি প্রস্তাবিত AI-powered FinTech Platform। ব্যাংক ও আর্থিক প্রতিষ্ঠানকে ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে সহায়তা করাই এর লক্ষ্য।": "CREBIT একটি প্রস্তাবিত AI-চালিত ফিনটেক প্ল্যাটফর্ম। ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে ব্যাংক ও আর্থিক প্রতিষ্ঠানকে সহায়তা করাই এর লক্ষ্য।",
+  "CREBIT is designed to provide supporting information and risk assessments only. The final decision to approve or reject a loan will be made by an authorised officer of the relevant bank or financial institution.": "CREBIT শুধু সিদ্ধান্ত গ্রহণে সহায়ক তথ্য ও ঝুঁকি মূল্যায়ন প্রদান করবে। ঋণ অনুমোদন বা বাতিলের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট ব্যাংক বা আর্থিক প্রতিষ্ঠানের অনুমোদিত কর্মকর্তা নেবেন।"
+});
+
+Object.assign(englishTranslations, {
+  "CREBIT একটি প্রস্তাবিত AI-চালিত ফিনটেক প্ল্যাটফর্ম। ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে ব্যাংক ও আর্থিক প্রতিষ্ঠানকে সহায়তা করাই এর লক্ষ্য।": "CREBIT is a proposed AI-powered fintech platform. Its goal is to help banks and financial institutions analyse the true financial capacity, income, expenses, transactions, assets and repayment behaviour of individuals and businesses before lending.",
+  "CREBIT শুধু সিদ্ধান্ত গ্রহণে সহায়ক তথ্য ও ঝুঁকি মূল্যায়ন প্রদান করবে। ঋণ অনুমোদন বা বাতিলের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট ব্যাংক বা আর্থিক প্রতিষ্ঠানের অনুমোদিত কর্মকর্তা নেবেন।": "CREBIT is designed to provide supporting information and risk assessments only. The final decision to approve or reject a loan will be made by an authorised officer of the relevant bank or financial institution."
+});
+
+Object.assign(englishTranslations, {
+'CREBIT একটি প্রস্তাবিত AI-powered FinTech Platform। ব্যাংক ও আর্থিক প্রতিষ্ঠানকে ঋণ দেওয়ার আগে ব্যক্তি বা ব্যবসার প্রকৃত আর্থিক সক্ষমতা, আয়, ব্যয়, লেনদেন, সম্পদ এবং ঋণ পরিশোধের আচরণ বিশ্লেষণে সহায়তা করাই এর লক্ষ্য।': 'CREBIT is a proposed AI-powered fintech platform. Its goal is to help banks and financial institutions assess the true financial capacity, income, expenses, transactions, assets and repayment behaviour of individuals and businesses before lending.'
+});
+
 const languageToggle=document.getElementById('languageToggle');
 const themeToggle=document.getElementById('themeToggle');
 let activeLanguage='en';
@@ -1337,13 +2760,16 @@ function translateElement(el, lang){
     const original=originalTextNodes.get(el);
     const trimmed=original.trim();
     if(!trimmed) return;
-    const translated=lang==='bn'?(translations[trimmed]||trimmed):original;
-    if(lang==='bn' && translations[trimmed]){
+    const translated=lang==='bn'?(translations[trimmed]||trimmed):(englishTranslations[trimmed]||original);
+    const shouldTranslate=lang==='bn'?Boolean(translations[trimmed]):Boolean(englishTranslations[trimmed]);
+    if(shouldTranslate){
       const lead=original.match(/^\s*/)?.[0]||'';
       const trail=original.match(/\s*$/)?.[0]||'';
       const next=lead+translated+trail;
       if(el.nodeValue!==next) el.nodeValue=next;
-    } else if(lang==='en' && el.nodeValue!==original) el.nodeValue=original;
+    } else if(lang==='en' && el.nodeValue!==original) {
+      el.nodeValue=original;
+    }
     return;
   }
   if(el.nodeType!==1 || ['SCRIPT','STYLE'].includes(el.tagName)) return;
@@ -1510,4 +2936,1243 @@ languageObserver.observe(document.body,{childList:true,subtree:true});
 })();
 
 </script>
+<script src="./prototype.js"></script>
+<style>
+
+/* CREBIT FINAL VISUAL FIX */
+:root{
+ --page:#eaf4e8!important;--surface:#f5fbf2!important;
+ --card:#f5fbf2!important;--soft:#dcefd7!important;
+ --text:#193b29!important;--muted:#506b58!important;
+ --line:#b9d2b7!important;--accent:#267344!important;
+ --field:#fff!important;
+}
+html[data-theme="dark"]{
+ --page:#111a35!important;--surface:#202e52!important;
+ --card:#202e52!important;--soft:#2b3c66!important;
+ --text:#f4f6ff!important;--muted:#c4cde8!important;
+ --line:#53658f!important;--accent:#a8b9ff!important;
+ --field:#172442!important;
+ color-scheme:dark!important;
+}
+html,body{color:var(--text)!important}
+body{background:transparent!important}
+h1,h2,h3,h4,h5,h6,p,label,li,strong{ text-shadow:none!important }
+p,li,label{color:var(--text)!important}
+small,.muted,.subtitle,.description{color:var(--muted)!important}
+
+/* Turn existing boxes into consistent cards */
+[class*="card"],[class*="panel"],[class*="box"],
+[class*="feature"],[class*="workspace"],
+.cc-highlight,article,.auth-choice,
+.stat,.metric,.modal-content{
+ background:var(--card)!important;
+ color:var(--text)!important;
+ border:1px solid var(--line)!important;
+ border-radius:20px!important;
+ box-shadow:0 8px 24px rgba(20,40,30,.12)!important;
+}
+[class*="card"] p,[class*="panel"] p,
+[class*="box"] p,[class*="feature"] p,
+[class*="workspace"] p{
+ color:var(--muted)!important;
+}
+[class*="card"] h1,[class*="card"] h2,
+[class*="card"] h3,[class*="panel"] h2,
+[class*="panel"] h3,[class*="box"] h2,
+[class*="box"] h3{
+ color:var(--text)!important;
+}
+input,select,textarea{
+ background:var(--field)!important;
+ color:var(--text)!important;
+ border:1px solid var(--line)!important;
+ border-radius:12px!important;
+}
+input::placeholder,textarea::placeholder{color:var(--muted)!important}
+button,.btn,.workspace-btn{
+ border-radius:12px!important;
+}
+a{color:var(--accent)}
+img{max-width:100%}
+
+</style>
+
+<style id="crebit-card-spacing-final">
+html body .crebit-card-spacing {
+  box-sizing: border-box !important;
+  padding: 26px !important;
+  border-radius: 20px !important;
+}
+html body .crebit-card-spacing > h1,
+html body .crebit-card-spacing > h2,
+html body .crebit-card-spacing > h3,
+html body .crebit-card-spacing > h4 {
+  margin: 0 0 16px !important;
+  line-height: 1.4 !important;
+}
+html body .crebit-card-spacing > p {
+  margin: 0 0 16px !important;
+  line-height: 1.75 !important;
+}
+html body .crebit-card-spacing > :last-child {
+  margin-bottom: 0 !important;
+}
+html body .crebit-card-spacing > * + * {
+  margin-top: 12px !important;
+}
+html body .crebit-card-spacing > h1 + *,
+html body .crebit-card-spacing > h2 + *,
+html body .crebit-card-spacing > h3 + *,
+html body .crebit-card-spacing > h4 + * {
+  margin-top: 0 !important;
+}
+@media(max-width:600px) {
+  html body .crebit-card-spacing { padding: 19px !important; }
+}
+</style>
+<script>
+(function(){
+  function fixCards(){
+    document.querySelectorAll('body *').forEach(function(el){
+      if(el.closest('#nature-scene')) return;
+      const cls = typeof el.className === 'string' ? el.className : '';
+      const id = el.id || '';
+      const match = /card|panel|box|feature|workspace|highlight|metric|stat|tile/i.test(cls+' '+id);
+      if(!match) return;
+      if(el.children.length === 0) return;
+      el.classList.add('crebit-card-spacing');
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', fixCards);
+  } else { fixCards(); }
+  new MutationObserver(fixCards).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+
+<style id="crebit-auth-navbar-style">
+#crebit-auth-navbar{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:9px!important;
+ flex-wrap:wrap!important;
+ margin-left:12px!important;
+}
+#crebit-auth-navbar a{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:10px 16px!important;
+ min-height:40px!important;
+ border-radius:12px!important;
+ border:1px solid var(--line,#b9d2b7)!important;
+ background:var(--surface,#f5fbf2)!important;
+ color:var(--text,#193b29)!important;
+ text-decoration:none!important;
+ font-weight:700!important;
+ font-size:13px!important;
+ white-space:nowrap!important;
+}
+#crebit-auth-navbar a:last-child{
+ background:var(--accent,#267344)!important;
+ color:white!important;
+ border-color:var(--accent,#267344)!important;
+}
+html[data-theme="dark"] #crebit-auth-navbar a:last-child{
+ color:#111a35!important;
+}
+@media(max-width:700px){
+ #crebit-auth-navbar{gap:6px!important;margin:6px 0 0!important}
+ #crebit-auth-navbar a{padding:8px 11px!important;font-size:12px!important}
+}
+#auth-choice-dashboard{display:none!important}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="crebit-navbar-clean-final">
+/* Restore normal navbar flow and prevent overlap */
+header {
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:12px 20px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+header .crebit-nav-layout {
+  position:static!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  box-sizing:border-box!important;
+}
+header .crebit-nav-layout > * {
+  position:static!important;
+  float:none!important;
+  transform:none!important;
+  flex-shrink:0!important;
+  align-self:center!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+}
+header .crebit-nav-layout nav {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  flex:1 1 auto!important;
+  min-width:max-content!important;
+  width:auto!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+header .crebit-nav-layout nav a,
+header .crebit-nav-layout nav button,
+header #crebit-auth-navbar a,
+header .crebit-nav-layout > a,
+header .crebit-nav-layout > button {
+  display:inline-flex!important;
+  position:static!important;
+  float:none!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:max-content!important;
+  max-width:none!important;
+  height:38px!important;
+  min-height:38px!important;
+  padding:0 11px!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  word-break:normal!important;
+  line-height:1!important;
+  border:1px solid var(--line,#b9d2b7)!important;
+  border-radius:12px!important;
+  box-sizing:border-box!important;
+}
+header #crebit-auth-navbar {
+  position:static!important;
+  display:inline-flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:6px!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  height:auto!important;
+  margin:0!important;
+}
+#auth-choice-dashboard {display:none!important}
+@media(max-width:900px){
+  header {padding:10px!important}
+  header .crebit-nav-layout {justify-content:flex-start!important}
+}
+</style>
+<script id="crebit-navbar-clean-script">
+(function(){
+ function arrange(){
+   const h=document.querySelector('header');
+   if(!h)return;
+   const nav=h.querySelector('nav');
+   if(!nav)return;
+   const wrap=nav.parentElement;
+   if(wrap && wrap!==h) wrap.classList.add('crebit-nav-layout');
+   else h.classList.add('crebit-nav-layout');
+ }
+ if(document.readyState==='loading')
+   document.addEventListener('DOMContentLoaded',arrange);
+ else arrange();
+})();
+</script>
+
+
+<style id="crebit-restore-account-buttons">
+#crebit-auth-navbar{
+ display:inline-flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:7px!important;
+ margin:0 0 0 8px!important;
+ vertical-align:middle!important;
+}
+#crebit-auth-navbar a{
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:0 0 auto!important;
+ width:auto!important;
+ min-width:max-content!important;
+ height:38px!important;
+ padding:0 13px!important;
+ margin:0!important;
+ border:1px solid var(--line)!important;
+ border-radius:12px!important;
+ background:var(--surface)!important;
+ color:var(--text)!important;
+ text-decoration:none!important;
+ font-size:13px!important;
+ font-weight:700!important;
+ line-height:1!important;
+ white-space:nowrap!important;
+ box-sizing:border-box!important;
+}
+#crebit-auth-navbar a:last-child{
+ background:var(--accent)!important;
+ color:white!important;
+}
+</style>
+<script id="crebit-restore-account-script">
+(function(){
+ function restore(){
+  const nav=document.querySelector('header nav');
+  if(!nav || document.getElementById('crebit-auth-navbar')) return;
+
+  const bar=document.createElement('div');
+  bar.id='crebit-auth-navbar';
+
+  const login=document.createElement('a');
+  login.href='#login';
+  login.textContent='Log In';
+
+  const register=document.createElement('a');
+  register.href='#register';
+  register.textContent='Create Account';
+
+  bar.append(login,register);
+  nav.appendChild(bar);
+ }
+ if(document.readyState==='loading')
+  document.addEventListener('DOMContentLoaded',restore);
+ else restore();
+ setTimeout(restore,700);
+})();
+</script>
+
+
+<style id="crebit-nav-hover-final">
+header nav a,
+header nav button{
+  position:relative!important;
+  text-decoration:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+header nav a::after,
+header nav button::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:10%!important;
+  bottom:0!important;
+  width:80%!important;
+  height:2px!important;
+  background:var(--accent,#267344)!important;
+  border-radius:3px!important;
+  opacity:0!important;
+  transform:scaleX(.3)!important;
+  transition:all .2s ease!important;
+  pointer-events:none!important;
+}
+header nav a:hover::after,
+header nav button:hover::after,
+header nav a:focus-visible::after,
+header nav button:focus-visible::after{
+  opacity:1!important;
+  transform:scaleX(1)!important;
+}
+header nav a:hover,
+header nav button:hover{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body></html>
+
+
+<style id="crebit-hero-button-size-fix">
+header a, header button,
+nav a, nav button,
+#crebit-auth-navbar a {
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 15px!important;
+  font-size:13px!important;
+  line-height:1!important;
+  border-radius:11px!important;
+  box-sizing:border-box!important;
+}
+
+.hero a, .hero button,
+.hero-section a, .hero-section button,
+a[href*="prototype"], a[href*="demo"],
+button[class*="prototype"], button[class*="demo"] {
+  min-height:40px!important;
+  height:40px!important;
+  padding:0 15px!important;
+  font-size:13px!important;
+  line-height:1!important;
+  border-radius:11px!important;
+  box-sizing:border-box!important;
+}
+</style>
+
+
+
+<style id="crebit-prototype-text-center">
+header a[href="#demo"],
+header a[href*="prototype"]{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  padding:0 15px!important;
+  box-sizing:border-box!important;
+}
+header a[href="#demo"] *,
+header a[href*="prototype"] *{
+  display:inline!important;
+  text-align:center!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  vertical-align:middle!important;
+}
+</style>
+
+<style id="crebit-clean-navbar">
+header nav a,
+header nav button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+header nav a:hover,
+header nav button:hover {
+  background: transparent !important;
+}
+.crebit-brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+</style>
+
+<script id="crebit-brand-logo-script">
+document.addEventListener('DOMContentLoaded', () => {
+  const brand = [...document.querySelectorAll('header a')]
+    .find(a => /CREBIT/i.test(a.textContent) && /home/i.test(a.getAttribute('href') || ''));
+
+  if (brand && !brand.querySelector('.crebit-brand-logo')) {
+    const logo = document.createElement('img');
+    logo.src = './crebit-logo.svg';
+    logo.alt = 'CREBIT Logo';
+    logo.className = 'crebit-brand-logo';
+
+    const text = document.createElement('span');
+    text.textContent = 'CREBIT';
+
+    brand.replaceChildren(logo, text);
+    brand.style.cssText += 'display:inline-flex;align-items:center;gap:9px;text-decoration:none;';
+  }
+});
+</script>
+
+<style id="crebit-hero-buttons-center">
+a[href="#demo"],
+a[href="#how"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  line-height: 1.2 !important;
+}
+
+a[href="#demo"] *,
+a[href="#how"] * {
+  text-align: center !important;
+  line-height: inherit !important;
+}
+</style>
+
+<style id="crebit-dashboard-nav-contrast">
+/* Dashboard navigation: readable text and distinct surfaces */
+a[href*="overview"],
+a[href*="application"],
+a[href*="insights"],
+a[href*="reviewer"],
+button[aria-label*="Overview"],
+button[aria-label*="Application"],
+button[aria-label*="Insights"],
+button[aria-label*="Reviewer"] {
+  color: #174B35 !important;
+  background: #E8F3EC !important;
+  border: 1px solid #B8D7C4 !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+a[href*="overview"] *,
+a[href*="application"] *,
+a[href*="insights"] *,
+a[href*="reviewer"] * {
+  color: inherit !important;
+}
+
+[data-theme="dark"] a[href*="overview"],
+[data-theme="dark"] a[href*="application"],
+[data-theme="dark"] a[href*="insights"],
+[data-theme="dark"] a[href*="reviewer"],
+[data-theme="dark"] button[aria-label*="Overview"],
+[data-theme="dark"] button[aria-label*="Application"],
+[data-theme="dark"] button[aria-label*="Insights"],
+[data-theme="dark"] button[aria-label*="Reviewer"] {
+  color: #E8F5EC !important;
+  background: #263D34 !important;
+  border-color: #496B59 !important;
+}
+
+</style>
+
+<style id="crebit-dashboard-nav-default-colors">
+/* Always-visible default colors */
+#dashboard a,
+#dashboard button {
+  color: #174B35 !important;
+  background: #E3F0E7 !important;
+  border: 1px solid #A9CBB5 !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+
+#dashboard a *,
+#dashboard button * {
+  color: #174B35 !important;
+}
+
+[data-theme="dark"] #dashboard a,
+[data-theme="dark"] #dashboard button {
+  color: #EAF5EE !important;
+  background: #263F34 !important;
+  border-color: #527461 !important;
+}
+
+[data-theme="dark"] #dashboard a *,
+[data-theme="dark"] #dashboard button * {
+  color: #EAF5EE !important;
+}
+</style>
+
+<style id="crebit-dashboard-nav-real-fix">
+.crebit-nav-contrast-fix {
+  color: #174B35 !important;
+  background: #DCEFE2 !important;
+  border: 1px solid #9CC9AA !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #174B35 !important;
+}
+html[data-theme="dark"] .crebit-nav-contrast-fix,
+body.dark .crebit-nav-contrast-fix {
+  color: #F0FFF4 !important;
+  background: #263F32 !important;
+  border-color: #6A9B7B !important;
+  -webkit-text-fill-color: #F0FFF4 !important;
+}
+</style>
+
+<script id="crebit-dashboard-nav-real-fix-script">
+(() => {
+  const labels = ['overview', 'application', 'insights', 'reviewer view'];
+
+  function fixDashboardNav() {
+    document.querySelectorAll('a, button, [role="tab"]').forEach(el => {
+      const text = (el.innerText || el.textContent || '')
+        .replace(/[⌂＋◈▣]/g, '').trim().toLowerCase();
+
+      if (labels.some(label => text === label)) {
+        el.classList.add('crebit-nav-contrast-fix');
+        el.querySelectorAll('*').forEach(child => {
+          child.style.setProperty('color', 'inherit', 'important');
+          child.style.setProperty('-webkit-text-fill-color', 'inherit', 'important');
+        });
+      }
+    });
+  }
+
+  fixDashboardNav();
+  new MutationObserver(fixDashboardNav).observe(document.body, {
+    childList: true, subtree: true
+  });
+})();
+</script>
+
+<style id="crebit-customer-readiness-color-fix">
+/* Customer workspace readiness indicator */
+#customer-workspace [style*="pink"],
+#customer-workspace [style*="rgb(236, 72, 153)"],
+#customer-workspace [style*="#ec4899"],
+#customer-workspace [style*="#db2777"] {
+  color: #176B45 !important;
+  border-color: #27875A !important;
+  accent-color: #27875A !important;
+}
+
+#customer-workspace .readiness,
+#customer-workspace .readiness *,
+#customer-workspace .progress-ring,
+#customer-workspace .progress-ring *,
+#customer-workspace .completion-ring,
+#customer-workspace .completion-ring * {
+  color: #176B45 !important;
+  stroke: #27875A;
+}
+
+[data-theme="dark"] #customer-workspace .readiness,
+[data-theme="dark"] #customer-workspace .readiness *,
+[data-theme="dark"] #customer-workspace .progress-ring,
+[data-theme="dark"] #customer-workspace .completion-ring {
+  color: #8FE0AE !important;
+  stroke: #8FE0AE;
+}
+</style>
+
+<style id="crebit-auth-forms">
+.crebit-auth-overlay{
+  position:fixed;inset:0;z-index:999999;
+  background:rgba(8,20,15,.72);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto
+}
+.crebit-auth-overlay.active{display:flex}
+.crebit-auth-modal{
+  width:min(100%,460px);background:var(--surface,#fff);
+  color:var(--text,#183b2b);border:1px solid var(--border,#d5e4da);
+  border-radius:22px;padding:30px;position:relative;
+  box-shadow:0 25px 80px #0004;max-height:94vh;overflow-y:auto
+}
+.crebit-auth-close{
+  position:absolute;right:17px;top:15px;width:36px;height:36px;
+  border-radius:50%;border:1px solid var(--border,#ddd);
+  background:var(--soft,#f2f6f2);color:var(--text,#183b2b);
+  font-size:22px;cursor:pointer
+}
+.crebit-auth-logo{
+  width:43px;height:43px;object-fit:contain;margin-bottom:13px
+}
+.crebit-auth-modal h2{font-size:27px;margin:0 0 7px}
+.crebit-auth-subtitle{font-size:13px;color:var(--muted);margin:0 0 23px;line-height:1.6}
+.crebit-auth-field{margin-bottom:15px}
+.crebit-auth-field label{
+  display:block;font-size:13px;font-weight:650;margin-bottom:7px;
+  color:var(--text)
+}
+.crebit-auth-field input{
+  width:100%;height:47px;padding:0 13px;border-radius:10px;
+  border:1px solid var(--border);background:var(--bg,var(--surface));
+  color:var(--text);font:inherit;box-sizing:border-box;outline:none
+}
+.crebit-auth-field input:focus{
+  border-color:#27875a;box-shadow:0 0 0 3px #27875a22
+}
+.crebit-auth-password{position:relative}
+.crebit-auth-password input{padding-right:65px}
+.crebit-auth-show{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:#27875a;font-size:12px;
+  font-weight:700;cursor:pointer
+}
+.crebit-auth-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;font-size:12px;margin:8px 0 18px;color:var(--text)
+}
+.crebit-auth-row label{display:flex;align-items:center;gap:7px}
+.crebit-auth-link{
+  border:0;background:none;color:#27875a;font-weight:700;
+  cursor:pointer;text-decoration:none;font-size:12px
+}
+.crebit-auth-submit{
+  width:100%;height:49px;border:0;border-radius:11px;
+  background:#23784e;color:white;font-size:14px;font-weight:750;
+  cursor:pointer;margin-top:5px
+}
+.crebit-auth-submit:hover{background:#185e3b}
+.crebit-auth-switch{
+  text-align:center;font-size:13px;color:var(--muted);margin:20px 0 0
+}
+.crebit-auth-terms{
+  display:flex;gap:9px;align-items:flex-start;font-size:12px;
+  line-height:1.5;color:var(--text);margin:15px 0
+}
+.crebit-auth-note{
+  margin-top:17px;padding:11px 12px;border-radius:9px;
+  background:var(--soft,#edf5ef);color:var(--muted);
+  font-size:11px;line-height:1.55
+}
+.crebit-auth-message{
+  display:none;padding:12px;border-radius:10px;margin:14px 0 0;
+  font-size:13px;line-height:1.5
+}
+.crebit-auth-message.success{display:block;background:#e0f3e6;color:#175b36}
+.crebit-auth-message.error{display:block;background:#fde9e7;color:#9b3028}
+@media(max-width:480px){
+  .crebit-auth-modal{padding:24px 19px;border-radius:17px}
+  .crebit-auth-modal h2{font-size:24px}
+}
+</style>
+
+<div class="crebit-auth-overlay" id="crebitAuthOverlay" aria-hidden="true">
+  <section class="crebit-auth-modal" role="dialog" aria-modal="true"
+           aria-labelledby="crebitAuthTitle">
+    <button class="crebit-auth-close" id="crebitAuthClose" type="button"
+            aria-label="Close">×</button>
+    <div id="crebitAuthContent"></div>
+  </section>
+</div>
+
+<script id="crebit-auth-forms-script">
+(() => {
+  if (window.crebitAuthFormsInstalled) return;
+  window.crebitAuthFormsInstalled = true;
+
+  const overlay = document.getElementById('crebitAuthOverlay');
+  const content = document.getElementById('crebitAuthContent');
+
+  function openAuth(mode) {
+    const register = mode === 'register';
+
+    content.innerHTML = `
+      <img class="crebit-auth-logo" src="./crebit-logo.svg" alt="CREBIT">
+      <h2 id="crebitAuthTitle">${register ? 'Create your account' : 'Welcome back'}</h2>
+      <p class="crebit-auth-subtitle">
+        ${register
+          ? 'Join CREBIT and explore your financial readiness journey.'
+          : 'Sign in to continue to your CREBIT workspace.'}
+      </p>
+
+      <form id="crebitAuthForm">
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitFullName">Full Name *</label>
+            <input id="crebitFullName" name="name" type="text"
+              placeholder="Enter your full name" autocomplete="name"
+              minlength="2" maxlength="80" required>
+          </div>` : ''}
+
+        <div class="crebit-auth-field">
+          <label for="crebitEmail">Email Address *</label>
+          <input id="crebitEmail" name="email" type="email"
+            placeholder="name@example.com" autocomplete="email" required>
+        </div>
+
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitMobile">Mobile Number *</label>
+            <input id="crebitMobile" name="mobile" type="tel"
+              placeholder="01XXXXXXXXX" autocomplete="tel"
+              pattern="01[3-9][0-9]{8}"
+              title="Enter a valid 11-digit Bangladesh mobile number"
+              maxlength="11" required>
+          </div>` : ''}
+
+        <div class="crebit-auth-field">
+          <label for="crebitPassword">Password *</label>
+          <div class="crebit-auth-password">
+            <input id="crebitPassword" name="password" type="password"
+              placeholder="${register ? 'At least 8 characters' : 'Enter your password'}"
+              autocomplete="${register ? 'new-password' : 'current-password'}"
+              minlength="8" required>
+            <button type="button" class="crebit-auth-show"
+              data-password="crebitPassword">Show</button>
+          </div>
+        </div>
+
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitConfirmPassword">Confirm Password *</label>
+            <div class="crebit-auth-password">
+              <input id="crebitConfirmPassword" name="confirmPassword"
+                type="password" placeholder="Re-enter your password"
+                autocomplete="new-password" minlength="8" required>
+              <button type="button" class="crebit-auth-show"
+                data-password="crebitConfirmPassword">Show</button>
+            </div>
+          </div>
+          <div class="crebit-auth-terms">
+            <input type="checkbox" id="crebitTerms" required>
+            <label for="crebitTerms">
+              I agree to the Terms of Use and Privacy Policy.
+            </label>
+          </div>
+        ` : `
+          <div class="crebit-auth-row">
+            <label><input type="checkbox" name="remember"> Remember me</label>
+            <button class="crebit-auth-link" type="button"
+              id="crebitForgot">Forgot password?</button>
+          </div>
+        `}
+
+        <button class="crebit-auth-submit" type="submit">
+          ${register ? 'Create Account →' : 'Log In →'}
+        </button>
+        <div class="crebit-auth-message" id="crebitAuthMessage" role="status"></div>
+      </form>
+
+      <p class="crebit-auth-switch">
+        ${register ? 'Already have an account?' : "Don't have an account?"}
+        <button type="button" class="crebit-auth-link" id="crebitAuthSwitch">
+          ${register ? 'Log In' : 'Create Account'}
+        </button>
+      </p>
+
+      <div class="crebit-auth-note">
+        Demo prototype only. Do not enter real passwords or personal information.
+        Account creation and sign-in are illustrative; no information is transmitted or saved.
+      </div>
+    `;
+
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    content.querySelector('input')?.focus();
+
+    content.querySelectorAll('[data-password]').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.password);
+        input.type = input.type === 'password' ? 'text' : 'password';
+        button.textContent = input.type === 'password' ? 'Show' : 'Hide';
+      });
+    });
+
+    document.getElementById('crebitAuthSwitch').addEventListener('click', () => {
+      openAuth(register ? 'login' : 'register');
+    });
+
+    document.getElementById('crebitAuthForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const message = document.getElementById('crebitAuthMessage');
+      const password = document.getElementById('crebitPassword').value;
+      const confirm = document.getElementById('crebitConfirmPassword');
+
+      message.className = 'crebit-auth-message';
+
+      if (register && password !== confirm.value) {
+        message.textContent = 'Your passwords do not match. Please try again.';
+        message.classList.add('error');
+        confirm.focus();
+        return;
+      }
+
+      message.textContent = register
+        ? 'Demo registration form completed successfully. Connect the backend during the implementation phase to create a real account.'
+        : 'Demo sign-in form completed. Connect the authentication service during the implementation phase to access a real account.';
+      message.classList.add('success');
+      form.querySelector('.crebit-auth-submit').textContent = 'Demo Completed ✓';
+    });
+
+    const forgot = document.getElementById('crebitForgot');
+    if (forgot) {
+      forgot.addEventListener('click', () => {
+        const message = document.getElementById('crebitAuthMessage');
+        message.textContent = 'Password recovery will be available when the authentication service is connected.';
+        message.className = 'crebit-auth-message success';
+      });
+    }
+  }
+
+  function closeAuth() {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('a,button');
+    if (!trigger) return;
+
+    const label = (trigger.innerText || trigger.textContent || '')
+      .trim().toLowerCase().replace(/\s+/g, ' ');
+
+    const href = (trigger.getAttribute('href') || '').toLowerCase();
+
+    if (href === '#login' || label === 'log in' || label === 'login') {
+      event.preventDefault();
+      openAuth('login');
+    } else if (href === '#register' ||
+               label === 'create account' || label === 'sign up') {
+      event.preventDefault();
+      openAuth('register');
+    }
+  });
+
+  document.getElementById('crebitAuthClose').addEventListener('click', closeAuth);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeAuth();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && overlay.classList.contains('active')) closeAuth();
+  });
+})();
+</script>
+
+<style id="crebit-auth-forms">
+.crebit-auth-overlay{
+  position:fixed;inset:0;z-index:999999;
+  background:rgba(8,20,15,.72);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:18px;overflow-y:auto
+}
+.crebit-auth-overlay.active{display:flex}
+.crebit-auth-modal{
+  width:min(100%,460px);background:var(--surface,#fff);
+  color:var(--text,#183b2b);border:1px solid var(--border,#d5e4da);
+  border-radius:22px;padding:30px;position:relative;
+  box-shadow:0 25px 80px #0004;max-height:94vh;overflow-y:auto
+}
+.crebit-auth-close{
+  position:absolute;right:17px;top:15px;width:36px;height:36px;
+  border-radius:50%;border:1px solid var(--border,#ddd);
+  background:var(--soft,#f2f6f2);color:var(--text,#183b2b);
+  font-size:22px;cursor:pointer
+}
+.crebit-auth-logo{
+  width:43px;height:43px;object-fit:contain;margin-bottom:13px
+}
+.crebit-auth-modal h2{font-size:27px;margin:0 0 7px}
+.crebit-auth-subtitle{font-size:13px;color:var(--muted);margin:0 0 23px;line-height:1.6}
+.crebit-auth-field{margin-bottom:15px}
+.crebit-auth-field label{
+  display:block;font-size:13px;font-weight:650;margin-bottom:7px;
+  color:var(--text)
+}
+.crebit-auth-field input{
+  width:100%;height:47px;padding:0 13px;border-radius:10px;
+  border:1px solid var(--border);background:var(--bg,var(--surface));
+  color:var(--text);font:inherit;box-sizing:border-box;outline:none
+}
+.crebit-auth-field input:focus{
+  border-color:#27875a;box-shadow:0 0 0 3px #27875a22
+}
+.crebit-auth-password{position:relative}
+.crebit-auth-password input{padding-right:65px}
+.crebit-auth-show{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:#27875a;font-size:12px;
+  font-weight:700;cursor:pointer
+}
+.crebit-auth-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;font-size:12px;margin:8px 0 18px;color:var(--text)
+}
+.crebit-auth-row label{display:flex;align-items:center;gap:7px}
+.crebit-auth-link{
+  border:0;background:none;color:#27875a;font-weight:700;
+  cursor:pointer;text-decoration:none;font-size:12px
+}
+.crebit-auth-submit{
+  width:100%;height:49px;border:0;border-radius:11px;
+  background:#23784e;color:white;font-size:14px;font-weight:750;
+  cursor:pointer;margin-top:5px
+}
+.crebit-auth-submit:hover{background:#185e3b}
+.crebit-auth-switch{
+  text-align:center;font-size:13px;color:var(--muted);margin:20px 0 0
+}
+.crebit-auth-terms{
+  display:flex;gap:9px;align-items:flex-start;font-size:12px;
+  line-height:1.5;color:var(--text);margin:15px 0
+}
+.crebit-auth-note{
+  margin-top:17px;padding:11px 12px;border-radius:9px;
+  background:var(--soft,#edf5ef);color:var(--muted);
+  font-size:11px;line-height:1.55
+}
+.crebit-auth-message{
+  display:none;padding:12px;border-radius:10px;margin:14px 0 0;
+  font-size:13px;line-height:1.5
+}
+.crebit-auth-message.success{display:block;background:#e0f3e6;color:#175b36}
+.crebit-auth-message.error{display:block;background:#fde9e7;color:#9b3028}
+@media(max-width:480px){
+  .crebit-auth-modal{padding:24px 19px;border-radius:17px}
+  .crebit-auth-modal h2{font-size:24px}
+}
+</style>
+
+<div class="crebit-auth-overlay" id="crebitAuthOverlay" aria-hidden="true">
+  <section class="crebit-auth-modal" role="dialog" aria-modal="true"
+           aria-labelledby="crebitAuthTitle">
+    <button class="crebit-auth-close" id="crebitAuthClose" type="button"
+            aria-label="Close">×</button>
+    <div id="crebitAuthContent"></div>
+  </section>
+</div>
+
+<script id="crebit-auth-forms-script">
+(() => {
+  if (window.crebitAuthFormsInstalled) return;
+  window.crebitAuthFormsInstalled = true;
+
+  const overlay = document.getElementById('crebitAuthOverlay');
+  const content = document.getElementById('crebitAuthContent');
+
+  function openAuth(mode) {
+    const register = mode === 'register';
+
+    content.innerHTML = `
+      <img class="crebit-auth-logo" src="./crebit-logo.svg" alt="CREBIT">
+      <h2 id="crebitAuthTitle">${register ? 'Create your account' : 'Welcome back'}</h2>
+      <p class="crebit-auth-subtitle">
+        ${register
+          ? 'Join CREBIT and explore your financial readiness journey.'
+          : 'Sign in to continue to your CREBIT workspace.'}
+      </p>
+
+      <form id="crebitAuthForm">
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitFullName">Full Name *</label>
+            <input id="crebitFullName" name="name" type="text"
+              placeholder="Enter your full name" autocomplete="name"
+              minlength="2" maxlength="80" required>
+          </div>` : ''}
+
+        <div class="crebit-auth-field">
+          <label for="crebitEmail">Email Address *</label>
+          <input id="crebitEmail" name="email" type="email"
+            placeholder="name@example.com" autocomplete="email" required>
+        </div>
+
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitMobile">Mobile Number *</label>
+            <input id="crebitMobile" name="mobile" type="tel"
+              placeholder="01XXXXXXXXX" autocomplete="tel"
+              pattern="01[3-9][0-9]{8}"
+              title="Enter a valid 11-digit Bangladesh mobile number"
+              maxlength="11" required>
+          </div>` : ''}
+
+        <div class="crebit-auth-field">
+          <label for="crebitPassword">Password *</label>
+          <div class="crebit-auth-password">
+            <input id="crebitPassword" name="password" type="password"
+              placeholder="${register ? 'At least 8 characters' : 'Enter your password'}"
+              autocomplete="${register ? 'new-password' : 'current-password'}"
+              minlength="8" required>
+            <button type="button" class="crebit-auth-show"
+              data-password="crebitPassword">Show</button>
+          </div>
+        </div>
+
+        ${register ? `
+          <div class="crebit-auth-field">
+            <label for="crebitConfirmPassword">Confirm Password *</label>
+            <div class="crebit-auth-password">
+              <input id="crebitConfirmPassword" name="confirmPassword"
+                type="password" placeholder="Re-enter your password"
+                autocomplete="new-password" minlength="8" required>
+              <button type="button" class="crebit-auth-show"
+                data-password="crebitConfirmPassword">Show</button>
+            </div>
+          </div>
+          <div class="crebit-auth-terms">
+            <input type="checkbox" id="crebitTerms" required>
+            <label for="crebitTerms">
+              I agree to the Terms of Use and Privacy Policy.
+            </label>
+          </div>
+        ` : `
+          <div class="crebit-auth-row">
+            <label><input type="checkbox" name="remember"> Remember me</label>
+            <button class="crebit-auth-link" type="button"
+              id="crebitForgot">Forgot password?</button>
+          </div>
+        `}
+
+        <button class="crebit-auth-submit" type="submit">
+          ${register ? 'Create Account →' : 'Log In →'}
+        </button>
+        <div class="crebit-auth-message" id="crebitAuthMessage" role="status"></div>
+      </form>
+
+      <p class="crebit-auth-switch">
+        ${register ? 'Already have an account?' : "Don't have an account?"}
+        <button type="button" class="crebit-auth-link" id="crebitAuthSwitch">
+          ${register ? 'Log In' : 'Create Account'}
+        </button>
+      </p>
+
+      <div class="crebit-auth-note">
+        Demo prototype only. Do not enter real passwords or personal information.
+        Account creation and sign-in are illustrative; no information is transmitted or saved.
+      </div>
+    `;
+
+    overlay.classList.add('active');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    content.querySelector('input')?.focus();
+
+    content.querySelectorAll('[data-password]').forEach(button => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.password);
+        input.type = input.type === 'password' ? 'text' : 'password';
+        button.textContent = input.type === 'password' ? 'Show' : 'Hide';
+      });
+    });
+
+    document.getElementById('crebitAuthSwitch').addEventListener('click', () => {
+      openAuth(register ? 'login' : 'register');
+    });
+
+    document.getElementById('crebitAuthForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const message = document.getElementById('crebitAuthMessage');
+      const password = document.getElementById('crebitPassword').value;
+      const confirm = document.getElementById('crebitConfirmPassword');
+
+      message.className = 'crebit-auth-message';
+
+      if (register && password !== confirm.value) {
+        message.textContent = 'Your passwords do not match. Please try again.';
+        message.classList.add('error');
+        confirm.focus();
+        return;
+      }
+
+      message.textContent = register
+        ? 'Demo registration form completed successfully. Connect the backend during the implementation phase to create a real account.'
+        : 'Demo sign-in form completed. Connect the authentication service during the implementation phase to access a real account.';
+      message.classList.add('success');
+      form.querySelector('.crebit-auth-submit').textContent = 'Demo Completed ✓';
+    });
+
+    const forgot = document.getElementById('crebitForgot');
+    if (forgot) {
+      forgot.addEventListener('click', () => {
+        const message = document.getElementById('crebitAuthMessage');
+        message.textContent = 'Password recovery will be available when the authentication service is connected.';
+        message.className = 'crebit-auth-message success';
+      });
+    }
+  }
+
+  function closeAuth() {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('a,button');
+    if (!trigger) return;
+
+    const label = (trigger.innerText || trigger.textContent || '')
+      .trim().toLowerCase().replace(/\s+/g, ' ');
+
+    const href = (trigger.getAttribute('href') || '').toLowerCase();
+
+    if (href === '#login' || label === 'log in' || label === 'login') {
+      event.preventDefault();
+      openAuth('login');
+    } else if (href === '#register' ||
+               label === 'create account' || label === 'sign up') {
+      event.preventDefault();
+      openAuth('register');
+    }
+  });
+
+  document.getElementById('crebitAuthClose').addEventListener('click', closeAuth);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closeAuth();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && overlay.classList.contains('active')) closeAuth();
+  });
+})();
+</script>
+
+
+<style id="crebit-clean-auth-page">
+#crebitAuthOverlay{
+  position:fixed!important;inset:0!important;
+  z-index:9999999!important;
+  padding:0!important;overflow-y:auto!important;
+  background:var(--surface,#fff)!important;
+}
+#crebitAuthOverlay.active{display:block!important}
+#crebitAuthOverlay .crebit-auth-modal{
+  display:flex!important;align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;min-height:100vh!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;padding:70px 20px 35px!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;overflow:visible!important;
+  background:var(--surface,#fff)!important;
+}
+#crebitAuthContent{
+  width:min(100%,440px)!important;
+  min-height:0!important;margin:auto!important;
+  padding:20px!important;box-sizing:border-box!important;
+}
+#crebitAuthContent .crebit-auth-logo{display:block!important}
+#crebitAuthContent h2{font-size:30px!important}
+#crebitAuthContent .crebit-auth-field input{
+  min-height:48px!important;width:100%!important;
+}
+#crebitAuthContent .crebit-auth-submit{
+  min-height:50px!important;width:100%!important;
+}
+#crebitAuthOverlay .crebit-auth-close{
+  position:fixed!important;top:20px!important;right:24px!important;
+}
+.crebit-auth-brand-panel{display:none!important}
+@media(max-width:600px){
+  #crebitAuthOverlay .crebit-auth-modal{padding:55px 12px 25px!important}
+  #crebitAuthContent{padding:15px!important}
+}
+</style>
+

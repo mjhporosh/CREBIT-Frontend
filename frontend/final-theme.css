@@ -1,0 +1,109 @@
+
+/* Make all rectangular content boxes consistent card shapes */
+.card,.feature-card,.feature,.cc-card,.cc-highlight,
+.panel,.stat-card,.metric-card,.workspace-card,
+.workspace-panel,.modal-content,.modal-card,
+.info-card,.service-card,.solution-card,.step-card,
+.dashboard-card,.content-card,.mission-card,
+.team-card,.pricing-card,.faq-item,.wallet-card,
+article,.auth-choice,
+#financial-workspace .workspace-panel,
+#financial-workspace .workspace-card {
+  border-radius:20px!important;
+  overflow:hidden;
+}
+
+/* Rounded form fields and controls */
+input,select,textarea,button,.btn,
+.workspace-btn,.workspace-tabs button,
+.badge,.tag {
+  border-radius:12px!important;
+}
+
+/* Rounded image frames and card media */
+.card img,.feature-card img,.feature img,
+.cc-card img,.workspace-card img,
+article img {
+  border-radius:14px!important;
+}
+
+/* Clear separation between card and text */
+.card,.feature-card,.feature,.cc-card,
+.panel,.workspace-card,.workspace-panel,
+.dashboard-card,.content-card,.auth-choice {
+  background:var(--card,var(--surface))!important;
+  color:var(--text)!important;
+  border:1px solid var(--line)!important;
+}
+
+/* FINAL CARD CONTENT SPACING */
+[class*="card"],
+[class*="panel"],
+[class*="box"],
+[class*="feature"],
+[class*="workspace"],
+.cc-highlight,
+article,
+.auth-choice,
+.stat,
+.metric,
+.modal-content {
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
+
+[class*="card"] h1,
+[class*="card"] h2,
+[class*="card"] h3,
+[class*="panel"] h2,
+[class*="panel"] h3,
+[class*="box"] h2,
+[class*="box"] h3,
+[class*="feature"] h2,
+[class*="feature"] h3 {
+  margin: 0 0 14px !important;
+  line-height: 1.4 !important;
+}
+
+[class*="card"] p,
+[class*="panel"] p,
+[class*="box"] p,
+[class*="feature"] p,
+[class*="workspace"] p {
+  margin: 0 0 14px !important;
+  line-height: 1.75 !important;
+}
+
+[class*="card"] p:last-child,
+[class*="panel"] p:last-child,
+[class*="box"] p:last-child,
+[class*="feature"] p:last-child {
+  margin-bottom: 0 !important;
+}
+
+[class*="card"] ul,
+[class*="card"] ol,
+[class*="panel"] ul,
+[class*="panel"] ol {
+  padding-left: 22px !important;
+  margin: 12px 0 !important;
+  line-height: 1.8 !important;
+}
+
+[class*="card"] button,
+[class*="panel"] button,
+[class*="card"] .btn {
+  margin-top: 10px !important;
+}
+
+@media(max-width:600px) {
+  [class*="card"],
+  [class*="panel"],
+  [class*="box"],
+  [class*="feature"],
+  [class*="workspace"],
+  .cc-highlight,
+  article {
+    padding: 18px !important;
+  }
+}
