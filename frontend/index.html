@@ -1589,7 +1589,19 @@ html[lang="bn"] body *:not(svg):not(path) {
 <meta name="theme-color" content="#f4f8f3">
 <meta property="og:title" content="CREBIT — Financial readiness, made visible">
 <meta property="og:description" content="Explore the CREBIT financial inclusion concept prototype and its customer, officer and admin demo workflow.">
-<style id="homepage-hide-interactive-workspace">#demo,.financial-workspace-overlay{display:none!important}</style></head>
+<style id="homepage-hide-interactive-workspace">#demo,.financial-workspace-overlay{display:none!important}</style><style id="crebit-single-account-nav-css">
+/* Final desktop account-nav guard: only the two links inside the main nav are visible. */
+@media (min-width: 621px) {
+  header .navright a[href="#login"],
+  header .navright a[href="#register"],
+  header .navright .nav-auth-link,
+  header #crebit-auth-navbar,
+  header .crebit-auth-navbar { display:none !important; }
+  header .navlinks a[href="#login"],
+  header .navlinks a[href="#register"] { display:inline-flex !important; }
+}
+</style>
+</head>
 <body>
 
 <div id="nature-scene" aria-hidden="true">
@@ -3887,40 +3899,46 @@ body.dark .crebit-nav-contrast-fix {
  });
 })();
 </script>
-</body>
-</html>
 
-
-<!-- CREBIT: remove the obsolete second account-button bar everywhere -->
-<style id="crebit-final-account-nav-fix">
-html body #crebit-auth-navbar,
-html body header #crebit-auth-navbar,
-html body nav #crebit-auth-navbar{
-  display:none!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-  width:0!important;height:0!important;margin:0!important;padding:0!important;
-}
-#auth-choice-dashboard{display:none!important}
-</style>
-<script id="crebit-final-account-nav-fix-script">
-(function(){
-  function cleanLegacyAccountBar(){
-    document.querySelectorAll('#crebit-auth-navbar').forEach(function(el){el.remove();});
-    var header=document.querySelector('header');
-    if(!header)return;
-    ['#login','#register'].forEach(function(target){
-      var links=Array.from(header.querySelectorAll('a[href]')).filter(function(a){
-        return (a.getAttribute('href')||'').trim().toLowerCase()===target;
-      });
-      links.slice(1).forEach(function(a){a.remove();});
+<script id="crebit-single-account-nav">
+(function () {
+  function enforceSingleAccountLinks() {
+    var header = document.querySelector('header');
+    if (!header) return;
+    header.querySelectorAll('#crebit-auth-navbar, .crebit-auth-navbar').forEach(function (node) {
+      node.remove();
     });
+    ['#login', '#register'].forEach(function (href) {
+      var links = Array.from(header.querySelectorAll('a[href]')).filter(function (link) {
+        return (link.getAttribute('href') || '').trim().toLowerCase() === href;
+      });
+      var primary = links.find(function (link) {
+        return link.closest('.navlinks');
+      }) || links[0];
+      links.forEach(function (link) {
+        if (link !== primary) link.remove();
+      });
+    });
+    var nav = header.querySelector('.navlinks');
+    if (nav) {
+      ['log in', 'create account'].forEach(function (label) {
+        var matches = Array.from(nav.querySelectorAll('a,button')).filter(function (el) {
+          return el.textContent.trim().toLowerCase() === label;
+        });
+        matches.slice(1).forEach(function (el) { el.remove(); });
+      });
+    }
   }
-  cleanLegacyAccountBar();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanLegacyAccountBar);
-  var observer=new MutationObserver(cleanLegacyAccountBar);
-  observer.observe(document.documentElement,{childList:true,subtree:true});
-  window.addEventListener('load',cleanLegacyAccountBar);
-  [100,500,1200,3000].forEach(function(ms){setTimeout(cleanLegacyAccountBar,ms);});
+  enforceSingleAccountLinks();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enforceSingleAccountLinks);
+  }
+  new MutationObserver(enforceSingleAccountLinks).observe(document.documentElement, {
+    childList: true, subtree: true
+  });
+  window.addEventListener('load', enforceSingleAccountLinks);
 })();
 </script>
+
+</body>
+</html>
