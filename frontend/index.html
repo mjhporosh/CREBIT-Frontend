@@ -371,6 +371,352 @@ html[lang="bn"] .activity,html[lang="bn"] .barrow,html[lang="bn"] .signal-row{li
 html[lang="bn"] .navlinks,html[lang="bn"] .navright,html[lang="bn"] .pill{font-size:14px}
 html[lang="bn"] .section-head p,html[lang="bn"] .hero p{line-height:1.9}
 
+
+/* =========================================================
+   CREBIT FINAL POLISH — Professional Indigo / Blue
+   Static Round 1 prototype. No backend or live data.
+   ========================================================= */
+
+:root{
+  --page:#f4f7fc;
+  --surface:#ffffff;
+  --surface-soft:#edf3fb;
+  --text:#17243b;
+  --subtext:#5d6b80;
+  --border:#dce4f0;
+  --accent:#315fbd;
+  --accent-strong:#244b9c;
+  --accent-soft:#eaf1ff;
+  --header-bg:rgba(255,255,255,.94);
+  --field-bg:#ffffff;
+  --radius:20px;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  background:var(--page);
+  color:var(--text);
+  font-family:'DM Sans','Hind Siliguri','Noto Sans Bengali',sans-serif;
+}
+
+html[lang="bn"] body,
+html[lang="bn"] button,
+html[lang="bn"] input,
+html[lang="bn"] select,
+html[lang="bn"] textarea{
+  font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+}
+
+header{
+  background:var(--header-bg);
+  border-color:var(--border);
+}
+
+.logo,.btn:not(.secondary){
+  background:var(--accent);
+}
+
+.btn:hover{
+  background:var(--accent-strong);
+}
+
+.accent,.kicker,.text-link{
+  color:var(--accent);
+}
+
+.eyebrow,.icon,.proof-icon{
+  background:var(--accent-soft);
+  color:var(--accent-strong);
+}
+
+.hero-visual{
+  background:linear-gradient(145deg,#e8efff 0%,#f3f6ff 55%,#e8f2fb 100%);
+}
+
+.orb{
+  background:#a9c4f5;
+}
+
+.preview,.card,.dash,.panel,.stat,.mini,.step,
+.faq details,.proof-card,.impact-box,.metric,.next-step,
+.validation-card,.architecture-card,.roadmap-item{
+  background:var(--surface);
+  color:var(--text);
+  border-color:var(--border);
+}
+
+.workflow,.section-tint{
+  background:var(--surface-soft);
+}
+
+.field input,.field select,.field textarea{
+  background:var(--field-bg);
+  color:var(--text);
+  border-color:var(--border);
+  font:inherit;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus,
+button:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(49,95,189,.28);
+  outline-offset:2px;
+  border-color:var(--accent);
+}
+
+.field input::placeholder,.field textarea::placeholder{
+  color:var(--subtext);
+  opacity:.85;
+}
+
+.metric-note{
+  background:#fff8e9;
+  color:#70552b;
+  border-color:#ead8b3;
+}
+
+.demo-disclaimer{
+  background:#fff8e9;
+  color:#70552b;
+  border-color:#ead8b3;
+}
+
+.progress,.bar{
+  background:#e4eaf4;
+}
+
+.progress span,.bar i{
+  background:linear-gradient(90deg,#315fbd,#78a4ed);
+}
+
+.tag,.success{
+  background:#e7f5ed;
+  color:#276b4c;
+}
+
+.side,.impact{
+  background:#17243b;
+  color:#f4f7fc;
+}
+
+.side button{
+  color:#d8e2f3;
+}
+
+.side button.active,.side button:hover{
+  background:#315fbd;
+  color:#ffffff;
+}
+
+.impact-box{
+  background:#22334f;
+  border-color:#3c5275;
+}
+
+.impact-box strong{
+  color:#a9c5ff;
+}
+
+.impact .section-head p,.impact-box p{
+  color:#d1dced;
+}
+
+.toast{
+  background:#17243b;
+  color:#ffffff;
+}
+
+/* Remove old Bangladesh flag / river / bridge decorations. */
+.bd-ribbon,.bd-flag,.bd-ribbon-mark,.bd-landscape,
+.bd-sun,.bd-river,.bd-bridge{
+  display:none!important;
+}
+
+/* Keep all legacy rose tokens aligned with the active blue palette. */
+:root{
+  --rose:var(--accent);
+  --rose-deep:var(--accent-strong);
+  --rose2:var(--accent-soft);
+}
+
+/* Dark mode: consistent surfaces, readable text and controls. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b1424;
+  --surface:#152238;
+  --surface-soft:#1d2d47;
+  --text:#edf3ff;
+  --subtext:#b5c2d8;
+  --border:#2b3d59;
+  --accent:#8db3ff;
+  --accent-strong:#b4ccff;
+  --accent-soft:#263a5d;
+  --header-bg:rgba(11,20,36,.96);
+  --field-bg:#1d2d47;
+  --rose:#8db3ff;
+  --rose-deep:#b4ccff;
+  --rose2:#263a5d;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] header{
+  background-color:var(--page);
+  color:var(--text);
+}
+
+html[data-theme="dark"] .navlinks,
+html[data-theme="dark"] .micro,
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .section-head p,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .step p,
+html[data-theme="dark"] .faq details p,
+html[data-theme="dark"] .activity span,
+html[data-theme="dark"] .stat span,
+html[data-theme="dark"] .mini span,
+html[data-theme="dark"] .insight p,
+html[data-theme="dark"] .signal-foot,
+html[data-theme="dark"] .foot p{
+  color:var(--subtext)!important;
+}
+
+html[data-theme="dark"] .preview,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dash,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .step,
+html[data-theme="dark"] .faq details,
+html[data-theme="dark"] .proof-card,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .next-step,
+html[data-theme="dark"] .floating,
+html[data-theme="dark"] .validation-card,
+html[data-theme="dark"] .architecture-card,
+html[data-theme="dark"] .roadmap-item{
+  background:var(--surface)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .btn.secondary{
+  background:var(--surface-soft)!important;
+  color:var(--text)!important;
+  border-color:var(--border)!important;
+}
+
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder{
+  color:var(--subtext)!important;
+}
+
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .dash-head h3,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .step h3,
+html[data-theme="dark"] .panel h4,
+html[data-theme="dark"] .faq summary,
+html[data-theme="dark"] .activity-copy b,
+html[data-theme="dark"] .proof-card h3,
+html[data-theme="dark"] .trust strong{
+  color:var(--text)!important;
+}
+
+html[data-theme="dark"] .workflow,
+html[data-theme="dark"] .section-tint{
+  background:#111e32!important;
+}
+
+html[data-theme="dark"] .impact,
+html[data-theme="dark"] footer{
+  background:#080f1d!important;
+  color:var(--text)!important;
+}
+
+html[data-theme="dark"] .impact-box{
+  background:#152238!important;
+  border-color:var(--border)!important;
+}
+
+html[data-theme="dark"] .metric-note,
+html[data-theme="dark"] .demo-disclaimer{
+  background:#3a3325!important;
+  color:#f3d9a8!important;
+  border-color:#665538!important;
+}
+
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .success{
+  background:#203b33!important;
+  color:#9ce0b9!important;
+}
+
+html[data-theme="dark"] .progress,
+html[data-theme="dark"] .bar{
+  background:#35445d!important;
+}
+
+html[data-theme="dark"] .status{
+  background:#453925!important;
+  color:#f0d29a!important;
+}
+
+html[data-theme="dark"] .review,
+html[data-theme="dark"] .activity-item,
+html[data-theme="dark"] .panel-heading,
+html[data-theme="dark"] .trust-inner{
+  border-color:var(--border)!important;
+}
+
+@media(max-width:760px){
+  .bd-ribbon,.bd-landscape{display:none!important}
+}
+
+@media(max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  header{min-height:66px;height:auto}
+  .nav{gap:8px;flex-wrap:wrap}
+  .navright{gap:5px}
+  .control-pill{min-width:0;padding:8px 9px;font-size:12px}
+  .navright>.pill:not(.control-pill),
+  .navright>.btn{display:none}
+  .hero{padding:38px 0}
+  .hero-visual{min-height:0;padding:14px}
+  .preview{max-width:100%;padding:16px}
+  .floating{position:relative;right:auto;bottom:auto;display:inline-block;margin-top:10px}
+  .cards,.steps,.stats,.impact-grid,.apply-form,.dash-lower{
+    grid-template-columns:1fr;
+  }
+  .field.full,.form-actions{grid-column:1}
+  .cta{padding:24px;display:block}
+  .cta .btn{margin-top:16px;max-width:100%;white-space:normal}
+  .dash{padding:15px}
+  .table-wrap{overflow-x:auto}
+  .officer-table{min-width:520px}
+  section{padding:50px 0}
+  .side nav{grid-template-columns:1fr 1fr}
+  .toast{width:calc(100% - 32px);text-align:center}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -885,6 +1231,88 @@ Object.assign(translations,{
  'Questions, answered.':'সাধারণ প্রশ্নের উত্তর','Frequently asked':'সাধারণ জিজ্ঞাসা','Responsible impact':'দায়িত্বশীল প্রভাব','Technical feasibility':'প্রযুক্তিগত বাস্তবতা','Market discovery':'বাজার যাচাই','Sample profile':'নমুনা প্রোফাইল','Needs review':'পর্যালোচনা প্রয়োজন','Not sent':'পাঠানো হয়নি','Preview sample submission →':'নমুনা আবেদন দেখুন →','No data is sent or stored.':'কোনো তথ্য পাঠানো বা সংরক্ষণ করা হয় না।'
 });
 
+
+Object.assign(translations,{
+  'Customer workspace · Sample profile':'গ্রাহক ড্যাশবোর্ড · নমুনা প্রোফাইল',
+  'Good morning, Ayesha':'সুপ্রভাত, আয়েশা',
+  'Here’s a simple view of the financial signals in your sample profile.':'আপনার নমুনা প্রোফাইলের আর্থিক তথ্যের একটি সহজ চিত্র এখানে দেখুন।',
+  'Illustrative readiness indicator':'নমুনাভিত্তিক প্রস্তুতির নির্দেশক',
+  'Profile completeness':'প্রোফাইলের পূর্ণতা',
+  'Financial signals':'আর্থিক সংকেত',
+  'Income consistency':'আয়ের ধারাবাহিকতা',
+  'Payment history':'পেমেন্টের ইতিহাস',
+  'Profile history':'প্রোফাইলের ইতিহাস',
+  'Recent activity':'সাম্প্রতিক কার্যক্রম',
+  'View all':'সব দেখুন',
+  'Sample profile created':'নমুনা প্রোফাইল তৈরি হয়েছে',
+  'Basic profile information':'প্রোফাইলের প্রাথমিক তথ্য',
+  'Income pattern added':'আয়ের ধরন যোগ করা হয়েছে',
+  'Regular sample income':'নিয়মিত নমুনা আয়',
+  'Application not submitted':'আবেদন জমা দেওয়া হয়নি',
+  'Waiting for customer action':'গ্রাহকের পদক্ষেপের অপেক্ষায়',
+  'Your next step: complete a sample application':'পরবর্তী ধাপ: নমুনা আবেদনটি পূরণ করুন',
+  'Income pattern':'আয়ের ধরন',
+  'Savings habit':'সঞ্চয়ের অভ্যাস',
+  'Review status':'যাচাইয়ের অবস্থা',
+  'Monthly income range':'মাসিক আয়ের পরিসর',
+  'Saving frequency':'সঞ্চয়ের সময়',
+  'Full name (sample)':'পুরো নাম (নমুনা)',
+  'Work type':'কাজের ধরন',
+  'Choose one':'একটি নির্বাচন করুন',
+  'Choose range':'পরিসর নির্বাচন করুন',
+  'Choose frequency':'সময় নির্বাচন করুন',
+  'Select work type':'কাজের ধরন নির্বাচন করুন',
+  'Daily':'দৈনিক',
+  'Weekly':'সাপ্তাহিক',
+  'Monthly':'মাসিক',
+  'Occasionally':'মাঝেমধ্যে',
+  'Not applicable':'প্রযোজ্য নয়',
+  'Demo applicant':'নমুনা আবেদনকারী',
+  'Demo preview':'নমুনা প্রদর্শন',
+  'Local preview only':'শুধু এই ব্রাউজারে নমুনা',
+  'Sample preview created for':'এর জন্য নমুনা তৈরি হয়েছে',
+  'No data was sent or saved.':'কোনো তথ্য পাঠানো বা সংরক্ষণ করা হয়নি।',
+  'Customer overview':'গ্রাহকের সারসংক্ষেপ',
+  'Sample application':'নমুনা আবেদন',
+  'Illustrative insights':'নমুনা আর্থিক তথ্য',
+  'Human reviewer view':'কর্মকর্তার পর্যালোচনা',
+  'Guided demo paused.':'ডেমো থামানো হয়েছে।',
+  'Guided demo complete. All content is fictional.':'ডেমো শেষ। সব তথ্য কাল্পনিক।',
+  'Resume guided demo':'ডেমো আবার চালান',
+  'Pause demo':'ডেমো থামান',
+  'Run guided demo':'ডেমো চালান',
+  'Reviewer overview':'পর্যালোচকের সারসংক্ষেপ',
+  'Sample queue':'নমুনা আবেদন তালিকা',
+  'Awaiting review':'যাচাইয়ের অপেক্ষায়',
+  'Reviewed today':'আজ পর্যালোচনা হয়েছে',
+  'Sample applications':'নমুনা আবেদন',
+  'Applicant':'আবেদনকারী',
+  'Profile type':'প্রোফাইলের ধরন',
+  'Signals':'আর্থিক তথ্য',
+  'Status':'অবস্থা',
+  'Small business':'ক্ষুদ্র ব্যবসা',
+  'Needs review':'যাচাই প্রয়োজন',
+  'Growing savings':'সঞ্চয় বাড়ছে',
+  'Gig worker':'গিগ কর্মী',
+  'Short history':'স্বল্প সময়ের ইতিহাস',
+  'Decision responsibility':'সিদ্ধান্তের দায়িত্ব',
+  'A qualified officer reviews context and institutional policy.':'যোগ্য কর্মকর্তা প্রেক্ষাপট ও প্রতিষ্ঠানের নীতিমালা পর্যালোচনা করবেন।',
+  'Human-led':'মানুষের মাধ্যমে পরিচালিত',
+  'This reviewer screen is a static illustration. It does not process applications or approve/reject anyone.':'এই পর্যালোচনা পর্দাটি শুধু একটি স্থির নমুনা। এখানে কোনো আবেদন প্রক্রিয়াকরণ বা অনুমোদন/বাতিল করা হয় না।',
+  'Problem':'সমস্যা',
+  'Solution':'সমাধান',
+  'Impact':'প্রভাব',
+  'Access':'সুযোগ',
+  'Fair process':'ন্যায্য প্রক্রিয়া',
+  'Measurement note:':'পরিমাপের নোট:',
+  'Questions, answered.':'প্রশ্নের সহজ উত্তর',
+  'CREBIT · Aethermind 2026':'CREBIT · Aethermind ২০২৬',
+  'Make every financial story easier to understand.':'প্রতিটি আর্থিক অবস্থার তথ্য হোক আরও সহজবোধ্য।',
+  'A concept prototype exploring a more inclusive way to present financial readiness.':'আর্থিক সক্ষমতা তুলে ধরার আরও অন্তর্ভুক্তিমূলক উপায় নিয়ে তৈরি একটি ধারণাভিত্তিক নমুনা।',
+  'Explore the demo ↑':'ডেমো দেখুন ↑',
+  'This is a static demo interaction.':'এটি একটি স্থির নমুনা প্রদর্শনী।'
+});
+
 const languageToggle=document.getElementById('languageToggle');
 const themeToggle=document.getElementById('themeToggle');
 let activeLanguage='en';
@@ -940,6 +1368,7 @@ function applyLanguage(lang){
   document.querySelectorAll('body *').forEach(el=>translateElement(el,lang));
   document.querySelectorAll('option').forEach(el=>translateElement(el,lang));
   try{localStorage.setItem('crebit-language',lang)}catch(e){}
+  window.updateGuidedDemoLabel?.();
 }
 
 function applyTheme(theme){
@@ -966,23 +1395,118 @@ const languageObserver=new MutationObserver(records=>{
 languageObserver.observe(document.body,{childList:true,subtree:true});
 
 
-// Guided demo automation: timed tab tour using fictional in-page content only.
+// Guided demo: fictional, browser-only tab tour with pause/resume.
 (function(){
- const run=document.getElementById('guidedDemo'); if(!run)return;
- const order=['overview','application','insights','officer']; let timer=null,index=0;
- const labels=['Customer overview','Sample application','Illustrative insights','Human reviewer view'];
- function stop(){if(timer){clearInterval(timer);timer=null;}run.textContent=activeLanguage==='bn'?'▶ স্বয়ংক্রিয় ডেমো চালু করুন':'▶ Run guided demo';run.setAttribute('aria-pressed','false');}
- run.addEventListener('click',()=>{
-   if(timer){stop();showToast(activeLanguage==='bn'?'ডেমো থামানো হয়েছে।':'Guided demo paused.');return;}
-   index=0;run.textContent=activeLanguage==='bn'?'Ⅱ ডেমো থামান':'Ⅱ Pause demo';run.setAttribute('aria-pressed','true');
-   const advance=()=>{
-     const target=order[index];const btn=document.querySelector('[data-tab="'+target+'"]');
-     if(btn)btn.click();showToast((activeLanguage==='bn'?'ডেমো · ':'Guided demo · ')+(activeLanguage==='bn'?['গ্রাহকের সারসংক্ষেপ','নমুনা আবেদন','নমুনা আর্থিক তথ্য','কর্মকর্তার পর্যালোচনা'][index]:labels[index]));index++;
-     if(index>=order.length){stop();showToast(activeLanguage==='bn'?'ডেমো শেষ। সব তথ্য কাল্পনিক।':'Guided demo complete. All content is fictional.');}
-   };
-   advance();if(index<order.length)timer=setInterval(advance,2400);
- });
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  const run = document.getElementById('guidedDemo');
+  if(!run) return;
+
+  const order = ['overview','application','insights','officer'];
+  const labels = [
+    ['Customer overview','Sample application','Illustrative insights','Human reviewer view'],
+    ['গ্রাহকের সারসংক্ষেপ','নমুনা আবেদন','নমুনা আর্থিক তথ্য','কর্মকর্তার পর্যালোচনা']
+  ];
+
+  let timer = null;
+  let index = 0;
+  let running = false;
+  let paused = false;
+
+  function updateLabel(){
+    const bn = activeLanguage === 'bn';
+    if(running){
+      run.textContent = bn ? 'Ⅱ ডেমো থামান' : 'Ⅱ Pause demo';
+    }else if(paused){
+      run.textContent = bn ? '▶ ডেমো আবার চালান' : '▶ Resume guided demo';
+    }else{
+      run.textContent = bn ? '▶ ডেমো চালান' : '▶ Run guided demo';
+    }
+    run.setAttribute('aria-pressed', String(running));
+  }
+
+  window.updateGuidedDemoLabel = updateLabel;
+
+  function clearTimer(){
+    if(timer !== null){
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+
+  function pauseDemo(showMessage=true){
+    clearTimer();
+    running = false;
+    paused = index < order.length;
+    updateLabel();
+    if(showMessage){
+      showToast(activeLanguage === 'bn' ? 'ডেমো থামানো হয়েছে।' : 'Guided demo paused.');
+    }
+  }
+
+  function finishDemo(){
+    clearTimer();
+    running = false;
+    paused = false;
+    index = 0;
+    updateLabel();
+    showToast(activeLanguage === 'bn'
+      ? 'ডেমো শেষ। সব তথ্য কাল্পনিক।'
+      : 'Guided demo complete. All content is fictional.');
+  }
+
+  function advance(){
+    if(!running) return;
+
+    if(index >= order.length){
+      finishDemo();
+      return;
+    }
+
+    const current = index;
+    const target = order[current];
+    const button = document.querySelector('[data-tab="' + target + '"]');
+
+    if(button) button.click();
+
+    const label = labels[activeLanguage === 'bn' ? 1 : 0][current];
+    showToast((activeLanguage === 'bn' ? 'ডেমো · ' : 'Guided demo · ') + label);
+
+    index++;
+
+    if(index >= order.length){
+      clearTimer();
+      timer = setTimeout(finishDemo, 1800);
+    }else{
+      timer = setTimeout(advance, 2400);
+    }
+  }
+
+  run.addEventListener('click',()=>{
+    if(running){
+      pauseDemo(true);
+      return;
+    }
+
+    if(paused){
+      running = true;
+      paused = false;
+      updateLabel();
+      timer = setTimeout(advance, 300);
+      return;
+    }
+
+    index = 0;
+    running = true;
+    updateLabel();
+    advance();
+  });
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && running){
+      pauseDemo(false);
+    }
+  });
+
+  updateLabel();
 })();
 
 </script>
