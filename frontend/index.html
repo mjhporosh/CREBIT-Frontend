@@ -1638,17 +1638,7 @@ html[lang="bn"] body *:not(svg):not(path) {
 <nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></nav>
 <div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><button class="pill" onclick="scrollToId('demo')">Explore demo</button><a class="btn small" href="#demo">View prototype ↗</a></div>
 </div></header>
-<section id="auth-choice-dashboard" style="max-width:1000px;margin:35px auto;padding:25px;border-radius:22px;background:var(--card,#f5fbf2);color:var(--text);border:1px solid var(--line);">
-<h2 style="text-align:center;color:var(--text)">Account Access</h2>
-<p style="text-align:center;color:var(--muted)">Choose an option to continue to CREBIT.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
-<a href="#login" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
-<h3 style="color:var(--text)">Log In</h3><p style="color:var(--muted)">Access your existing account.</p><strong>Continue →</strong>
-</a>
-<a href="#register" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
-<h3 style="color:var(--text)">Create Account</h3><p style="color:var(--muted)">Create a new demo account.</p><strong>Get Started →</strong>
-</a>
-</div></section>
+
 
 <main id="home" tabindex="-1">
 <div class="wrap hero">
@@ -1664,6 +1654,19 @@ html[lang="bn"] body *:not(svg):not(path) {
 </div><div class="floating">✓ <b>Human review stays central</b></div></div>
 </div>
 <div class="wrap trust"><div class="trust-inner"><span><strong>Designed for:</strong> thin-file customers</span><span>Alternative financial signals</span><span>Transparent explanations</span><span>Human-led decisions</span></div></div>
+
+<section id="auth-choice-dashboard" style="max-width:1000px;margin:35px auto;padding:25px;border-radius:22px;background:var(--card,#f5fbf2);color:var(--text);border:1px solid var(--line);">
+<h2 style="text-align:center;color:var(--text)">Account Access</h2>
+<p style="text-align:center;color:var(--muted)">Choose an option to continue to CREBIT.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
+<a href="#login" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
+<h3 style="color:var(--text)">Log In</h3><p style="color:var(--muted)">Access your existing account.</p><strong>Continue →</strong>
+</a>
+<a href="#register" style="display:block;padding:25px;border-radius:18px;background:var(--soft);color:var(--text);border:1px solid var(--line);text-decoration:none">
+<h3 style="color:var(--text)">Create Account</h3><p style="color:var(--muted)">Create a new demo account.</p><strong>Get Started →</strong>
+</a>
+</div></section>
+
 
 <section id="problem"><div class="wrap"><div class="section-head"><span class="kicker">01 · The challenge</span><h2>Good financial habits don't always show up on paper.</h2><p>Many people earn, save and manage money outside traditional banking channels. Without a complete formal credit history, their financial capability can be difficult for lenders to understand.</p></div>
 <div class="cards"><article class="card"><div class="icon">◷</div><h3>Thin credit history</h3><p>New-to-credit and informal earners may have little formal borrowing history, even when they manage money responsibly.</p></article><article class="card"><div class="icon">⇄</div><h3>Fragmented signals</h3><p>Income, savings and payment behaviour can sit across different places, making the overall picture hard to interpret.</p></article><article class="card"><div class="icon">?</div><h3>Unclear decisions</h3><p>Applicants need understandable feedback and a fair process — not an unexplained number or automated promise.</p></article></div></div></section>
@@ -3857,288 +3860,6 @@ body.dark .crebit-nav-contrast-fix {
   });
 })();
 </script>
-
-<style id="crebit-auth-forms">
-.crebit-auth-overlay{
-  position:fixed;inset:0;z-index:999999;
-  background:rgba(8,20,15,.72);backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;
-  padding:18px;overflow-y:auto
-}
-.crebit-auth-overlay.active{display:flex}
-.crebit-auth-modal{
-  width:min(100%,460px);background:var(--surface,#fff);
-  color:var(--text,#183b2b);border:1px solid var(--border,#d5e4da);
-  border-radius:22px;padding:30px;position:relative;
-  box-shadow:0 25px 80px #0004;max-height:94vh;overflow-y:auto
-}
-.crebit-auth-close{
-  position:absolute;right:17px;top:15px;width:36px;height:36px;
-  border-radius:50%;border:1px solid var(--border,#ddd);
-  background:var(--soft,#f2f6f2);color:var(--text,#183b2b);
-  font-size:22px;cursor:pointer
-}
-.crebit-auth-logo{
-  width:43px;height:43px;object-fit:contain;margin-bottom:13px
-}
-.crebit-auth-modal h2{font-size:27px;margin:0 0 7px}
-.crebit-auth-subtitle{font-size:13px;color:var(--muted);margin:0 0 23px;line-height:1.6}
-.crebit-auth-field{margin-bottom:15px}
-.crebit-auth-field label{
-  display:block;font-size:13px;font-weight:650;margin-bottom:7px;
-  color:var(--text)
-}
-.crebit-auth-field input{
-  width:100%;height:47px;padding:0 13px;border-radius:10px;
-  border:1px solid var(--border);background:var(--bg,var(--surface));
-  color:var(--text);font:inherit;box-sizing:border-box;outline:none
-}
-.crebit-auth-field input:focus{
-  border-color:#27875a;box-shadow:0 0 0 3px #27875a22
-}
-.crebit-auth-password{position:relative}
-.crebit-auth-password input{padding-right:65px}
-.crebit-auth-show{
-  position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  border:0;background:transparent;color:#27875a;font-size:12px;
-  font-weight:700;cursor:pointer
-}
-.crebit-auth-row{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:10px;font-size:12px;margin:8px 0 18px;color:var(--text)
-}
-.crebit-auth-row label{display:flex;align-items:center;gap:7px}
-.crebit-auth-link{
-  border:0;background:none;color:#27875a;font-weight:700;
-  cursor:pointer;text-decoration:none;font-size:12px
-}
-.crebit-auth-submit{
-  width:100%;height:49px;border:0;border-radius:11px;
-  background:#23784e;color:white;font-size:14px;font-weight:750;
-  cursor:pointer;margin-top:5px
-}
-.crebit-auth-submit:hover{background:#185e3b}
-.crebit-auth-switch{
-  text-align:center;font-size:13px;color:var(--muted);margin:20px 0 0
-}
-.crebit-auth-terms{
-  display:flex;gap:9px;align-items:flex-start;font-size:12px;
-  line-height:1.5;color:var(--text);margin:15px 0
-}
-.crebit-auth-note{
-  margin-top:17px;padding:11px 12px;border-radius:9px;
-  background:var(--soft,#edf5ef);color:var(--muted);
-  font-size:11px;line-height:1.55
-}
-.crebit-auth-message{
-  display:none;padding:12px;border-radius:10px;margin:14px 0 0;
-  font-size:13px;line-height:1.5
-}
-.crebit-auth-message.success{display:block;background:#e0f3e6;color:#175b36}
-.crebit-auth-message.error{display:block;background:#fde9e7;color:#9b3028}
-@media(max-width:480px){
-  .crebit-auth-modal{padding:24px 19px;border-radius:17px}
-  .crebit-auth-modal h2{font-size:24px}
-}
-</style>
-
-<div class="crebit-auth-overlay" id="crebitAuthOverlay" aria-hidden="true">
-  <section class="crebit-auth-modal" role="dialog" aria-modal="true"
-           aria-labelledby="crebitAuthTitle">
-    <button class="crebit-auth-close" id="crebitAuthClose" type="button"
-            aria-label="Close">×</button>
-    <div id="crebitAuthContent"></div>
-  </section>
-</div>
-
-<script id="crebit-auth-forms-script">
-(() => {
-  if (window.crebitAuthFormsInstalled) return;
-  window.crebitAuthFormsInstalled = true;
-
-  const overlay = document.getElementById('crebitAuthOverlay');
-  const content = document.getElementById('crebitAuthContent');
-
-  function openAuth(mode) {
-    const register = mode === 'register';
-
-    content.innerHTML = `
-      <img class="crebit-auth-logo" src="./crebit-logo.svg" alt="CREBIT">
-      <h2 id="crebitAuthTitle">${register ? 'Create your account' : 'Welcome back'}</h2>
-      <p class="crebit-auth-subtitle">
-        ${register
-          ? 'Join CREBIT and explore your financial readiness journey.'
-          : 'Sign in to continue to your CREBIT workspace.'}
-      </p>
-
-      <form id="crebitAuthForm">
-        ${register ? `
-          <div class="crebit-auth-field">
-            <label for="crebitFullName">Full Name *</label>
-            <input id="crebitFullName" name="name" type="text"
-              placeholder="Enter your full name" autocomplete="name"
-              minlength="2" maxlength="80" required>
-          </div>` : ''}
-
-        <div class="crebit-auth-field">
-          <label for="crebitEmail">Email Address *</label>
-          <input id="crebitEmail" name="email" type="email"
-            placeholder="name@example.com" autocomplete="email" required>
-        </div>
-
-        ${register ? `
-          <div class="crebit-auth-field">
-            <label for="crebitMobile">Mobile Number *</label>
-            <input id="crebitMobile" name="mobile" type="tel"
-              placeholder="01XXXXXXXXX" autocomplete="tel"
-              pattern="01[3-9][0-9]{8}"
-              title="Enter a valid 11-digit Bangladesh mobile number"
-              maxlength="11" required>
-          </div>` : ''}
-
-        <div class="crebit-auth-field">
-          <label for="crebitPassword">Password *</label>
-          <div class="crebit-auth-password">
-            <input id="crebitPassword" name="password" type="password"
-              placeholder="${register ? 'At least 8 characters' : 'Enter your password'}"
-              autocomplete="${register ? 'new-password' : 'current-password'}"
-              minlength="8" required>
-            <button type="button" class="crebit-auth-show"
-              data-password="crebitPassword">Show</button>
-          </div>
-        </div>
-
-        ${register ? `
-          <div class="crebit-auth-field">
-            <label for="crebitConfirmPassword">Confirm Password *</label>
-            <div class="crebit-auth-password">
-              <input id="crebitConfirmPassword" name="confirmPassword"
-                type="password" placeholder="Re-enter your password"
-                autocomplete="new-password" minlength="8" required>
-              <button type="button" class="crebit-auth-show"
-                data-password="crebitConfirmPassword">Show</button>
-            </div>
-          </div>
-          <div class="crebit-auth-terms">
-            <input type="checkbox" id="crebitTerms" required>
-            <label for="crebitTerms">
-              I agree to the Terms of Use and Privacy Policy.
-            </label>
-          </div>
-        ` : `
-          <div class="crebit-auth-row">
-            <label><input type="checkbox" name="remember"> Remember me</label>
-            <button class="crebit-auth-link" type="button"
-              id="crebitForgot">Forgot password?</button>
-          </div>
-        `}
-
-        <button class="crebit-auth-submit" type="submit">
-          ${register ? 'Create Account →' : 'Log In →'}
-        </button>
-        <div class="crebit-auth-message" id="crebitAuthMessage" role="status"></div>
-      </form>
-
-      <p class="crebit-auth-switch">
-        ${register ? 'Already have an account?' : "Don't have an account?"}
-        <button type="button" class="crebit-auth-link" id="crebitAuthSwitch">
-          ${register ? 'Log In' : 'Create Account'}
-        </button>
-      </p>
-
-      <div class="crebit-auth-note">
-        Demo prototype only. Do not enter real passwords or personal information.
-        Account creation and sign-in are illustrative; no information is transmitted or saved.
-      </div>
-    `;
-
-    overlay.classList.add('active');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-
-    content.querySelector('input')?.focus();
-
-    content.querySelectorAll('[data-password]').forEach(button => {
-      button.addEventListener('click', () => {
-        const input = document.getElementById(button.dataset.password);
-        input.type = input.type === 'password' ? 'text' : 'password';
-        button.textContent = input.type === 'password' ? 'Show' : 'Hide';
-      });
-    });
-
-    document.getElementById('crebitAuthSwitch').addEventListener('click', () => {
-      openAuth(register ? 'login' : 'register');
-    });
-
-    document.getElementById('crebitAuthForm').addEventListener('submit', event => {
-      event.preventDefault();
-
-      const form = event.currentTarget;
-      const message = document.getElementById('crebitAuthMessage');
-      const password = document.getElementById('crebitPassword').value;
-      const confirm = document.getElementById('crebitConfirmPassword');
-
-      message.className = 'crebit-auth-message';
-
-      if (register && password !== confirm.value) {
-        message.textContent = 'Your passwords do not match. Please try again.';
-        message.classList.add('error');
-        confirm.focus();
-        return;
-      }
-
-      message.textContent = register
-        ? 'Demo registration form completed successfully. Connect the backend during the implementation phase to create a real account.'
-        : 'Demo sign-in form completed. Connect the authentication service during the implementation phase to access a real account.';
-      message.classList.add('success');
-      form.querySelector('.crebit-auth-submit').textContent = 'Demo Completed ✓';
-    });
-
-    const forgot = document.getElementById('crebitForgot');
-    if (forgot) {
-      forgot.addEventListener('click', () => {
-        const message = document.getElementById('crebitAuthMessage');
-        message.textContent = 'Password recovery will be available when the authentication service is connected.';
-        message.className = 'crebit-auth-message success';
-      });
-    }
-  }
-
-  function closeAuth() {
-    overlay.classList.remove('active');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('click', event => {
-    const trigger = event.target.closest('a,button');
-    if (!trigger) return;
-
-    const label = (trigger.innerText || trigger.textContent || '')
-      .trim().toLowerCase().replace(/\s+/g, ' ');
-
-    const href = (trigger.getAttribute('href') || '').toLowerCase();
-
-    if (href === '#login' || label === 'log in' || label === 'login') {
-      event.preventDefault();
-      openAuth('login');
-    } else if (href === '#register' ||
-               label === 'create account' || label === 'sign up') {
-      event.preventDefault();
-      openAuth('register');
-    }
-  });
-
-  document.getElementById('crebitAuthClose').addEventListener('click', closeAuth);
-  overlay.addEventListener('click', event => {
-    if (event.target === overlay) closeAuth();
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && overlay.classList.contains('active')) closeAuth();
-  });
-})();
-</script>
-
 
 <style id="crebit-clean-auth-page">
 #crebitAuthOverlay{
