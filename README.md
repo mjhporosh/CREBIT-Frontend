@@ -1,18 +1,16 @@
-# CREBIT — Round 1 Static Frontend
+# CREBIT — Aethermind 2026 Static Prototype
 
-This repository is intended only for the Aethermind 2026 Round 1 static frontend demonstration.
-
-## Important scope
-- Static HTML/CSS/JavaScript only.
-- No backend, database, API integration, authentication, AI/ML, or real credit scoring.
-- Demo values are illustrative and run only in the browser.
-- No personal data is collected or transmitted.
-- This is a concept mockup, not a functioning financial product.
+This repository contains a static Round 1 frontend concept prototype.
 
 ## Run locally
-Open `index.html` in a browser, or run:
-`python3 -m http.server 5173`
-Then visit `http://localhost:5173`.
+From the `frontend` directory:
+```bash
+python -m http.server 5500
+```
+Open http://localhost:5500
 
 ## Deploy
-Deploy this folder as a static site on Vercel, Netlify, or GitHub Pages.
+For Vercel, set the Root Directory to `frontend`, Framework Preset to `Other`, leave Build Command empty, and use `.` as Output Directory.
+
+## Important
+This is a static demonstration only. It has no backend, database, API integrations, authentication, AI/ML implementation, or real financial data. All names and values are fictional. Do not enter real personal or financial information.
