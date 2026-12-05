@@ -1635,8 +1635,8 @@ html[lang="bn"] body *:not(svg):not(path) {
 <a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">C</span> CREBIT</a>
-<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></nav>
-<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><a class="pill" href="./workspace.html">Financial Workspace</a><a class="pill nav-auth-link" href="#login">Log In</a><a class="btn small nav-auth-link" href="#register">Create Account</a></div>
+<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a><a href="#demo">Customer Demo</a></nav>
+<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><a class="pill" href="./mfs.html">MFS Wallets</a><a class="pill" href="./workspace.html">Financial Workspace</a><a class="pill nav-auth-link" href="#login">Log In</a><a class="btn small nav-auth-link" href="#register">Create Account</a></div>
 </div></header>
 
 
@@ -1903,38 +1903,13 @@ html[lang="bn"] body *:not(svg):not(path) {
   </div>
 
   <div class="workspace-tabs" role="tablist">
-   <button class="active" data-ws="mfs">MFS Analysis</button>
-   <button data-ws="credit">Credit Scoring</button>
+   <button class="active" data-ws="credit">Credit Scoring</button>
    <button data-ws="verification">Verification</button>
    <button data-ws="fraud">Fraud Detection</button>
    <button data-ws="default">Default Risk</button>
   </div>
 
-  <div class="workspace-panel active" id="ws-mfs">
-   <div class="workspace-card">
-    <div class="feature-label">02 · Mobile financial services</div>
-    <h3>bKash · Nagad · Rocket · Upay</h3>
-    <p>Select a wallet to explore fictional transactions.</p>
-    <div class="workspace-grid three">
-     <button class="wallet active" data-wallet="bKash" aria-label="bKash" title="bKash"></button>
-     <button class="wallet" data-wallet="Nagad" aria-label="Nagad" title="Nagad"></button>
-     <button class="wallet" data-wallet="Rocket" aria-label="Rocket" title="Rocket"></button>
-     <button class="wallet" data-wallet="Upay" aria-label="Upay" title="Upay"></button>
-    </div>
-    <h4 id="ws-wallet-title">bKash sample transactions</h4>
-    <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Type</th></tr></thead><tbody id="ws-transactions"></tbody></table></div>
-    <h4>Add a sample transaction</h4>
-    <div class="workspace-grid">
-     <div><label>Amount (BDT)</label><input class="workspace-input" id="ws-amount" type="number" min="1" placeholder="1500"></div>
-     <div><label>Type</label><select class="workspace-input" id="ws-type"><option>Income</option><option>Expense</option></select></div>
-    </div>
-    <label>Description</label><input class="workspace-input" id="ws-note" placeholder="Sample payment">
-    <button class="workspace-btn" id="ws-add-transaction">Add sample transaction</button>
-    <div class="workspace-result" id="ws-wallet-result" aria-live="polite"></div>
-   </div>
-  </div>
-
-  <div class="workspace-panel" id="ws-credit">
+  <div class="workspace-panel active" id="ws-credit">
    <div class="workspace-card">
     <div class="feature-label">03 · Financial health & credit readiness</div>
     <h3>Income, expense, savings and repayment analysis</h3>
@@ -2044,7 +2019,7 @@ html[lang="bn"] body *:not(svg):not(path) {
 
 
 
-<footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">C</span> CREBIT</a><p>Static concept prototype for Aethermind 2026. All names, values, queues and examples are fictional. No backend, database, API or AI model is connected.</p></div><div class="footlinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="./workspace.html">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></div></div></footer>
+<footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">C</span> CREBIT</a><p>Static concept prototype for Aethermind 2026. All names, values, queues and examples are fictional. No backend, database, API or AI model is connected.</p></div><div class="footlinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></div></div></footer>
 <div class="toast" id="toast">This is a static demo interaction.</div>
 <script>
 const tabButtons=[...document.querySelectorAll('[data-tab]')];
