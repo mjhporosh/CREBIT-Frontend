@@ -41,38 +41,6 @@
  }
  $$('.workspace-tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.ws)));
 
- // Demo account: memory-only, no password or personal information is transmitted.
- $('#ws-register').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('#ws-name').value.trim();
-  const email=$('#ws-email').value.trim();
-  const pass=$('#ws-password').value;
-  if(!name||!email||pass.length<6){showResult('ws-auth-result','Please enter a name, email and a demo password of at least 6 characters.');return}
-  demoUser={name,email};
-  updateAuth();
-  showResult('ws-auth-result','Demo account created for '+escapeHTML(name)+'. Session only; nothing was transmitted or permanently saved.');
- });
- $('#ws-login').addEventListener('submit',e=>{
-  e.preventDefault();
-  const email=$('#ws-login-email').value.trim();
-  const pass=$('#ws-login-password').value;
-  if(!email||!pass){showResult('ws-auth-result','Enter the demo email and password.');return}
-  demoUser={name:email.split('@')[0],email};
-  updateAuth();
-  showResult('ws-auth-result','Demo session started. This is not real authentication.');
- });
- $('#ws-logout').addEventListener('click',()=>{
-  demoUser=null;updateAuth();
-  showResult('ws-auth-result','Demo session ended.');
- });
- function updateAuth(){
-  $('#ws-user').textContent=demoUser?'Signed in: '+demoUser.name:'No demo account signed in';
-  $('#ws-logout').classList.toggle('workspace-hidden',!demoUser);
- }
- function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- }
-
  // MFS sample wallet selector.
  function renderWallet(){
   const rows=samples[wallet];
