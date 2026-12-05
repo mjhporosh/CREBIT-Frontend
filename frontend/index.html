@@ -3889,3 +3889,32 @@ body.dark .crebit-nav-contrast-fix {
 </script>
 </body>
 </html>
+
+
+<!-- CREBIT navbar duplicate-account-link guard -->
+<style id="crebit-hide-legacy-account-bar">
+/* The original navigation already contains one Log In and one Create Account link. */
+header #crebit-auth-navbar{display:none!important}
+</style>
+<script id="crebit-dedupe-account-nav-links">
+(function(){
+ function dedupe(){
+  const header=document.querySelector('header');
+  if(!header)return;
+  ['#login','#register'].forEach(function(target){
+   const links=Array.from(header.querySelectorAll('a[href]')).filter(function(a){
+    return (a.getAttribute('href')||'').trim().toLowerCase()===target;
+   });
+   links.slice(1).forEach(function(a){
+    const legacy=a.closest('#crebit-auth-navbar');
+    if(legacy) legacy.remove(); else a.remove();
+   });
+  });
+ }
+ dedupe();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupe);
+ const observer=new MutationObserver(dedupe);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(dedupe,300);setTimeout(dedupe,1000);setTimeout(dedupe,2500);
+})();
+</script>
