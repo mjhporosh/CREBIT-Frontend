@@ -1589,7 +1589,7 @@ html[lang="bn"] body *:not(svg):not(path) {
 <meta name="theme-color" content="#f4f8f3">
 <meta property="og:title" content="CREBIT — Financial readiness, made visible">
 <meta property="og:description" content="Explore the CREBIT financial inclusion concept prototype and its customer, officer and admin demo workflow.">
-</head>
+<style id="homepage-hide-interactive-workspace">#demo,.financial-workspace-overlay{display:none!important}</style></head>
 <body>
 
 <div id="nature-scene" aria-hidden="true">
@@ -1808,7 +1808,219 @@ html[lang="bn"] body *:not(svg):not(path) {
 </div></div>
 </section>
 
-<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div>
+<section id="demo"><div class="wrap"><div class="section-head"><span class="kicker">08 · Interactive prototype</span><h2>Explore the CREBIT experience.</h2><p>Switch between the sample customer dashboard, application journey, insights and reviewer workspace. All information below is fictional and stays in this browser demo.</p></div>
+<div class="automation-toolbar"><div><strong>Guided demo automation</strong><span>Automatically walks through the sample customer and reviewer journey. Browser-only demo; no data is sent.</span></div><button class="btn small" id="guidedDemo" type="button">▶ Run guided demo</button></div>
+<div class="product">
+<aside class="side"><div class="brand"><span class="logo">C</span> CREBIT</div><button class="active" data-tab="overview" role="tab" aria-selected="true" aria-controls="overview">⌂ Overview</button><button data-tab="application" role="tab" aria-selected="false" aria-controls="application">＋ Application</button><button data-tab="insights" role="tab" aria-selected="false" aria-controls="insights">◈ Insights</button><button data-tab="officer" role="tab" aria-selected="false" aria-controls="officer">▣ Reviewer view</button><div class="side-note">DEMO MODE<br>Illustrative sample profile. No real financial data is collected.</div></aside>
+<div class="dash">
+<div class="tabcontent active" id="overview">
+<div class="dashboard-shell">
+  <div class="dash-welcome">
+    <div><div class="dash-kicker">Customer workspace · Sample profile</div><h3>Good morning, Ayesha <span style="font-size:20px">✦</span></h3><p>Here’s a simple view of the financial signals in your sample profile.</p></div>
+    <div class="profile-chip"><span class="avatar">AR</span><span><b style="display:block">Ayesha Rahman</b><small style="color:var(--muted)">Demo customer</small></span></div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="readiness-card">
+      <div class="readiness-copy"><span>Illustrative readiness indicator</span><strong>72 <small style="font:500 13px 'DM Sans';color:#dfcfd2">/ 100</small></strong><p>A sample snapshot to help explain the profile — not a credit score or loan decision.</p></div>
+      <div class="readiness-ring"><b>72%</b></div>
+    </div>
+    <div class="completion-card">
+      <div class="completion-head"><span>Profile completeness</span><b>75%</b></div>
+      <div class="progress"><span style="width:75%"></span></div>
+      <p>A more complete profile can help a reviewer understand the context behind your financial activity.</p>
+      <small>3 of 4 sample sections completed</small>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric"><div class="metric-top"><span>Income pattern</span><span class="metric-icon">↗</span></div><strong>Regular</strong><small>● Sample signal</small></div>
+    <div class="metric"><div class="metric-top"><span>Savings habit</span><span class="metric-icon">♡</span></div><strong>Growing</strong><small>● Sample signal</small></div>
+    <div class="metric"><div class="metric-top"><span>Review status</span><span class="metric-icon">◷</span></div><strong id="reviewStatus">Not sent</strong><small id="reviewStatusHint" style="color:var(--amber)">● Action available</small></div>
+  </div>
+
+  <div class="dashboard-panels">
+    <div class="panel">
+      <div class="panel-heading"><h4>Financial signals</h4><span class="tag">Sample data</span></div>
+      <div class="signal-row"><span>Income consistency</span><div class="bar"><i style="width:82%"></i></div><b>82</b></div>
+      <div class="signal-row"><span>Savings habit</span><div class="bar"><i style="width:68%"></i></div><b>68</b></div>
+      <div class="signal-row"><span>Payment history</span><div class="bar"><i style="width:75%"></i></div><b>75</b></div>
+      <div class="signal-row"><span>Profile history</span><div class="bar"><i style="width:60%"></i></div><b>60</b></div>
+      <p class="signal-foot">These example indicators are illustrative UI content only. They are not calculated from real financial records.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-heading"><h4>Recent activity</h4><a class="text-link" href="#demo" onclick="showToast('Activity list is illustrative.')">View all</a></div>
+      <div class="activity-list" id="activityList">
+        <div class="activity-item"><span class="activity-mark">✓</span><div class="activity-copy"><b>Sample profile created</b><span>Basic profile information</span></div><span class="activity-time">Today</span></div>
+        <div class="activity-item"><span class="activity-mark">↗</span><div class="activity-copy"><b>Income pattern added</b><span>Regular sample income</span></div><span class="activity-time">Today</span></div>
+        <div class="activity-item"><span class="activity-mark">◷</span><div class="activity-copy"><b>Application not submitted</b><span>Waiting for customer action</span></div><span class="activity-time">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="next-step"><div><b>Your next step: complete a sample application</b><p>Explore how a customer could share context with a reviewer. Use fictional information only.</p></div><button class="btn small" type="button" onclick="document.querySelector('[data-tab=application]').click()">Continue →</button></div>
+  <div class="demo-disclaimer">DEMO ONLY · This is not a real credit score, eligibility result or lending offer. All values and activity are fictional. No real financial data is collected, stored or transmitted.</div>
+</div></div>
+
+<div class="tabcontent" id="application"><div class="dash-head"><div><div class="label">Customer workspace</div><h3>Start a sample application</h3></div><span class="tag">Demo form</span></div><p style="font-size:13px;color:var(--muted);line-height:1.6">Try the interface with fictional details. Do not enter real NID, bank, mobile wallet or personal information.</p>
+<form class="apply-form" id="sampleForm"><div class="field"><label for="sampleName">Full name (sample)</label><input id="sampleName" name="sampleName" autocomplete="off" required maxlength="60" placeholder="e.g. Ayesha Rahman"></div><div class="field"><label for="sampleWork">Work type</label><select id="sampleWork" name="sampleWork" required><option value="">Choose one</option><option>Small business owner</option><option>Freelancer</option><option>Salaried</option><option>Gig / informal worker</option></select></div><div class="field"><label for="sampleIncome">Monthly income range</label><select id="sampleIncome" name="sampleIncome" required><option value="">Choose range</option><option>Below ৳15,000</option><option>৳15,000–৳30,000</option><option>৳30,000–৳50,000</option><option>Above ৳50,000</option></select></div><div class="field"><label for="sampleSaving">Saving frequency</label><select id="sampleSaving" name="sampleSaving" required><option value="">Choose frequency</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option></select></div><div class="field full"><label for="sampleNote">What would you like the reviewer to understand?</label><textarea id="sampleNote" name="sampleNote" rows="3" maxlength="300" placeholder="Add a short sample note..."></textarea></div><div class="form-actions"><button class="btn" type="submit">Preview sample submission →</button><span class="micro">No data is sent or stored.</span></div></form><div class="success" id="formSuccess" role="status" aria-live="polite">✓ Sample application previewed. No information was transmitted.</div><div class="demo-disclaimer">Privacy-first demo: this form runs only in your browser. Do not submit real personal or financial information.</div></div>
+
+<div class="tabcontent" id="insights"><div class="dash-head"><div><div class="label">Customer workspace</div><h3>Understand your signals</h3></div><span class="tag">Sample insights</span></div><div class="insight-list"><div class="insight"><div class="icon">↗</div><div><b>Income consistency</b><p>Your sample profile shows a regular income pattern. Keeping a simple record may help explain how your earnings change over time.</p></div></div><div class="insight"><div class="icon">♡</div><div><b>Savings behaviour</b><p>Small, consistent savings can help tell a fuller story than a single account balance.</p></div></div><div class="insight"><div class="icon">◷</div><div><b>Build a longer history</b><p>A longer record of financial activity may provide more context for a reviewer.</p></div></div><div class="insight"><div class="icon">◎</div><div><b>Ask for an explanation</b><p>Customers should be able to understand what information is considered and how to correct errors.</p></div></div></div><div class="demo-disclaimer">These are educational sample messages, not personalised financial advice or a prediction of loan approval.</div></div>
+
+<div class="tabcontent" id="officer"><div class="dash-head"><div><div class="label">Institution workspace / Concept</div><h3>Reviewer overview</h3></div><span class="tag">Human review</span></div><div class="stats"><div class="stat"><span>Sample queue</span><strong>08</strong><small>Illustrative</small></div><div class="stat"><span>Awaiting review</span><strong>05</strong><small>Illustrative</small></div><div class="stat"><span>Reviewed today</span><strong>03</strong><small>Illustrative</small></div></div><div class="panel" style="margin-top:15px"><h4>Sample applications</h4><div class="table-wrap"><table class="officer-table"><thead><tr><th>Applicant</th><th>Profile type</th><th>Signals</th><th>Status</th></tr></thead><tbody id="reviewQueue"><tr><td>Ayesha R.</td><td>Small business</td><td>Regular income</td><td><span class="status">Needs review</span></td></tr><tr><td>Rahim K.</td><td>Freelancer</td><td>Growing savings</td><td><span class="status">Needs review</span></td></tr><tr><td>Nusrat J.</td><td>Gig worker</td><td>Short history</td><td><span class="status">Needs review</span></td></tr></tbody></table></div></div><div class="review"><span><b>Decision responsibility</b><br><span style="color:var(--muted)">A qualified officer reviews context and institutional policy.</span></span><span class="tag">Human-led</span></div><div class="demo-disclaimer">This reviewer screen is a static illustration. It does not process applications or approve/reject anyone.</div></div>
+</div></div></div></section>
+
+
+<div class="financial-workspace-overlay workspace-page-overlay" id="financialWorkspaceOverlay"><div class="financial-workspace-dialog workspace-page-dialog"><div class="financial-workspace-toolbar"><div><span class="financial-workspace-eyebrow">CREBIT INTERACTIVE PRODUCT</span><strong id="financialWorkspaceDialogTitle">Financial Workspace</strong></div><a class="financial-workspace-close workspace-back" href="./index.html" aria-label="Back to CREBIT home">←</a></div><section id="financial-workspace">
+ <div class="wrap">
+  <div class="section-head">
+   <span class="kicker">CREBIT FINANCIAL WORKSPACE</span>
+   <h2>One workspace for financial readiness</h2>
+   <p>এক জায়গায় account demo, MFS analysis, financial health ও verification workflow। সব তথ্য কাল্পনিক।</p>
+  </div>
+
+  <div class="workspace-card">
+   <div class="feature-label">01 · Demo account</div>
+   <h3>Login / Create Account</h3>
+   <p id="ws-user">No demo account signed in</p>
+   <div class="workspace-grid">
+    <form id="ws-register">
+     <h4>Create Account</h4>
+     <label>Full name</label><input class="workspace-input" id="ws-name" required>
+     <label>Email</label><input class="workspace-input" id="ws-email" type="email" required>
+     <label>Demo password</label><input class="workspace-input" id="ws-password" type="password" minlength="6" required>
+     <button class="workspace-btn">Create demo account</button>
+    </form>
+    <form id="ws-login">
+     <h4>Login</h4>
+     <label>Email</label><input class="workspace-input" id="ws-login-email" type="email" required>
+     <label>Demo password</label><input class="workspace-input" id="ws-login-password" type="password" required>
+     <button class="workspace-btn">Start demo session</button>
+     <button type="button" class="workspace-btn secondary workspace-hidden" id="ws-logout">Logout</button>
+    </form>
+   </div>
+   <div id="ws-auth-result" class="workspace-result" aria-live="polite">Demo account only. No real authentication.</div>
+  </div>
+
+  <div class="workspace-tabs" role="tablist">
+   <button class="active" data-ws="mfs">MFS Analysis</button>
+   <button data-ws="credit">Credit Scoring</button>
+   <button data-ws="verification">Verification</button>
+   <button data-ws="fraud">Fraud Detection</button>
+   <button data-ws="default">Default Risk</button>
+  </div>
+
+  <div class="workspace-panel active" id="ws-mfs">
+   <div class="workspace-card">
+    <div class="feature-label">02 · Mobile financial services</div>
+    <h3>bKash · Nagad · Rocket · Upay</h3>
+    <p>Select a wallet to explore fictional transactions.</p>
+    <div class="workspace-grid three">
+     <button class="wallet active" data-wallet="bKash" aria-label="bKash" title="bKash"></button>
+     <button class="wallet" data-wallet="Nagad" aria-label="Nagad" title="Nagad"></button>
+     <button class="wallet" data-wallet="Rocket" aria-label="Rocket" title="Rocket"></button>
+     <button class="wallet" data-wallet="Upay" aria-label="Upay" title="Upay"></button>
+    </div>
+    <h4 id="ws-wallet-title">bKash sample transactions</h4>
+    <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Type</th></tr></thead><tbody id="ws-transactions"></tbody></table></div>
+    <h4>Add a sample transaction</h4>
+    <div class="workspace-grid">
+     <div><label>Amount (BDT)</label><input class="workspace-input" id="ws-amount" type="number" min="1" placeholder="1500"></div>
+     <div><label>Type</label><select class="workspace-input" id="ws-type"><option>Income</option><option>Expense</option></select></div>
+    </div>
+    <label>Description</label><input class="workspace-input" id="ws-note" placeholder="Sample payment">
+    <button class="workspace-btn" id="ws-add-transaction">Add sample transaction</button>
+    <div class="workspace-result" id="ws-wallet-result" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-credit">
+   <div class="workspace-card">
+    <div class="feature-label">03 · Financial health & credit readiness</div>
+    <h3>Income, expense, savings and repayment analysis</h3>
+    <form id="ws-score-form">
+     <div class="workspace-grid">
+      <div><label>Monthly income (BDT)</label><input class="workspace-input" id="ws-income" type="number" min="1" required placeholder="50000"></div>
+      <div><label>Monthly expenses (BDT)</label><input class="workspace-input" id="ws-expense" type="number" min="0" required placeholder="25000"></div>
+      <div><label>Monthly savings (BDT)</label><input class="workspace-input" id="ws-savings" type="number" min="0" required placeholder="5000"></div>
+      <div><label>On-time payment percentage</label><input class="workspace-input" id="ws-ontime" type="number" min="0" max="100" required placeholder="90"></div>
+     </div>
+     <button class="workspace-btn">Generate illustrative analysis</button>
+    </form>
+    <div id="ws-score-result" class="workspace-result" aria-live="polite">Enter sample values to see a demonstration.</div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-verification">
+   <div class="feature-label">04 · Verification workspace</div>
+   <h3>Document & ownership verification demos</h3>
+   <div class="workspace-grid">
+    <div class="workspace-card"><h4>Land Verification</h4><p>দলিল, খতিয়ান ও নামজারি</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Vehicle Verification</h4><p>গাড়ি ও মোটরসাইকেলের মালিকানা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>FDR Verification</h4><p>ব্যাংকের Fixed Deposit তথ্য</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Business Verification</h4><p>ব্যবসার বৈধতা, মালিকানা ও আর্থিক অবস্থা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+    <div class="workspace-card"><h4>Guarantor Verification</h4><p>জামিনদারের পরিচয় ও আর্থিক সক্ষমতা</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-fraud">
+   <div class="workspace-card">
+    <div class="feature-label">05 · Fraud detection concept</div>
+    <h3>Suspicious transaction signal demo</h3>
+    <div class="workspace-grid">
+     <div><label>Sample transaction amount (BDT)</label><input class="workspace-input" id="ws-fraud-amount" type="number" value="65000"></div>
+     <div><label>Transactions in a short period</label><input class="workspace-input" id="ws-fraud-count" type="number" value="9"></div>
+    </div>
+    <button class="workspace-btn" id="ws-fraud-run" type="button">Check sample signals</button>
+    <div id="ws-fraud-result" class="workspace-result">No sample analysis run.</div>
+   </div>
+  </div>
+
+  <div class="workspace-panel" id="ws-default">
+   <div class="workspace-card">
+    <div class="feature-label">06 · Loan default risk concept</div>
+    <h3>Repayment burden demonstration</h3>
+    <div class="workspace-grid">
+     <div><label>Monthly income (BDT)</label><input class="workspace-input" id="ws-default-income" type="number" value="40000"></div>
+     <div><label>Monthly loan instalment (BDT)</label><input class="workspace-input" id="ws-default-instalment" type="number" value="18000"></div>
+    </div>
+    <button class="workspace-btn" id="ws-default-run" type="button">Estimate sample repayment burden</button>
+    <div id="ws-default-result" class="workspace-result">No sample calculation run.</div>
+   </div>
+  </div>
+
+  <div class="workspace-notice">
+   <b>Prototype limitation / প্রোটোটাইপের সীমাবদ্ধতা</b>
+   <p>All accounts, transactions, scores and risk signals are fictional. Document selection stays in this browser and files are not uploaded. No real MFS connection, government or bank verification, fraud detection, AI model, credit bureau or loan decision is performed.</p>
+  </div>
+ </div>
+
+<div class="wrap cc-wrap cc-relocated">
+<div class="cc-heading">
+<span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
+<h2>Business Loan Documentation & Security</h2><p>Illustrative document, repayment and security review tools. No real verification is performed in this prototype.</p>
+</div>
+<div class="cc-grid">
+<article class="cc-card cc-wide">
+   <div class="cc-number">07</div><h3>Business Loan — Document Verification Checklist</h3>
+   <p>A proposed checklist of documents based on the type of business and the requested loan amount.</p>
+   <div class="cc-grid">
+    <div><h3>Legal and Ownership Documents</h3><ul><li>Trade License</li><li>TIN and BIN Certificates</li><li>RJSC Registration Certificate</li><li>Certificate of Incorporation</li><li>Partnership Deed</li><li>MOA ও AOA</li><li>National ID documents of owners and directors</li></ul></div>
+    <div><h3>Land and Business Premises Documents</h3><ul><li>Land deed, mutation and khatian records</li><li>Stamp Paper Agreement</li><li>Rental / Lease Agreement</li><li>Documents for offices, factories and warehouses</li><li>Business address and photographs of the premises</li></ul></div>
+    <div><h3>Financial Documents</h3><ul><li>Business Bank Statement</li><li>Income Statement</li><li>Profit &amp; Loss Statement</li><li>Balance Sheet</li><li>Tax returns and VAT returns</li><li>Sales &amp; Purchase Records</li><li>Existing Loan Information</li></ul></div>
+    <div><h3>Business Operations and Assets</h3><ul><li>Employee and payroll information</li><li>Inventory Records</li><li>Machinery and equipment records</li><li>Business-owned vehicles</li><li>Asset ownership and valuation records</li><li>Evidence of business operations</li></ul></div>
+   </div>
+  </article>
+<article class="cc-card cc-two">
+   <div class="cc-number">08</div><h3>Loan Security System</h3>
+   <ul><li><b>Repayment Capacity:</b> Whether the customer is likely to make instalment payments regularly.</li><li><b>Collateral Security:</b> Ownership and estimated value of land, buildings, vehicles, fixed deposits and other assets.</li><li><b>Guarantor Security:</b> The guarantor's identity and financial capacity.</li></ul>
+  </article>
+<article class="cc-card">
+   <div class="cc-number">09</div><h3>Loan Default Management</h3>
+   <ul><li>Automated Payment Reminder</li><li>Overdue Alert</li><li>AI Early Warning Concept</li><li>Loan Rescheduling Assessment</li><li>Collateral and Guarantor Information</li></ul>
+  </article>
+</div></div>
+</section></div></div><section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div>
 <div class="wrap cc-wrap cc-relocated">
 <div class="cc-heading">
 <span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
