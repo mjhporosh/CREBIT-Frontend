@@ -1626,6 +1626,61 @@ body.workspace-standalone #financial-workspace{padding-top:24px!important}
  body.workspace-standalone>main>#financialWorkspaceOverlay .financial-workspace-dialog{min-height:100vh!important}
 }
 </style>
+<style id="crebit-financial-workspace-pro">
+body.workspace-standalone{background:#fbf8f5!important;color:#282326!important}
+body.workspace-standalone #financial-workspace{--ws-ink:#282326;--ws-muted:#766d70;--ws-rose:#b97880;--ws-rose-soft:#f3e4e3;--ws-paper:#fff;--ws-line:#eee5e2;--ws-shadow:0 16px 42px rgba(76,48,52,.07);color:var(--ws-ink)!important}
+body.workspace-standalone #financial-workspace>.wrap{width:min(1160px,calc(100% - 40px))!important;max-width:1160px!important;margin:0 auto!important}
+body.workspace-standalone #financial-workspace .section-head{max-width:760px;margin:0 auto 28px;text-align:center}
+body.workspace-standalone #financial-workspace .section-head .kicker{display:inline-flex;padding:7px 12px;border-radius:999px;background:#f3e4e3;color:#9b626b;font-size:11px;font-weight:800;letter-spacing:.12em}
+body.workspace-standalone #financial-workspace .section-head h2{margin:14px 0 10px;color:#282326;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.035em}
+body.workspace-standalone #financial-workspace .section-head p{max-width:650px;margin:0 auto;color:#766d70;font-size:15px;line-height:1.75}
+body.workspace-standalone #financial-workspace .workspace-tabs{display:flex!important;gap:9px!important;flex-wrap:wrap!important;justify-content:center!important;padding:10px!important;margin:0 auto 22px!important;border:1px solid #eee5e2!important;border-radius:18px!important;background:#fff!important;box-shadow:0 8px 24px rgba(76,48,52,.045)!important}
+body.workspace-standalone #financial-workspace .workspace-tabs button{flex:1 1 155px!important;min-height:48px!important;padding:11px 16px!important;border:1px solid transparent!important;border-radius:12px!important;background:#fbf8f5!important;color:#766d70!important;font:700 13px/1.3 inherit!important;cursor:pointer!important;transition:all .2s ease!important}
+body.workspace-standalone #financial-workspace .workspace-tabs button:hover{border-color:#e7cfd0!important;color:#8f5962!important;background:#fff9f8!important;transform:translateY(-1px)}
+body.workspace-standalone #financial-workspace .workspace-tabs button.active{background:#b97880!important;color:#fff!important;border-color:#b97880!important;box-shadow:0 7px 16px rgba(185,120,128,.2)!important}
+body.workspace-standalone #financial-workspace .workspace-panel{display:none!important;animation:wsFade .22s ease}
+body.workspace-standalone #financial-workspace .workspace-panel.active{display:block!important}
+body.workspace-standalone #financial-workspace .workspace-card,
+body.workspace-standalone #financial-workspace .workspace-panel>.workspace-card{padding:clamp(20px,3vw,34px)!important;border:1px solid #eee5e2!important;border-radius:22px!important;background:#fff!important;box-shadow:var(--ws-shadow)!important}
+body.workspace-standalone #financial-workspace .workspace-card h3,
+body.workspace-standalone #financial-workspace .workspace-panel>h3{margin:8px 0 10px!important;color:#282326!important;font-size:clamp(21px,2.5vw,28px)!important;line-height:1.25!important}
+body.workspace-standalone #financial-workspace .workspace-card p,
+body.workspace-standalone #financial-workspace .workspace-panel>p{color:#766d70!important;line-height:1.7!important}
+body.workspace-standalone #financial-workspace .feature-label{display:inline-flex!important;padding:6px 10px!important;border-radius:999px!important;background:#f8eeee!important;color:#a46b73!important;font-size:11px!important;font-weight:800!important;letter-spacing:.08em!important}
+body.workspace-standalone #financial-workspace .workspace-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin:18px 0!important}
+body.workspace-standalone #financial-workspace .workspace-grid.three{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.workspace-standalone #financial-workspace label{display:block!important;margin:0 0 7px!important;color:#51474a!important;font-size:13px!important;font-weight:700!important}
+body.workspace-standalone #financial-workspace .workspace-input,
+body.workspace-standalone #financial-workspace input:not([type=file]),
+body.workspace-standalone #financial-workspace select,
+body.workspace-standalone #financial-workspace textarea{width:100%!important;min-height:46px!important;padding:12px 14px!important;border:1px solid #e9ddda!important;border-radius:11px!important;background:#fffdfc!important;color:#282326!important;font:500 14px inherit!important;outline:none!important;box-shadow:none!important}
+body.workspace-standalone #financial-workspace .workspace-input:focus,
+body.workspace-standalone #financial-workspace input:focus,
+body.workspace-standalone #financial-workspace select:focus,
+body.workspace-standalone #financial-workspace textarea:focus{border-color:#b97880!important;box-shadow:0 0 0 3px rgba(185,120,128,.12)!important}
+body.workspace-standalone #financial-workspace .workspace-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;padding:12px 20px!important;border:0!important;border-radius:12px!important;background:#b97880!important;color:#fff!important;font-weight:800!important;cursor:pointer!important;box-shadow:0 8px 18px rgba(185,120,128,.18)!important}
+body.workspace-standalone #financial-workspace .workspace-btn:hover{background:#a96872!important;transform:translateY(-1px)}
+body.workspace-standalone #financial-workspace .workspace-result{margin-top:18px!important;padding:16px 18px!important;border:1px solid #eee5e2!important;border-radius:14px!important;background:#fbf8f5!important;color:#51474a!important;line-height:1.65!important}
+body.workspace-standalone #financial-workspace table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;margin:12px 0 20px!important;font-size:13px!important}
+body.workspace-standalone #financial-workspace th{padding:13px 14px!important;background:#f8eeee!important;color:#8e5c64!important;text-align:left!important;font-size:12px!important}
+body.workspace-standalone #financial-workspace td{padding:13px 14px!important;border-bottom:1px solid #f0e8e6!important;color:#51474a!important}
+body.workspace-standalone #financial-workspace .wallet{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:76px!important;padding:14px!important;border:1px solid #eee5e2!important;border-radius:15px!important;background:#fff!important;cursor:pointer!important;transition:all .2s ease!important}
+body.workspace-standalone #financial-workspace .wallet.active{border-color:#b97880!important;background:#fff7f6!important;box-shadow:0 0 0 3px rgba(185,120,128,.1)!important}
+body.workspace-standalone #financial-workspace .mfs-brand-logo{width:auto!important;max-width:100px!important;height:34px!important;object-fit:contain!important}
+body.workspace-standalone #financial-workspace .wallet-name{font-weight:800!important;color:#51474a!important}
+body.workspace-standalone #financial-workspace .score-number{color:#b97880!important;font-size:48px!important;font-weight:850!important;line-height:1.1!important}
+body.workspace-standalone #financial-workspace .verification-result{margin-top:12px!important;color:#766d70!important}
+@keyframes wsFade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+ body.workspace-standalone #financial-workspace>.wrap{width:calc(100% - 24px)!important}
+ body.workspace-standalone #financial-workspace .workspace-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.workspace-standalone #financial-workspace .workspace-tabs button{min-width:0!important;padding:10px 8px!important;font-size:12px!important}
+ body.workspace-standalone #financial-workspace .workspace-grid,
+ body.workspace-standalone #financial-workspace .workspace-grid.three{grid-template-columns:1fr 1fr!important}
+ body.workspace-standalone #financial-workspace .workspace-card{padding:18px!important}
+}
+@media(max-width:430px){body.workspace-standalone #financial-workspace .workspace-grid,body.workspace-standalone #financial-workspace .workspace-grid.three{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body class="workspace-page workspace-standalone">
 
@@ -1912,21 +1967,48 @@ body.workspace-standalone #financial-workspace{padding-top:24px!important}
  <div class="wrap">
   <div class="section-head">
    <span class="kicker">CREBIT FINANCIAL WORKSPACE</span>
-   <h2>One workspace for financial readiness</h2>
-   <p>Explore MFS analysis, financial health and verification workflows using fictional sample data.</p>
+   <h2>Your financial toolkit, all in one place</h2>
+   <p>A clear, guided workspace for MFS activity, credit readiness, document checks, fraud signals and repayment risk — using fictional sample data.</p>
   </div>
 
 
-  <div class="workspace-tabs" role="tablist">
-   <button class="active" data-ws="credit">Credit Scoring</button>
-   <button data-ws="verification">Verification</button>
-   <button data-ws="fraud">Fraud Detection</button>
-   <button data-ws="default">Default Risk</button>
+  <div class="workspace-tabs" role="tablist" aria-label="Financial tools">
+   <button class="active" data-ws="mfs" role="tab" aria-selected="true">01&nbsp; MFS Analysis</button>
+   <button data-ws="credit" role="tab" aria-selected="false">02&nbsp; Credit Scoring</button>
+   <button data-ws="verification" role="tab" aria-selected="false">03&nbsp; Verification</button>
+   <button data-ws="fraud" role="tab" aria-selected="false">04&nbsp; Fraud Detection</button>
+   <button data-ws="default" role="tab" aria-selected="false">05&nbsp; Default Risk</button>
   </div>
+
+  <div class="workspace-panel active" id="ws-mfs">
+   <div class="workspace-card">
+    <div class="feature-label">01 · Mobile financial services</div>
+    <h3>bKash · Nagad · Rocket · Upay</h3>
+    <p>Select a wallet to explore fictional transactions.</p>
+    <div class="workspace-grid three">
+     <button class="wallet active" data-wallet="bKash" aria-label="bKash" title="bKash"></button>
+     <button class="wallet" data-wallet="Nagad" aria-label="Nagad" title="Nagad"></button>
+     <button class="wallet" data-wallet="Rocket" aria-label="Rocket" title="Rocket"></button>
+     <button class="wallet" data-wallet="Upay" aria-label="Upay" title="Upay"></button>
+    </div>
+    <h4 id="ws-wallet-title">bKash sample transactions</h4>
+    <div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Type</th></tr></thead><tbody id="ws-transactions"></tbody></table></div>
+    <h4>Add a sample transaction</h4>
+    <div class="workspace-grid">
+     <div><label>Amount (BDT)</label><input class="workspace-input" id="ws-amount" type="number" min="1" placeholder="1500"></div>
+     <div><label>Type</label><select class="workspace-input" id="ws-type"><option>Income</option><option>Expense</option></select></div>
+    </div>
+    <label>Description</label><input class="workspace-input" id="ws-note" placeholder="Sample payment">
+    <button class="workspace-btn" id="ws-add-transaction">Add sample transaction</button>
+    <div class="workspace-result" id="ws-wallet-result" aria-live="polite"></div>
+   </div>
+  </div>
+
+  
 
   <div class="workspace-panel active" id="ws-credit">
    <div class="workspace-card">
-    <div class="feature-label">01 · Financial health & credit readiness</div>
+    <div class="feature-label">02 · Financial health & credit readiness</div>
     <h3>Income, expense, savings and repayment analysis</h3>
     <form id="ws-score-form">
      <div class="workspace-grid">
@@ -1942,7 +2024,7 @@ body.workspace-standalone #financial-workspace{padding-top:24px!important}
   </div>
 
   <div class="workspace-panel" id="ws-verification">
-   <div class="feature-label">01 · Verification workspace</div>
+   <div class="feature-label">03 · Verification workspace</div>
    <h3>Document & ownership verification demos</h3>
    <div class="workspace-grid">
     <div class="workspace-card"><h4>Land Verification</h4><p>দলিল, খতিয়ান ও নামজারি</p><form class="verification-form"><label>Select sample document</label><input class="workspace-input" type="file" accept=".pdf,.jpg,.jpeg,.png" required><button class="workspace-btn">Preview selection</button><div class="verification-result workspace-result">No document selected.</div></form></div>
