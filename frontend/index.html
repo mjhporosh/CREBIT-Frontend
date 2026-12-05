@@ -6,6 +6,8 @@
 <meta name="description" content="CREBIT — an inclusive financial insight concept helping underserved earners present a clearer financial profile. Static Aethermind 2026 prototype.">
 <title>CREBIT — Financial readiness, made visible</title>
 <style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap");
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--ink:#282326;--muted:#766d70;--rose:#b97880;--rose2:#f3e4e3;--cream:#fbf8f5;--paper:#fff;--line:#eee5e2;--green:#567d68;--greenbg:#eaf2ec;--amber:#a8783e;--shadow:0 18px 55px rgba(65,39,42,.08);--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button,a{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
@@ -202,6 +204,86 @@ html[lang="bn"] body{font-family:'Hind Siliguri',sans-serif;font-size:16px}html[
 @media(max-width:640px){.wrap{width:calc(100% - 32px)}header{height:auto;min-height:68px;padding:10px 0}.nav{gap:10px;flex-wrap:wrap}.brand{font-size:20px}.navright{margin-left:auto;gap:6px}.control-pill{min-width:0;padding:8px 10px;font-size:12px}.navright>.pill:not(.control-pill),.navright>.btn{display:none}.navlinks{display:none;order:3;width:100%;padding:10px 0;flex-direction:column;gap:0}.navlinks.open{display:flex}.navlinks a{padding:10px 4px;border-top:1px solid var(--border)}.hero{padding:36px 0 34px}.hero h1{font-size:clamp(35px,10vw,48px);max-width:100%;line-height:1.15}.hero p{font-size:15px;line-height:1.75}.hero-visual{padding:16px;min-height:0;border-radius:24px}.preview{padding:17px;margin:12px auto;max-width:100%}.floating{position:relative;right:auto;bottom:auto;display:inline-block;margin:8px 0 0;max-width:100%}.cards,.steps,.stats,.impact-grid,.apply-form,.dash-lower{grid-template-columns:1fr}.dash{padding:16px}.barrow{grid-template-columns:90px minmax(0,1fr) 28px;gap:7px}.cta{padding:24px;display:block}.cta .btn{margin-top:18px;max-width:100%;white-space:normal}.section-head{margin-bottom:24px}section{padding:52px 0}.impact-box{padding:19px}.table-wrap{overflow-x:auto}.officer-table{min-width:520px}.side nav{grid-template-columns:1fr 1fr}.bd-ribbon{max-width:100%;font-size:12px}.bd-ribbon small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+
+/* CREBIT FINAL DESIGN SYSTEM — one coherent palette, high contrast and mobile-safe controls */
+:root{
+ --page:#f5f7fb;--surface:#ffffff;--surface-soft:#edf1f7;--text:#182338;--subtext:#5e6b80;
+ --border:#dce3ed;--header-bg:rgba(255,255,255,.96);--field-bg:#fff;--hero-bg:linear-gradient(135deg,#eaf0fb 0%,#f5f7fc 58%,#eef2fa 100%);
+ --accent:#3157a4;--accent-strong:#244582;--accent-soft:#e7eefb;--rose:#3157a4;--rose2:#e7eefb;
+ --green:#217a58;--greenbg:#e7f5ed;--shadow:0 18px 48px rgba(24,35,56,.08);
+}
+html[data-theme="dark"]{
+ color-scheme:dark;--page:#0c1220;--surface:#151f31;--surface-soft:#1b2940;--text:#f1f5fc;--subtext:#c0cadb;
+ --border:#33435d;--header-bg:rgba(12,18,32,.97);--field-bg:#1b2940;--hero-bg:linear-gradient(135deg,#17243b 0%,#1b2940 55%,#24233b 100%);
+ --accent:#9bb9ff;--accent-strong:#c2d3ff;--accent-soft:#263858;--rose:#9bb9ff;--rose2:#263858;
+ --green:#8bd4ae;--greenbg:#203d35;--shadow:0 18px 48px rgba(0,0,0,.3);
+}
+html,body{background:var(--page)!important;color:var(--text)!important}
+body{font-family:'DM Sans',sans-serif;line-height:1.58}
+header{background:var(--header-bg)!important;border-color:var(--border)!important}
+h1,h2,h3,h4,.brand,.score,.stat strong{color:var(--text)}
+p,.muted,.micro,.label,.section-head p,.card p,.step p,.faq details p,.dash-welcome p,.insight p,.foot p{color:var(--subtext)}
+.card,.dash,.panel,.stat,.preview,.mini,.step,.faq details,.proof-card,.metric,.next-step,.profile-chip,.activity,.review,.insight,.roadmap-item,.impact-box,.chart-card,.signal-card{
+ background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important;box-shadow:var(--shadow)
+}
+.card *, .dash *, .panel *, .stat *, .preview *, .mini *, .step *, .faq details *, .proof-card *, .metric *, .next-step *, .profile-chip *, .activity *, .review *, .insight *, .roadmap-item *, .impact-box *, .chart-card *, .signal-card *{border-color:var(--border)}
+.card h3,.dash h3,.dash h4,.panel h4,.step h3,.faq summary,.profile-chip b,.activity b,.review b,.impact-box strong{color:var(--text)!important}
+.card p,.dash p,.panel p,.step p,.faq details p,.profile-chip span,.activity span,.review span,.impact-box p,.signal-foot,.stat span,.mini span{color:var(--subtext)!important}
+.workflow,.section-tint{background:var(--surface-soft)!important}
+.hero-visual,.cta{background:var(--hero-bg)!important;border:1px solid var(--border)}
+.eyebrow,.tag,.pill,.btn.secondary,.status,.side button.active{background:var(--accent-soft)!important;color:var(--accent-strong)!important;border-color:var(--border)!important}
+.btn,.logo{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.accent,.kicker,.num,.navlinks a:hover{color:var(--accent)!important}
+.side{background:#17243b!important;color:#f1f5fc!important}
+.side button{color:#d7e1f2!important}.side button.active,.side button:hover{background:#2a3c5c!important;color:#fff!important}
+.field input,.field select,.field textarea{background:var(--field-bg)!important;color:var(--text)!important;border-color:var(--border)!important}
+.field input::placeholder,.field textarea::placeholder{color:var(--subtext)!important;opacity:1}
+.demo-disclaimer{background:#fff7e8!important;color:#775523!important;border-color:#ead8b5!important}
+html[data-theme="dark"] .demo-disclaimer{background:#382f20!important;color:#f5d99f!important;border-color:#685333!important}
+html[data-theme="dark"] .impact{background:#101a2c!important;color:#f1f5fc!important}
+html[data-theme="dark"] .impact .section-head p,html[data-theme="dark"] .impact-box p{color:#c0cadb!important}
+html[data-theme="dark"] .impact-box strong{color:#a9c2ff!important}
+html[data-theme="dark"] .toast{background:#e8efff!important;color:#17243b!important}
+html[data-theme="dark"] footer{background:#0c1220!important;color:var(--text)!important;border-color:var(--border)!important}
+html[data-theme="dark"] .trust-inner{color:var(--subtext)!important;border-color:var(--border)!important}
+html[data-theme="dark"] .trust strong{color:var(--text)!important}
+/* Catch legacy inline white/cream surfaces that previously stayed white in dark mode. */
+html[data-theme="dark"] [style*="background:#fff"],html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background:white"],html[data-theme="dark"] [style*="background: white"],
+html[data-theme="dark"] [style*="background:#fff8"],html[data-theme="dark"] [style*="background: #fff8"]{
+ background:var(--surface)!important;color:var(--text)!important;border-color:var(--border)!important
+}
+html[data-theme="dark"] [style*="color:#766d70"],html[data-theme="dark"] [style*="color: #766d70"],
+html[data-theme="dark"] [style*="color:#282326"],html[data-theme="dark"] [style*="color: #282326"]{color:var(--subtext)!important}
+/* Bangla typography applies to every component, not just headings. */
+html[lang="bn"] body,html[lang="bn"] body *:not(svg):not(path){font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif!important;letter-spacing:0!important}
+html[lang="bn"] body{font-size:16px;line-height:1.7}
+html[lang="bn"] h1{font-size:clamp(30px,8vw,52px);line-height:1.28;max-width:100%}
+html[lang="bn"] h2{font-size:clamp(25px,6vw,38px);line-height:1.35}
+html[lang="bn"] h3{line-height:1.45}
+html[lang="bn"] button,html[lang="bn"] .btn{line-height:1.35}
+/* Mobile: language and theme switches must remain visible and tappable. */
+.navright{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.navright .control-pill{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;padding:8px 11px;visibility:visible!important;opacity:1!important}
+@media(max-width:640px){
+ header{height:auto!important;min-height:66px;padding:9px 0!important}
+ .nav{display:flex;flex-wrap:wrap;gap:8px!important}
+ .brand{font-size:19px!important}
+ .navright{margin-left:auto;gap:5px!important;flex-wrap:nowrap!important}
+ .navright .control-pill{display:inline-flex!important;font-size:11px!important;min-width:58px;padding:8px 9px!important}
+ .nav-toggle{display:inline-flex!important;align-items:center;justify-content:center}
+ .navlinks{order:3;width:100%;flex-direction:column}
+ .navlinks.open{display:flex!important}
+ .hero{padding:36px 0!important;gap:24px!important}
+ .hero-visual{min-height:0!important;padding:14px!important}
+ .floating{position:relative!important;right:auto!important;bottom:auto!important;margin:12px auto 0;max-width:100%;width:max-content;text-align:center}
+ .cta{display:flex!important;flex-direction:column;align-items:flex-start;padding:24px!important}
+ .cta .btn{max-width:100%;white-space:normal}
+ .cards,.steps,.impact-grid{grid-template-columns:1fr!important}
+ .wrap{width:calc(100% - 32px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -213,12 +295,12 @@ html[lang="bn"] body{font-family:'Hind Siliguri',sans-serif;font-size:16px}html[
 </div></header>
 <main id="home" tabindex="-1">
 <div class="wrap hero">
-<div><span class="eyebrow"><span class="dot"></span> Bangladesh-first · Inclusive finance</span>
+<div><span class="eyebrow"><span class="dot"></span> Inclusive finance technology</span>
 <h1>Financial readiness,<br><span class="accent">made visible.</span></h1>
 <p>CREBIT is a concept for helping underserved people tell a clearer financial story — using everyday financial behaviour to support fairer, more informed lending conversations.</p>
 <div class="hero-actions"><a class="btn" href="#demo">Explore the prototype →</a><a class="btn secondary" href="#how">How it works</a></div>
 <div class="micro">A static concept prototype for Aethermind 2026 · Sample data only</div></div>
-<div class="hero-visual"><div class="orb"></div><div class="bd-ribbon"><span class="bd-ribbon-mark">C</span><span><b>Designed for inclusive finance</b><small>For small businesses, freelancers & everyday earners</small></span></div><div class="preview">
+<div class="hero-visual"><div class="orb"></div><div class="preview">
 <div class="preview-top"><div><div class="label">Illustrative readiness indicator</div><div class="score">72<small> / 100</small></div></div><span class="tag">Sample profile</span></div>
 <div class="progress"><span></span></div><div style="font-size:12px;color:#766d70">A clear view of signals that may support a financial conversation.</div>
 <div class="mini-grid"><div class="mini"><strong>Regular</strong><span>Income pattern</span></div><div class="mini"><strong>Growing</strong><span>Savings habit</span></div><div class="mini"><strong>6 months</strong><span>Activity history</span></div><div class="mini"><strong>Review</strong><span>Human decision</span></div></div>
@@ -409,10 +491,10 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 const translations = {
   'The problem':'সমস্যা','Solution':'সমাধান','Prototype':'প্রোটোটাইপ','Business model':'ব্যবসায়িক মডেল','Validation':'যাচাই','Architecture':'প্রযুক্তিগত কাঠামো','Impact':'প্রভাব',
   'Explore demo':'ডেমো দেখুন','View prototype ↗':'প্রোটোটাইপ দেখুন ↗','Skip to main content':'মূল কনটেন্টে যান',
-  'Bangladesh-first · Inclusive finance':'বাংলাদেশকে কেন্দ্র করে · অন্তর্ভুক্তিমূলক অর্থায়ন','Financial readiness,':'আর্থিক প্রস্তুতি,','made visible.':'এবার দৃশ্যমান।',
+  'Inclusive finance technology':'বাংলাদেশকে কেন্দ্র করে · অন্তর্ভুক্তিমূলক অর্থায়ন','Financial readiness,':'আর্থিক প্রস্তুতি,','made visible.':'এবার দৃশ্যমান।',
   "CREBIT is a concept for helping underserved people tell a clearer financial story — using everyday financial behaviour to support fairer, more informed lending conversations.":'CREBIT এমন একটি ধারণা, যা আর্থিক সেবার বাইরে থাকা মানুষদের দৈনন্দিন আর্থিক আচরণকে পরিষ্কারভাবে তুলে ধরতে সাহায্য করে—যাতে ঋণ নিয়ে আলোচনা আরও স্বচ্ছ ও তথ্যভিত্তিক হয়।',
   'Explore the prototype →':'প্রোটোটাইপ দেখুন →','How it works':'যেভাবে কাজ করতে পারে','A static concept prototype for Aethermind 2026 · Sample data only':'Aethermind 2026-এর জন্য স্থির ধারণাভিত্তিক প্রোটোটাইপ · শুধু নমুনা তথ্য',
-  'Designed with Bangladesh in mind':'বাংলাদেশের বাস্তবতা মাথায় রেখে তৈরি','For small businesses, freelancers & everyday earners':'ক্ষুদ্র ব্যবসা, ফ্রিল্যান্সার ও নিয়মিত উপার্জনকারীদের জন্য',
+  'Designed for inclusive finance':'বাংলাদেশের বাস্তবতা মাথায় রেখে তৈরি','For small businesses, freelancers & everyday earners':'ক্ষুদ্র ব্যবসা, ফ্রিল্যান্সার ও নিয়মিত উপার্জনকারীদের জন্য',
   'Illustrative readiness indicator':'নমুনা আর্থিক প্রস্তুতি সূচক','Sample profile':'নমুনা প্রোফাইল','A clear view of signals that may support a financial conversation.':'আর্থিক আলোচনা সহজ করতে সহায়ক হতে পারে এমন সংকেতের একটি পরিষ্কার চিত্র।',
   'Income pattern':'আয়ের ধরন','Savings habit':'সঞ্চয়ের অভ্যাস','Activity history':'লেনদেনের ইতিহাস','Human decision':'মানবিক সিদ্ধান্ত','Human review stays central':'মানবিক পর্যালোচনাই মুখ্য',
   'Designed for:':'যাদের জন্য তৈরি:','thin-file customers':'সীমিত ক্রেডিট ইতিহাসের গ্রাহক','Alternative financial signals':'বিকল্প আর্থিক সংকেত','Transparent explanations':'স্বচ্ছ ব্যাখ্যা','Human-led decisions':'মানুষের তত্ত্বাবধানে সিদ্ধান্ত',
@@ -426,6 +508,15 @@ const translations = {
   'Problem':'সমস্যা','Frequently asked':'সাধারণ জিজ্ঞাসা','Sample data':'নমুনা তথ্য','Human review':'মানবিক পর্যালোচনা','Needs review':'পর্যালোচনা প্রয়োজন','Not sent':'পাঠানো হয়নি','Regular':'নিয়মিত','Growing':'বাড়ছে','Review':'পর্যালোচনা','Today':'আজ','Choose one':'একটি নির্বাচন করুন','Choose range':'পরিসর নির্বাচন করুন','Choose frequency':'সময় নির্বাচন করুন',
   'Full name (sample)':'পুরো নাম (নমুনা)','Work type':'কাজের ধরন','Monthly income range':'মাসিক আয়ের পরিসর','Saving frequency':'সঞ্চয়ের সময়','Preview sample submission →':'নমুনা আবেদন দেখুন →','No data is sent or stored.':'কোনো তথ্য পাঠানো বা সংরক্ষণ করা হয় না।'
 };
+
+Object.assign(translations,{
+ 'The problem':'সমস্যা','The challenge':'চ্যালেঞ্জ','The solution':'সমাধান','Solution':'সমাধান','Prototype':'প্রোটোটাইপ','Business model':'ব্যবসায়িক মডেল','Validation':'যাচাই','Architecture':'প্রযুক্তিগত কাঠামো','Impact':'প্রভাব','The problem':'সমস্যা',
+ 'Thin credit history':'সীমিত ঋণ ইতিহাস','Irregular income records':'অনিয়মিত আয়ের রেকর্ড','Limited visibility':'আর্থিক তথ্যের সীমিত দৃশ্যমানতা','The concept':'ধারণাটি','How it could work':'যেভাবে কাজ করতে পারে','Who we design for':'যাদের কথা ভেবে তৈরি','Small business owners':'ক্ষুদ্র ব্যবসার মালিক','Freelancers & gig workers':'ফ্রিল্যান্সার ও গিগ কর্মী','New-to-credit customers':'নতুন ঋণগ্রহীতা',
+ 'Customer workspace':'গ্রাহক ড্যাশবোর্ড','Start a sample application':'নমুনা আবেদন শুরু করুন','Understand your signals':'আপনার আর্থিক সংকেত বুঝুন','Reviewer overview':'পর্যালোচকের ড্যাশবোর্ড','Income pattern':'আয়ের ধরন','Savings habit':'সঞ্চয়ের অভ্যাস','Activity history':'লেনদেনের ইতিহাস','Human decision':'মানবিক সিদ্ধান্ত',
+ 'Monthly income range':'মাসিক আয়ের পরিসর','Saving frequency':'সঞ্চয়ের সময়','Full name (sample)':'পুরো নাম (নমুনা)','Work type':'কাজের ধরন','Choose one':'একটি নির্বাচন করুন','Choose range':'পরিসর নির্বাচন করুন','Choose frequency':'সময় নির্বাচন করুন',
+ 'Questions, answered.':'সাধারণ প্রশ্নের উত্তর','Frequently asked':'সাধারণ জিজ্ঞাসা','Responsible impact':'দায়িত্বশীল প্রভাব','Technical feasibility':'প্রযুক্তিগত বাস্তবতা','Market discovery':'বাজার যাচাই','Sample profile':'নমুনা প্রোফাইল','Needs review':'পর্যালোচনা প্রয়োজন','Not sent':'পাঠানো হয়নি','Preview sample submission →':'নমুনা আবেদন দেখুন →','No data is sent or stored.':'কোনো তথ্য পাঠানো বা সংরক্ষণ করা হয় না।'
+});
+
 const languageToggle=document.getElementById('languageToggle');
 const themeToggle=document.getElementById('themeToggle');
 let activeLanguage='en';
@@ -433,8 +524,8 @@ const attributeTranslations={
  'e.g. Ayesha Rahman':'যেমন: আয়েশা রহমান','Add a short sample note...':'সংক্ষিপ্ত নমুনা নোট লিখুন...'
 };
 function applyLanguage(lang){
-  activeLanguage=lang;document.documentElement.lang=lang;
-  if(languageToggle){languageToggle.textContent=lang==='en'?'বাংলা':'English';languageToggle.setAttribute('aria-label',lang==='en'?'বাংলা ভাষায় দেখুন':'Switch to English');}
+  activeLanguage=lang;document.documentElement.lang=lang;document.title=lang==='bn'?'CREBIT — আর্থিক প্রস্তুতি, আরও স্পষ্টভাবে':'CREBIT — Financial readiness, made visible';
+  if(languageToggle){languageToggle.textContent=lang==='en'?'বাংলা':'EN';languageToggle.setAttribute('aria-label',lang==='en'?'বাংলা ভাষায় দেখুন':'Switch to English');}
   document.querySelectorAll('body *').forEach(el=>{
     if(el.children.length===0 && !['SCRIPT','STYLE'].includes(el.tagName)){
       if(!el.dataset.originalText)el.dataset.originalText=el.textContent;
