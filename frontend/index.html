@@ -3891,30 +3891,36 @@ body.dark .crebit-nav-contrast-fix {
 </html>
 
 
-<!-- CREBIT navbar duplicate-account-link guard -->
-<style id="crebit-hide-legacy-account-bar">
-/* The original navigation already contains one Log In and one Create Account link. */
-header #crebit-auth-navbar{display:none!important}
+<!-- CREBIT: remove the obsolete second account-button bar everywhere -->
+<style id="crebit-final-account-nav-fix">
+html body #crebit-auth-navbar,
+html body header #crebit-auth-navbar,
+html body nav #crebit-auth-navbar{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  width:0!important;height:0!important;margin:0!important;padding:0!important;
+}
+#auth-choice-dashboard{display:none!important}
 </style>
-<script id="crebit-dedupe-account-nav-links">
+<script id="crebit-final-account-nav-fix-script">
 (function(){
- function dedupe(){
-  const header=document.querySelector('header');
-  if(!header)return;
-  ['#login','#register'].forEach(function(target){
-   const links=Array.from(header.querySelectorAll('a[href]')).filter(function(a){
-    return (a.getAttribute('href')||'').trim().toLowerCase()===target;
-   });
-   links.slice(1).forEach(function(a){
-    const legacy=a.closest('#crebit-auth-navbar');
-    if(legacy) legacy.remove(); else a.remove();
-   });
-  });
- }
- dedupe();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dedupe);
- const observer=new MutationObserver(dedupe);
- observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(dedupe,300);setTimeout(dedupe,1000);setTimeout(dedupe,2500);
+  function cleanLegacyAccountBar(){
+    document.querySelectorAll('#crebit-auth-navbar').forEach(function(el){el.remove();});
+    var header=document.querySelector('header');
+    if(!header)return;
+    ['#login','#register'].forEach(function(target){
+      var links=Array.from(header.querySelectorAll('a[href]')).filter(function(a){
+        return (a.getAttribute('href')||'').trim().toLowerCase()===target;
+      });
+      links.slice(1).forEach(function(a){a.remove();});
+    });
+  }
+  cleanLegacyAccountBar();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanLegacyAccountBar);
+  var observer=new MutationObserver(cleanLegacyAccountBar);
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener('load',cleanLegacyAccountBar);
+  [100,500,1200,3000].forEach(function(ms){setTimeout(cleanLegacyAccountBar,ms);});
 })();
 </script>
