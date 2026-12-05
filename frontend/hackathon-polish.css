@@ -245,3 +245,12 @@ html[data-theme="dark"] .financial-workspace-toolbar{background:#1b2740;border-c
  body.workspace-standalone .crebit-kpis{grid-template-columns:1fr!important}
  body.workspace-standalone #financial-workspace .workspace-tabs button{font-size:10px!important}
 }
+
+/* Mobile three-dot menu: all navigation and preferences live in one panel. */
+.mobile-menu-control{display:none}
+@media(max-width:620px){
+ .nav-toggle{font-size:27px!important;font-weight:800!important;line-height:1!important;border-radius:12px!important}
+ .navlinks .mobile-menu-control{display:block!important;width:100%!important;text-align:left!important;margin:3px 0!important;padding:12px 13px!important;border-radius:10px!important;background:var(--surface,#fff)!important;color:var(--ink,#26352c)!important;border:1px solid var(--line,#dce6de)!important;font-size:14px!important}
+ .navlinks .mobile-menu-control+*{border-top:0!important}
+ .navlinks a{color:var(--ink,#26352c)!important}
+}
