@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CREBIT — a Bangladesh-focused concept for clearer, more inclusive financial readiness. A static Aethermind 2026 prototype.">
+<meta name="description" content="CREBIT — an inclusive financial insight concept helping underserved earners present a clearer financial profile. Static Aethermind 2026 prototype.">
 <title>CREBIT — Financial readiness, made visible</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -189,6 +189,19 @@ html[lang="bn"] body{font-family:'Noto Sans Bengali','Hind Siliguri','DM Sans',s
 @media(max-width:760px){.navright{gap:6px;flex-wrap:wrap;justify-content:flex-end}.control-pill{min-width:54px;padding:8px 9px;font-size:11px}.bd-ribbon{margin-bottom:10px}.bd-landscape{height:75px}.navright>.pill:not(.control-pill){display:none}}
 @media(prefers-reduced-motion:no-preference){.bd-ribbon{animation:bdFloat 5s ease-in-out infinite}@keyframes bdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}}
 
+
+/* CREBIT visual refinement: restrained fintech palette, reliable contrast and bilingual typography */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--page:#f6f7fb;--surface:#ffffff;--surface-soft:#f0f2f8;--text:#202638;--subtext:#667085;--border:#e4e7ef;--header-bg:rgba(255,255,255,.94);--field-bg:#fff;--hero-bg:linear-gradient(145deg,#e9edf9 0%,#f5edf2 100%);--accent:#6558c8;--accent-strong:#5145b5;--accent-soft:#eeecff;--shadow:0 18px 50px rgba(32,38,56,.08);--rose:#6558c8;--rose2:#eeecff;--green:#267a59;--greenbg:#e7f5ed;--radius:20px}
+html{scroll-padding-top:90px}body{background:var(--page);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}h1,h2,h3,h4,.brand,.score,.stat strong{font-family:'Manrope',sans-serif;letter-spacing:-.025em}h1{font-size:clamp(38px,5vw,64px);line-height:1.12;letter-spacing:-.04em;max-width:13ch}h2{line-height:1.2;letter-spacing:-.03em}h3{line-height:1.3}p{overflow-wrap:break-word}.wrap{width:min(1160px,calc(100% - 48px))}.hero{gap:44px}.eyebrow{background:var(--accent-soft);color:var(--accent-strong);letter-spacing:.02em;text-transform:none}.accent,.kicker{color:var(--accent)}.logo{background:var(--accent)}.btn{background:var(--accent);box-shadow:0 8px 20px rgba(101,88,200,.2)}.btn:hover{background:var(--accent-strong)}.pill,.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}.hero-visual{background:var(--hero-bg)}.orb{background:#b9b5ef}.bd-ribbon{background:rgba(255,255,255,.78);border-color:var(--border);color:#30364a;box-shadow:0 8px 24px rgba(32,38,56,.05)}.bd-ribbon small{color:#667085}.bd-ribbon-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:white;font-weight:800}.preview,.card,.dash,.panel,.stat,.mini,.step,.faq details,.proof-card,.impact-box,.metric,.next-step{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow)}.mini,.stat{background:var(--surface-soft)}.workflow,.section-tint{background:var(--surface-soft)}.side,.impact{background:#202638;color:#f8f9fc}.side button{color:#d8dced}.side button.active,.side button:hover{background:#3b4561;color:#fff}.impact .section-head p,.impact-box p{color:#d1d7e5}.impact-box{background:#293249;border-color:#46516b}.impact-box strong{color:#b9b2ff}.cta{background:linear-gradient(120deg,#e9e9ff,#f4edf4);border:1px solid #dedcf4}.demo-disclaimer{background:#fff7e8;color:#765a2b;border-color:#f0dfbc}.field input,.field select,.field textarea{background:var(--field-bg);color:var(--text);border-color:var(--border)}.field input::placeholder,.field textarea::placeholder{color:var(--subtext);opacity:.8}.tag{background:var(--greenbg);color:var(--green)}.progress,.bar{background:#e8eaf2}.bar i,.progress span{background:linear-gradient(90deg,#6558c8,#9389e6)}.floating{background:var(--surface);color:var(--text);border:1px solid var(--border)}.floating b{color:var(--green)}.trust-inner{border-color:var(--border)}.micro{color:var(--subtext)}
+html[data-theme="dark"]{color-scheme:dark;--page:#101522;--surface:#1a2232;--surface-soft:#202a3d;--text:#f2f4fb;--subtext:#b6bfd1;--border:#354057;--header-bg:rgba(16,21,34,.96);--field-bg:#202a3d;--hero-bg:linear-gradient(145deg,#202a42,#2b263d);--accent:#aaa2ff;--accent-strong:#c1bbff;--accent-soft:#302d50;--rose:#aaa2ff;--rose2:#302d50;--green:#8dd5ad;--greenbg:#203b33;--shadow:0 18px 50px rgba(0,0,0,.28)}
+html[data-theme="dark"] body,html[data-theme="dark"] header{background-color:var(--page);color:var(--text)}html[data-theme="dark"] .navlinks{color:var(--subtext)}html[data-theme="dark"] .pill,html[data-theme="dark"] .btn.secondary{background:#202a3d;color:#f2f4fb;border-color:#46516c}html[data-theme="dark"] .bd-ribbon{background:#202a3d;color:#f2f4fb;border-color:#46516c}html[data-theme="dark"] .bd-ribbon small{color:#b6bfd1}html[data-theme="dark"] .preview,html[data-theme="dark"] .card,html[data-theme="dark"] .dash,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .mini,html[data-theme="dark"] .step,html[data-theme="dark"] .faq details,html[data-theme="dark"] .proof-card,html[data-theme="dark"] .metric,html[data-theme="dark"] .next-step,html[data-theme="dark"] .floating{background:#1a2232!important;color:#f2f4fb!important;border-color:#354057!important}html[data-theme="dark"] .mini,html[data-theme="dark"] .stat{background:#202a3d!important}html[data-theme="dark"] .workflow,html[data-theme="dark"] .section-tint{background:#141c2b!important}html[data-theme="dark"] .cta{background:linear-gradient(120deg,#252944,#30283a)!important;border-color:#46516c!important}html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea{background:#202a3d!important;color:#f2f4fb!important;border-color:#46516c!important}html[data-theme="dark"] .field input::placeholder,html[data-theme="dark"] .field textarea::placeholder{color:#aeb8cc!important}html[data-theme="dark"] .label,html[data-theme="dark"] .micro,html[data-theme="dark"] .hero p,html[data-theme="dark"] .section-head p,html[data-theme="dark"] .card p,html[data-theme="dark"] .step p,html[data-theme="dark"] .faq p,html[data-theme="dark"] .activity span,html[data-theme="dark"] .stat span,html[data-theme="dark"] .mini span,html[data-theme="dark"] .insight p,html[data-theme="dark"] .signal-foot{color:#b6bfd1!important}html[data-theme="dark"] .trust-inner{border-color:#354057;color:#b6bfd1}html[data-theme="dark"] .trust strong,html[data-theme="dark"] .dash-head h3,html[data-theme="dark"] .card h3,html[data-theme="dark"] .step h3,html[data-theme="dark"] .panel h4,html[data-theme="dark"] .field label,html[data-theme="dark"] .faq summary,html[data-theme="dark"] .activity-copy b,html[data-theme="dark"] .proof-card h3{color:#f2f4fb!important}html[data-theme="dark"] .demo-disclaimer{background:#3b3325!important;color:#f3d9a8!important;border-color:#665538!important}html[data-theme="dark"] .tag{background:#203b33!important;color:#8dd5ad!important}html[data-theme="dark"] .bar,html[data-theme="dark"] .progress{background:#354057!important}html[data-theme="dark"] .status{background:#453925!important;color:#f0d29a!important}html[data-theme="dark"] .impact{background:#0c1220!important}html[data-theme="dark"] .impact-box{background:#182238!important;border-color:#354765!important}html[data-theme="dark"] footer{background:#0c1220!important;color:#d7deec!important}html[data-theme="dark"] .review,html[data-theme="dark"] .activity-item,html[data-theme="dark"] .panel-heading{border-color:#354057!important}html[data-theme="dark"] .success{background:#203b33!important;color:#9ce0b9!important}
+html[lang="bn"] body{font-family:'Hind Siliguri',sans-serif;font-size:16px}html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] h4,html[lang="bn"] .brand,html[lang="bn"] .btn,html[lang="bn"] button,html[lang="bn"] .navlinks,html[lang="bn"] .eyebrow,html[lang="bn"] .kicker,html[lang="bn"] .label,html[lang="bn"] .tag,html[lang="bn"] .field,html[lang="bn"] .step,html[lang="bn"] .card,html[lang="bn"] .faq{font-family:'Hind Siliguri',sans-serif;letter-spacing:0}html[lang="bn"] h1{font-size:clamp(34px,4.7vw,56px);line-height:1.28;max-width:15ch}html[lang="bn"] h2{font-size:clamp(28px,3.8vw,40px);line-height:1.35}html[lang="bn"] h3{line-height:1.4}html[lang="bn"] p,html[lang="bn"] .card p,html[lang="bn"] .step p{line-height:1.8}html[lang="bn"] .navlinks{font-size:14px}html[lang="bn"] .btn,html[lang="bn"] .pill{line-height:1.4}
+/* Keep controls and headings clean on phones; never clip bilingual text. */
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding-top:48px}.hero-visual{min-height:390px}.product{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}header{height:auto;min-height:68px;padding:10px 0}.nav{gap:10px;flex-wrap:wrap}.brand{font-size:20px}.navright{margin-left:auto;gap:6px}.control-pill{min-width:0;padding:8px 10px;font-size:12px}.navright>.pill:not(.control-pill),.navright>.btn{display:none}.navlinks{display:none;order:3;width:100%;padding:10px 0;flex-direction:column;gap:0}.navlinks.open{display:flex}.navlinks a{padding:10px 4px;border-top:1px solid var(--border)}.hero{padding:36px 0 34px}.hero h1{font-size:clamp(35px,10vw,48px);max-width:100%;line-height:1.15}.hero p{font-size:15px;line-height:1.75}.hero-visual{padding:16px;min-height:0;border-radius:24px}.preview{padding:17px;margin:12px auto;max-width:100%}.floating{position:relative;right:auto;bottom:auto;display:inline-block;margin:8px 0 0;max-width:100%}.cards,.steps,.stats,.impact-grid,.apply-form,.dash-lower{grid-template-columns:1fr}.dash{padding:16px}.barrow{grid-template-columns:90px minmax(0,1fr) 28px;gap:7px}.cta{padding:24px;display:block}.cta .btn{margin-top:18px;max-width:100%;white-space:normal}.section-head{margin-bottom:24px}section{padding:52px 0}.impact-box{padding:19px}.table-wrap{overflow-x:auto}.officer-table{min-width:520px}.side nav{grid-template-columns:1fr 1fr}.bd-ribbon{max-width:100%;font-size:12px}.bd-ribbon small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -205,7 +218,7 @@ html[lang="bn"] body{font-family:'Noto Sans Bengali','Hind Siliguri','DM Sans',s
 <p>CREBIT is a concept for helping underserved people tell a clearer financial story — using everyday financial behaviour to support fairer, more informed lending conversations.</p>
 <div class="hero-actions"><a class="btn" href="#demo">Explore the prototype →</a><a class="btn secondary" href="#how">How it works</a></div>
 <div class="micro">A static concept prototype for Aethermind 2026 · Sample data only</div></div>
-<div class="hero-visual"><div class="orb"></div><div class="bd-ribbon"><span class="bd-flag"><i></i></span><span><b>Designed with Bangladesh in mind</b><small>For small businesses, freelancers & everyday earners</small></span></div><div class="bd-landscape" aria-hidden="true"><span class="bd-sun"></span><span class="bd-river"></span><span class="bd-bridge"></span></div><div class="preview">
+<div class="hero-visual"><div class="orb"></div><div class="bd-ribbon"><span class="bd-ribbon-mark">C</span><span><b>Designed for inclusive finance</b><small>For small businesses, freelancers & everyday earners</small></span></div><div class="preview">
 <div class="preview-top"><div><div class="label">Illustrative readiness indicator</div><div class="score">72<small> / 100</small></div></div><span class="tag">Sample profile</span></div>
 <div class="progress"><span></span></div><div style="font-size:12px;color:#766d70">A clear view of signals that may support a financial conversation.</div>
 <div class="mini-grid"><div class="mini"><strong>Regular</strong><span>Income pattern</span></div><div class="mini"><strong>Growing</strong><span>Savings habit</span></div><div class="mini"><strong>6 months</strong><span>Activity history</span></div><div class="mini"><strong>Review</strong><span>Human decision</span></div></div>
@@ -416,12 +429,42 @@ const translations = {
 const languageToggle=document.getElementById('languageToggle');
 const themeToggle=document.getElementById('themeToggle');
 let activeLanguage='en';
-function applyLanguage(lang){activeLanguage=lang;document.documentElement.lang=lang;languageToggle.textContent=lang==='en'?'বাংলা':'English';document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0){if(!el.dataset.originalText)el.dataset.originalText=el.textContent;const original=el.dataset.originalText.trim();if(lang==='bn'&&translations[original])el.textContent=translations[original];else if(lang==='en')el.textContent=el.dataset.originalText;}});document.querySelectorAll('[placeholder]').forEach(el=>{if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;});}
+const attributeTranslations={
+ 'e.g. Ayesha Rahman':'যেমন: আয়েশা রহমান','Add a short sample note...':'সংক্ষিপ্ত নমুনা নোট লিখুন...'
+};
+function applyLanguage(lang){
+  activeLanguage=lang;document.documentElement.lang=lang;
+  if(languageToggle){languageToggle.textContent=lang==='en'?'বাংলা':'English';languageToggle.setAttribute('aria-label',lang==='en'?'বাংলা ভাষায় দেখুন':'Switch to English');}
+  document.querySelectorAll('body *').forEach(el=>{
+    if(el.children.length===0 && !['SCRIPT','STYLE'].includes(el.tagName)){
+      if(!el.dataset.originalText)el.dataset.originalText=el.textContent;
+      const original=el.dataset.originalText.trim();
+      if(lang==='bn'&&translations[original])el.textContent=translations[original];
+      else if(lang==='en')el.textContent=el.dataset.originalText;
+    }
+  });
+  document.querySelectorAll('[placeholder]').forEach(el=>{
+    if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.placeholder;
+    el.placeholder=lang==='bn'?(attributeTranslations[el.dataset.originalPlaceholder]||el.dataset.originalPlaceholder):el.dataset.originalPlaceholder;
+  });
+  document.querySelectorAll('option').forEach(el=>{
+    if(!el.dataset.originalText)el.dataset.originalText=el.textContent;
+    const original=el.dataset.originalText.trim();
+    if(lang==='bn'&&translations[original])el.textContent=translations[original];
+    else if(lang==='en')el.textContent=el.dataset.originalText;
+  });
+  try{localStorage.setItem('crebit-language',lang)}catch(e){}
+}
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  if(themeToggle){themeToggle.textContent=theme==='light'?'☾ Dark':'☀ Light';themeToggle.setAttribute('aria-pressed',String(theme==='dark'));themeToggle.setAttribute('aria-label',theme==='light'?'Enable dark theme':'Enable light theme');}
+  try{localStorage.setItem('crebit-theme',theme)}catch(e){}
+}
 languageToggle?.addEventListener('click',()=>applyLanguage(activeLanguage==='en'?'bn':'en'));
-function applyTheme(theme){document.documentElement.dataset.theme=theme;themeToggle.textContent=theme==='light'?'☾ Dark':'☀ Light';themeToggle.setAttribute('aria-pressed',String(theme==='dark'));}
 themeToggle?.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-// Keep initial theme predictable and consistent; preferences remain session-local.
-applyTheme('light');
+let savedTheme='light',savedLanguage='en';
+try{savedTheme=localStorage.getItem('crebit-theme')||'light';savedLanguage=localStorage.getItem('crebit-language')||'en'}catch(e){}
+applyTheme(savedTheme);applyLanguage(savedLanguage);
 
 </script>
 </body></html>
