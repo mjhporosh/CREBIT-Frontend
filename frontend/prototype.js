@@ -162,12 +162,17 @@
       const img = document.createElement('img');
       img.className = 'mfs-brand-logo';
       img.src = walletLogos[key];
-      img.alt = '';
-      img.setAttribute('aria-hidden', 'true');
+      const walletName = ({bkash:'bKash',nagad:'Nagad',rocket:'Rocket',upay:'Upay'})[key] || key;
+      img.alt = walletName + ' logo';
       img.loading = 'lazy';
-      img.onerror = () => img.style.visibility = 'hidden';
+      img.onerror = () => { img.style.display = 'none'; };
 
-      card.replaceChildren(img);
+      const label = document.createElement('span');
+      label.className = 'wallet-name';
+      label.textContent = walletName;
+      card.setAttribute('aria-label', walletName + ' sample wallet');
+      card.setAttribute('title', walletName + ' sample wallet');
+      card.replaceChildren(img, label);
     });
   }
   addWalletLogos();
