@@ -1636,7 +1636,7 @@ html[lang="bn"] body *:not(svg):not(path) {
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">C</span> CREBIT</a>
 <nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></nav>
-<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><button class="pill" onclick="scrollToId('demo')">Explore demo</button><a class="btn small" href="#demo">View prototype ↗</a></div>
+<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><button class="pill" type="button" data-open-financial-workspace>Financial Workspace</button><a class="pill nav-auth-link" href="#login">Log In</a><a class="btn small nav-auth-link" href="#register">Create Account</a></div>
 </div></header>
 
 
@@ -1871,7 +1871,7 @@ html[lang="bn"] body *:not(svg):not(path) {
 </div></div></div></section>
 
 
-<section id="financial-workspace">
+<div class="financial-workspace-overlay" id="financialWorkspaceOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="financialWorkspaceDialogTitle"><div class="financial-workspace-dialog"><div class="financial-workspace-toolbar"><div><span class="financial-workspace-eyebrow">CREBIT INTERACTIVE PRODUCT</span><strong id="financialWorkspaceDialogTitle">Financial Workspace</strong></div><button type="button" class="financial-workspace-close" data-close-financial-workspace aria-label="Close Financial Workspace">×</button></div><section id="financial-workspace">
  <div class="wrap">
   <div class="section-head">
    <span class="kicker">CREBIT FINANCIAL WORKSPACE</span>
@@ -2020,8 +2020,7 @@ html[lang="bn"] body *:not(svg):not(path) {
    <ul><li>Automated Payment Reminder</li><li>Overdue Alert</li><li>AI Early Warning Concept</li><li>Loan Rescheduling Assessment</li><li>Collateral and Guarantor Information</li></ul>
   </article>
 </div></div>
-</section>
-<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div>
+</section></div></div><section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div>
 <div class="wrap cc-wrap cc-relocated">
 <div class="cc-heading">
 <span class="cc-tag">CREBIT · PROPOSED CAPABILITIES</span>
@@ -3901,5 +3900,42 @@ body.dark .crebit-nav-contrast-fix {
   #crebitAuthContent{padding:15px!important}
 }
 </style>
+<script id="crebit-financial-workspace-navigation">
+(() => {
+ const overlay=document.getElementById('financialWorkspaceOverlay');
+ if(!overlay || window.crebitWorkspaceNavigationReady) return;
+ window.crebitWorkspaceNavigationReady=true;
+ let previousFocus=null;
+ const open=()=>{
+  previousFocus=document.activeElement;
+  overlay.classList.add('is-open');
+  overlay.setAttribute('aria-hidden','false');
+  document.body.classList.add('financial-workspace-open');
+  const close=overlay.querySelector('[data-close-financial-workspace]');
+  if(close) close.focus();
+ };
+ const close=()=>{
+  overlay.classList.remove('is-open');
+  overlay.setAttribute('aria-hidden','true');
+  document.body.classList.remove('financial-workspace-open');
+  if(previousFocus && typeof previousFocus.focus==='function') previousFocus.focus();
+ };
+ document.addEventListener('click',e=>{
+  if(e.target.closest('[data-open-financial-workspace]')){e.preventDefault();open();return;}
+  if(e.target.closest('[data-close-financial-workspace]') || e.target===overlay){e.preventDefault();close();}
+ });
+ document.addEventListener('keydown',e=>{
+  if(!overlay.classList.contains('is-open')) return;
+  if(e.key==='Escape'){e.preventDefault();close();return;}
+  if(e.key==='Tab'){
+   const items=[...overlay.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+   if(!items.length)return;
+   const first=items[0],last=items[items.length-1];
+   if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+  }
+ });
+})();
+</script>
 </body>
 </html>
