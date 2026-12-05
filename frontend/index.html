@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREBIT — Financial Access, Reimagined</title>
+<style>
+:root{--bg:#f7f3f1;--paper:#fff;--ink:#292525;--muted:#827775;--rose:#b97878;--rose2:#f2dddd;--line:#eadfdb;--green:#5e8b75;--amber:#b88745}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{height:74px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid var(--line);position:sticky;top:0}
+.logo{font-size:24px;font-weight:850;letter-spacing:2px}.logo span{color:var(--rose)}
+nav{display:flex;gap:24px;color:var(--muted);font-size:14px}button,.btn{border:0;background:var(--rose);color:white;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}
+.hero{padding:72px 8vw 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.eyebrow{color:var(--rose);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.05;margin:15px 0}h1 em{font-style:normal;color:var(--rose)}
+p{color:var(--muted)}.hero p{font-size:18px;max-width:620px}.hero-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 50px #6d454510}
+.score{font-size:52px;font-weight:850;color:var(--green)}.meter{height:9px;background:#eee7e4;border-radius:9px;margin:12px 0 20px}.meter i{display:block;width:72%;height:100%;background:var(--green);border-radius:9px}
+main{padding:30px 8vw 80px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:20px 0}.section-head h2{font-size:30px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.icon{width:42px;height:42px;border-radius:12px;background:var(--rose2);display:grid;place-items:center;font-size:20px}
+.card h3{margin:14px 0 6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{font-size:26px;display:block}
+.demo{margin-top:30px;background:#302a2a;color:white;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.demo p{color:#d4c7c5}.demo label{display:block;font-size:12px;color:#d4c7c5;margin:10px 0 4px}.demo input,.demo select{width:100%;padding:12px;border-radius:9px;border:1px solid #65595a;background:#443b3c;color:white}.demo button{margin-top:14px;background:#c98787}
+.result{background:#443b3c;padding:18px;border-radius:14px;align-self:center}.result strong{font-size:28px;color:#e9bebe}
+footer{padding:28px 8vw;background:white;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding:48px 6vw}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.demo{grid-template-columns:1fr}main{padding:20px 6vw 50px}}
+</style></head>
+<body>
+<header><div class="logo">CRE<span>BIT</span></div><nav><span>How it works</span><span>For customers</span><span>For institutions</span></nav><button onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Explore demo</button></header>
+<section class="hero"><div><div class="eyebrow">Inclusive credit • Bangladesh</div><h1>Credit access that sees <em>the whole picture.</em></h1><p>CREBIT is a concept for helping responsible lenders understand people with limited traditional credit histories through a clearer, more inclusive financial profile.</p><button onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">Try the concept demo →</button></div>
+<div class="hero-card"><div class="eyebrow">Illustrative profile</div><h2 style="margin-bottom:0">Financial readiness</h2><div class="score">72<span style="font-size:18px;color:#827775"> / 100</span></div><div class="meter"><i></i></div><b style="color:var(--green)">Promising profile</b><p style="font-size:13px">Sample score for demonstration only. Not a real credit decision.</p><hr style="border:0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><span>Payment consistency</span><b>Good</b></div><div style="display:flex;justify-content:space-between"><span>Cash-flow stability</span><b>Fair</b></div><div style="display:flex;justify-content:space-between"><span>Identity review</span><b>Pending</b></div></div></section>
+<main><div class="section-head"><div><div class="eyebrow">Why CREBIT</div><h2>More context. Fairer review.</h2></div><p>Designed for responsible human-led decisions.</p></div>
+<div class="grid">
+<div class="card"><div class="icon">▤</div><h3>Alternative financial signals</h3><p>Conceptually brings together consent-based transaction patterns and applicant-provided information.</p></div>
+<div class="card"><div class="icon">◉</div><h3>Explainable profile</h3><p>Shows the factors behind an illustrative readiness view instead of presenting an unexplained number.</p></div>
+<div class="card"><div class="icon">✓</div><h3>Human review stays central</h3><p>Authorized institution staff make final decisions. CREBIT is a decision-support concept, not an automatic lender.</p></div>
+</div>
+<div class="stats"><div class="stat"><b>01</b><span>Applicant consent</span></div><div class="stat"><b>02</b><span>Profile overview</span></div><div class="stat"><b>03</b><span>Human assessment</span></div></div>
+<section class="demo" id="demo"><div><div class="eyebrow" style="color:#e9bebe">Interactive mockup</div><h2>Explore a sample profile</h2><p>This is a static frontend demonstration. No personal data is collected or transmitted.</p><label>Monthly income (BDT)</label><input id="income" type="number" value="30000" min="0"><label>Monthly essential expenses (BDT)</label><input id="expense" type="number" value="18000" min="0"><label>Payment consistency</label><select id="payment"><option value="good">Mostly on time</option><option value="mixed">Sometimes late</option><option value="limited">Limited history</option></select><button onclick="evaluateProfile()">Preview sample profile</button></div>
+<div class="result"><div style="color:#d4c7c5">Illustrative outcome</div><strong id="outcome">Profile ready to explore</strong><p id="detail">Enter sample values and preview how a transparent profile might be presented.</p><small style="color:#d4c7c5">Not a real score, credit assessment, or financial advice.</small></div></section>
+</main><footer><b>CREBIT</b><span>Round 1 static prototype • Concept demonstration only</span></footer>
+<script>
+function evaluateProfile(){const income=Number(document.getElementById('income').value)||0;const expense=Number(document.getElementById('expense').value)||0;const payment=document.getElementById('payment').value;const margin=income-expense;let label='Needs more information';let detail='The sample profile needs additional context before a responsible reviewer can assess it.';if(income>0&&margin>0&&payment==='good'){label='Positive indicators';detail='The sample shows a positive monthly margin and mostly on-time payments. A human reviewer would still verify information and consider affordability.'}else if(income>0&&margin<=0){label='Review affordability';detail='The sample expenses meet or exceed income. A reviewer should examine affordability and the applicant’s circumstances.'}else if(payment==='limited'){label='Thin credit history';detail='Limited history should not automatically mean rejection. Additional consent-based context and human review may help.'}document.getElementById('outcome').textContent=label;document.getElementById('detail').textContent=detail;}
+</script></body></html>
