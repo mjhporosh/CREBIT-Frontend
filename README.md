@@ -1,27 +1,37 @@
-# CREBIT — Aethermind 2026 Static Frontend Prototype
+# CREBIT — Aethermind 2026 Round 1 Prototype
 
-A responsive, single-page static concept prototype for the Aethermind 2026 Round 1 presentation.
+CREBIT is a static concept prototype exploring how people with limited formal credit history could present a clearer financial profile to an authorised lender or reviewer.
 
-## Included experiences
-- Premium dusty-rose / warm-neutral landing page
-- Problem, concept and proposed workflow sections
-- Target-user segments and clearly labelled business-model hypotheses
-- Interactive sample customer dashboard, application preview and insights
-- Static institution reviewer view with human-review framing
-- Product roadmap, responsible-impact / SDG 8 section and FAQ
-- Responsive mobile navigation and subtle motion effects
+## Open the prototype
 
-## Run locally
-From the `frontend` directory:
-```bash
-python -m http.server 5500
-```
-Open http://localhost:5500
+- Open `frontend/index.html` directly in a browser, or run a local static server:
 
-## Deploy
-For Vercel, set the Root Directory to `frontend`, Framework Preset to `Other`, leave Build Command empty, and use `.` as Output Directory.
+  ```bash
+  cd frontend
+  python3 -m http.server 5500
+  ```
 
-## Important prototype limitations
-This is a static demonstration only. It has no backend, database, API integrations, authentication, live financial data, or AI/ML implementation. All names, values, indicators and queues are fictional. The readiness indicator is not a credit score, eligibility assessment or lending decision. The application form runs in the browser only and does not transmit or store submitted information. Do not enter real personal or financial information.
+  Then visit `http://localhost:5500`.
 
-Business model, target segments and roadmap are presented as hypotheses and proposals for validation, not as confirmed partnerships, traction, market-size estimates or revenue.
+## What is demonstrated
+
+- Problem, concept, workflow and intended user segments
+- Partner-led business-model hypothesis and validation plan
+- Proposed technical architecture (not implemented in this Round 1 prototype)
+- Customer dashboard with clearly labelled illustrative indicators
+- Sample application preview flow
+- Reviewer workspace with human-led review framing
+- SDG 8.3 alignment and proposed pilot measures
+- Responsive layout, keyboard-accessible dashboard tabs and mobile navigation
+
+## Important scope and privacy notice
+
+This is a **static frontend-only prototype**. It does not include a backend, database, API integration, live financial data, or an AI/ML model. All names, records, metrics, and queue entries are fictional examples. The application interaction updates the current browser page only; it does not transmit or persist submitted values. Do not enter real personal, identity, banking, or mobile-wallet information.
+
+The readiness indicator is illustrative only. It is not a credit score, eligibility assessment, lending offer, or automated decision. Any real lending decision must remain with an authorised institution and its human review process.
+
+Market segments, revenue approach, impact measures, and technical architecture are hypotheses or proposed plans that require validation. No customer interviews, institutional partnerships, adoption results, or impact outcomes are claimed here.
+
+## Deployment
+
+Deploy the repository's `frontend` folder as a static site (for example, on Vercel). No build command is required; the output directory is `.`.

@@ -106,15 +106,21 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
 @media(max-width:620px){.nav-toggle{display:inline-grid;place-items:center}.navlinks{display:none;position:absolute;top:65px;left:14px;right:14px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);flex-direction:column;gap:17px}.navlinks.open{display:flex}.navlinks a:after{display:none}.navright{gap:7px}.navright .btn{padding:10px 12px}.hero{padding-top:48px}.proof-grid,.roadmap{grid-template-columns:1fr}.proof-card{padding:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 
+
+.skip-link{position:absolute;left:12px;top:-60px;background:#30292d;color:#fff;padding:12px 16px;border-radius:10px;z-index:100}.skip-link:focus{top:10px}
+.validation-grid,.architecture-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.validation-card,.architecture-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px}.validation-card h3,.architecture-card h3{font:700 16px Manrope;margin:0 0 8px}.validation-card p,.architecture-card p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.architecture-flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:22px}.architecture-step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:center;font-size:12px;font-weight:700}.architecture-arrow{align-self:center;color:var(--rose);font-weight:800}.metric-note{margin-top:18px;background:#fff8ed;border:1px solid #f1e2c8;border-radius:14px;padding:15px;color:#85663f;font-size:12px;line-height:1.65}.impact-box small{display:block;color:#d7c8ca;font-size:11px;line-height:1.5;margin-top:10px}.demo-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--green);font-weight:700}.demo-status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+@media(max-width:760px){.validation-grid,.architecture-grid{grid-template-columns:1fr}.architecture-arrow{transform:rotate(90deg);align-self:center}}
+
 </style>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">C</span> CREBIT</a>
-<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#impact">Impact</a></nav>
+<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></nav>
 <div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill" onclick="scrollToId('demo')">Explore demo</button><a class="btn small" href="#demo">View prototype ↗</a></div>
 </div></header>
-<main id="home">
+<main id="home" tabindex="-1">
 <div class="wrap hero">
 <div><span class="eyebrow"><span class="dot"></span> Inclusive finance · Bangladesh</span>
 <h1>Financial readiness,<br><span class="accent">made visible.</span></h1>
@@ -154,8 +160,19 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
  </div>
  <div class="model-band"><h3>What must be validated next?</h3><p>Interview prospective customers and lending institutions; test willingness to adopt; confirm acceptable data sources, consent requirements, operational costs and applicable regulations before making market-size or revenue claims.</p></div>
 </div></section>
+
+<section class="section-tint" id="validation"><div class="wrap">
+ <div class="section-head"><span class="kicker">06 · Market discovery plan</span><h2>Validate the problem before scaling the solution.</h2><p>CREBIT is an early concept. These are the questions the team must test with real people and institutions before making market-size, adoption or impact claims.</p></div>
+ <div class="validation-grid">
+  <article class="validation-card"><h3>Customer discovery</h3><p>Speak with small shop owners, freelancers and gig workers. Learn how they currently record income, prove cash flow and experience loan applications.</p></article>
+  <article class="validation-card"><h3>Institution discovery</h3><p>Interview authorised lender and microfinance staff about current review workflows, acceptable evidence, fraud concerns and operational constraints.</p></article>
+  <article class="validation-card"><h3>Alternatives & trust</h3><p>Compare existing bank statements, MFS records, bookkeeping tools and manual review. Test what customers would consent to share and how they expect explanations.</p></article>
+ </div>
+ <div class="metric-note"><b>Evidence integrity:</b> No interviews, partnerships, market-size figures or adoption results are claimed in this prototype. Findings should be recorded with dates, participant types and consent before being presented as validated research.</div>
+</div></section>
+
 <section class="section-tint" id="roadmap"><div class="wrap">
- <div class="section-head"><span class="kicker">06 · Product roadmap</span><h2>From a clear concept to a responsible pilot.</h2><p>A phased plan that puts user research, privacy and institutional validation before automation.</p></div>
+ <div class="section-head"><span class="kicker">07 · Product roadmap</span><h2>From a clear concept to a responsible pilot.</h2><p>A phased plan that puts user research, privacy and institutional validation before automation.</p></div>
  <div class="roadmap">
   <div class="roadmap-item"><b>Prototype & discovery</b><span>Test the static journey, interview users and gather feedback from potential institutional partners.</span></div>
   <div class="roadmap-item"><b>Secure foundations</b><span>Design consent, data minimisation, security and governance before building any live data workflow.</span></div>
@@ -163,9 +180,25 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
   <div class="roadmap-item"><b>Evaluate & improve</b><span>Measure usability, fairness, explainability and operational value before considering wider deployment.</span></div>
  </div>
 </div></section>
-<section id="demo"><div class="wrap"><div class="section-head"><span class="kicker">07 · Interactive prototype</span><h2>Explore the CREBIT experience.</h2><p>Switch between the sample customer dashboard, application journey, insights and reviewer workspace. All information below is fictional and stays in this browser demo.</p></div>
+
+<section id="architecture"><div class="wrap"><div class="section-head"><span class="kicker">08 · Technical feasibility</span><h2>A focused architecture that can be built in phases.</h2><p>The Round 1 deliverable is this static interface. The flow below is a proposed build-phase architecture—not a live system or an existing integration.</p></div>
+ <div class="architecture-flow" aria-label="Proposed system architecture">
+  <div class="architecture-step">1. Customer interface<br><span style="font-weight:400;color:var(--muted)">Consent & profile inputs</span></div><span class="architecture-arrow">→</span>
+  <div class="architecture-step">2. Secure data layer<br><span style="font-weight:400;color:var(--muted)">Validated records</span></div><span class="architecture-arrow">→</span>
+  <div class="architecture-step">3. Signal organisation<br><span style="font-weight:400;color:var(--muted)">Explainable categories</span></div><span class="architecture-arrow">→</span>
+  <div class="architecture-step">4. Reviewer workspace<br><span style="font-weight:400;color:var(--muted)">Human-led assessment</span></div>
+ </div>
+ <div class="validation-grid" style="margin-top:18px">
+  <article class="architecture-card"><h3>Privacy by design</h3><p>Collect only necessary information, explain purpose, obtain consent and define retention and correction processes.</p></article>
+  <article class="architecture-card"><h3>Explainability</h3><p>Show source, date and meaning of each signal. Avoid presenting a single opaque score as a lending decision.</p></article>
+  <article class="architecture-card"><h3>Human accountability</h3><p>Authorised institutions retain control of eligibility rules and final lending decisions. The system supports review; it does not approve loans.</p></article>
+ </div>
+ <div class="metric-note"><b>Build-phase scope:</b> API, database, security controls and any model will be implemented only after the permitted build window opens and after feasibility, consent and compliance requirements are reviewed.</div>
+</div></section>
+
+<section id="demo"><div class="wrap"><div class="section-head"><span class="kicker">08 · Interactive prototype</span><h2>Explore the CREBIT experience.</h2><p>Switch between the sample customer dashboard, application journey, insights and reviewer workspace. All information below is fictional and stays in this browser demo.</p></div>
 <div class="product">
-<aside class="side"><div class="brand"><span class="logo">C</span> CREBIT</div><button class="active" data-tab="overview">⌂ Overview</button><button data-tab="application">＋ Application</button><button data-tab="insights">◈ Insights</button><button data-tab="officer">▣ Reviewer view</button><div class="side-note">DEMO MODE<br>Illustrative sample profile. No real financial data is collected.</div></aside>
+<aside class="side"><div class="brand"><span class="logo">C</span> CREBIT</div><button class="active" data-tab="overview" role="tab" aria-selected="true" aria-controls="overview">⌂ Overview</button><button data-tab="application" role="tab" aria-selected="false" aria-controls="application">＋ Application</button><button data-tab="insights" role="tab" aria-selected="false" aria-controls="insights">◈ Insights</button><button data-tab="officer" role="tab" aria-selected="false" aria-controls="officer">▣ Reviewer view</button><div class="side-note">DEMO MODE<br>Illustrative sample profile. No real financial data is collected.</div></aside>
 <div class="dash">
 <div class="tabcontent active" id="overview">
 <div class="dashboard-shell">
@@ -190,7 +223,7 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
   <div class="metric-grid">
     <div class="metric"><div class="metric-top"><span>Income pattern</span><span class="metric-icon">↗</span></div><strong>Regular</strong><small>● Sample signal</small></div>
     <div class="metric"><div class="metric-top"><span>Savings habit</span><span class="metric-icon">♡</span></div><strong>Growing</strong><small>● Sample signal</small></div>
-    <div class="metric"><div class="metric-top"><span>Review status</span><span class="metric-icon">◷</span></div><strong>Not sent</strong><small style="color:var(--amber)">● Action available</small></div>
+    <div class="metric"><div class="metric-top"><span>Review status</span><span class="metric-icon">◷</span></div><strong id="reviewStatus">Not sent</strong><small id="reviewStatusHint" style="color:var(--amber)">● Action available</small></div>
   </div>
 
   <div class="dashboard-panels">
@@ -204,7 +237,7 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
     </div>
     <div class="panel">
       <div class="panel-heading"><h4>Recent activity</h4><a class="text-link" href="#demo" onclick="showToast('Activity list is illustrative.')">View all</a></div>
-      <div class="activity-list">
+      <div class="activity-list" id="activityList">
         <div class="activity-item"><span class="activity-mark">✓</span><div class="activity-copy"><b>Sample profile created</b><span>Basic profile information</span></div><span class="activity-time">Today</span></div>
         <div class="activity-item"><span class="activity-mark">↗</span><div class="activity-copy"><b>Income pattern added</b><span>Regular sample income</span></div><span class="activity-time">Today</span></div>
         <div class="activity-item"><span class="activity-mark">◷</span><div class="activity-copy"><b>Application not submitted</b><span>Waiting for customer action</span></div><span class="activity-time">—</span></div>
@@ -217,31 +250,60 @@ header{box-shadow:0 5px 25px rgba(50,35,40,.035)}.brand{letter-spacing:-.045em}.
 </div></div>
 
 <div class="tabcontent" id="application"><div class="dash-head"><div><div class="label">Customer workspace</div><h3>Start a sample application</h3></div><span class="tag">Demo form</span></div><p style="font-size:13px;color:var(--muted);line-height:1.6">Try the interface with fictional details. Do not enter real NID, bank, mobile wallet or personal information.</p>
-<form class="apply-form" id="sampleForm"><div class="field"><label>Full name (sample)</label><input required placeholder="e.g. Ayesha Rahman"></div><div class="field"><label>Work type</label><select required><option value="">Choose one</option><option>Small business owner</option><option>Freelancer</option><option>Salaried</option><option>Gig / informal worker</option></select></div><div class="field"><label>Monthly income range</label><select required><option value="">Choose range</option><option>Below ৳15,000</option><option>৳15,000–৳30,000</option><option>৳30,000–৳50,000</option><option>Above ৳50,000</option></select></div><div class="field"><label>Saving frequency</label><select required><option value="">Choose frequency</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option></select></div><div class="field full"><label>What would you like the reviewer to understand?</label><textarea rows="3" placeholder="Add a short sample note..."></textarea></div><div class="form-actions"><button class="btn" type="submit">Preview sample submission →</button><span class="micro">No data is sent or stored.</span></div></form><div class="success" id="formSuccess">✓ Sample application previewed. No information was transmitted.</div><div class="demo-disclaimer">Privacy-first demo: this form runs only in your browser. Do not submit real personal or financial information.</div></div>
+<form class="apply-form" id="sampleForm"><div class="field"><label for="sampleName">Full name (sample)</label><input id="sampleName" name="sampleName" autocomplete="off" required maxlength="60" placeholder="e.g. Ayesha Rahman"></div><div class="field"><label for="sampleWork">Work type</label><select id="sampleWork" name="sampleWork" required><option value="">Choose one</option><option>Small business owner</option><option>Freelancer</option><option>Salaried</option><option>Gig / informal worker</option></select></div><div class="field"><label for="sampleIncome">Monthly income range</label><select id="sampleIncome" name="sampleIncome" required><option value="">Choose range</option><option>Below ৳15,000</option><option>৳15,000–৳30,000</option><option>৳30,000–৳50,000</option><option>Above ৳50,000</option></select></div><div class="field"><label for="sampleSaving">Saving frequency</label><select id="sampleSaving" name="sampleSaving" required><option value="">Choose frequency</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option></select></div><div class="field full"><label for="sampleNote">What would you like the reviewer to understand?</label><textarea id="sampleNote" name="sampleNote" rows="3" maxlength="300" placeholder="Add a short sample note..."></textarea></div><div class="form-actions"><button class="btn" type="submit">Preview sample submission →</button><span class="micro">No data is sent or stored.</span></div></form><div class="success" id="formSuccess" role="status" aria-live="polite">✓ Sample application previewed. No information was transmitted.</div><div class="demo-disclaimer">Privacy-first demo: this form runs only in your browser. Do not submit real personal or financial information.</div></div>
 
 <div class="tabcontent" id="insights"><div class="dash-head"><div><div class="label">Customer workspace</div><h3>Understand your signals</h3></div><span class="tag">Sample insights</span></div><div class="insight-list"><div class="insight"><div class="icon">↗</div><div><b>Income consistency</b><p>Your sample profile shows a regular income pattern. Keeping a simple record may help explain how your earnings change over time.</p></div></div><div class="insight"><div class="icon">♡</div><div><b>Savings behaviour</b><p>Small, consistent savings can help tell a fuller story than a single account balance.</p></div></div><div class="insight"><div class="icon">◷</div><div><b>Build a longer history</b><p>A longer record of financial activity may provide more context for a reviewer.</p></div></div><div class="insight"><div class="icon">◎</div><div><b>Ask for an explanation</b><p>Customers should be able to understand what information is considered and how to correct errors.</p></div></div></div><div class="demo-disclaimer">These are educational sample messages, not personalised financial advice or a prediction of loan approval.</div></div>
 
-<div class="tabcontent" id="officer"><div class="dash-head"><div><div class="label">Institution workspace / Concept</div><h3>Reviewer overview</h3></div><span class="tag">Human review</span></div><div class="stats"><div class="stat"><span>Sample queue</span><strong>08</strong><small>Illustrative</small></div><div class="stat"><span>Awaiting review</span><strong>05</strong><small>Illustrative</small></div><div class="stat"><span>Reviewed today</span><strong>03</strong><small>Illustrative</small></div></div><div class="panel" style="margin-top:15px"><h4>Sample applications</h4><div class="table-wrap"><table class="officer-table"><thead><tr><th>Applicant</th><th>Profile type</th><th>Signals</th><th>Status</th></tr></thead><tbody><tr><td>Ayesha R.</td><td>Small business</td><td>Regular income</td><td><span class="status">Needs review</span></td></tr><tr><td>Rahim K.</td><td>Freelancer</td><td>Growing savings</td><td><span class="status">Needs review</span></td></tr><tr><td>Nusrat J.</td><td>Gig worker</td><td>Short history</td><td><span class="status">Needs review</span></td></tr></tbody></table></div></div><div class="review"><span><b>Decision responsibility</b><br><span style="color:var(--muted)">A qualified officer reviews context and institutional policy.</span></span><span class="tag">Human-led</span></div><div class="demo-disclaimer">This reviewer screen is a static illustration. It does not process applications or approve/reject anyone.</div></div>
+<div class="tabcontent" id="officer"><div class="dash-head"><div><div class="label">Institution workspace / Concept</div><h3>Reviewer overview</h3></div><span class="tag">Human review</span></div><div class="stats"><div class="stat"><span>Sample queue</span><strong>08</strong><small>Illustrative</small></div><div class="stat"><span>Awaiting review</span><strong>05</strong><small>Illustrative</small></div><div class="stat"><span>Reviewed today</span><strong>03</strong><small>Illustrative</small></div></div><div class="panel" style="margin-top:15px"><h4>Sample applications</h4><div class="table-wrap"><table class="officer-table"><thead><tr><th>Applicant</th><th>Profile type</th><th>Signals</th><th>Status</th></tr></thead><tbody id="reviewQueue"><tr><td>Ayesha R.</td><td>Small business</td><td>Regular income</td><td><span class="status">Needs review</span></td></tr><tr><td>Rahim K.</td><td>Freelancer</td><td>Growing savings</td><td><span class="status">Needs review</span></td></tr><tr><td>Nusrat J.</td><td>Gig worker</td><td>Short history</td><td><span class="status">Needs review</span></td></tr></tbody></table></div></div><div class="review"><span><b>Decision responsibility</b><br><span style="color:var(--muted)">A qualified officer reviews context and institutional policy.</span></span><span class="tag">Human-led</span></div><div class="demo-disclaimer">This reviewer screen is a static illustration. It does not process applications or approve/reject anyone.</div></div>
 </div></div></div></section>
 
-<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">08 · Responsible impact</span><h2>Access should grow with transparency and trust.</h2><p>CREBIT is aligned with the ambition of more inclusive economic participation, while recognising that responsible lending requires safeguards, validation and human accountability.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8</strong><p>Decent work and economic growth — supporting better visibility for people whose financial activity may be overlooked.</p></div><div class="impact-box"><strong>Explainable</strong><p>People should be able to understand the signals, challenge inaccurate information and ask questions.</p></div><div class="impact-box"><strong>Human-led</strong><p>No automated approval promise. Final lending decisions remain with authorised institutions and their policies.</p></div></div></div></section>
+<section class="impact" id="impact"><div class="wrap"><div class="section-head"><span class="kicker">09 · Responsible impact</span><h2>Connect financial inclusion to productive enterprise.</h2><p>CREBIT's strongest proposed alignment is UN Sustainable Development Goal 8, target 8.3: support productive activities, entrepreneurship and the growth of micro-, small- and medium-sized enterprises. The contribution is indirect and must be tested through a pilot.</p></div><div class="impact-grid"><div class="impact-box"><strong>SDG 8.3</strong><p>Support productive activities and entrepreneurship by helping small businesses present a clearer, more understandable financial profile.</p><small>Alignment: proposed contribution, not a measured outcome.</small></div><div class="impact-box"><strong>Access</strong><p>Explore whether customers with limited formal credit history can present relevant financial context to authorised institutions.</p><small>Proposed pilot measure: number and share of participating micro/small businesses able to produce a reviewer-ready profile.</small></div><div class="impact-box"><strong>Fair process</strong><p>Improve clarity around information used in a review and preserve human accountability.</p><small>Proposed pilot measures: profile preparation time, user understanding and correction requests resolved.</small></div></div><div class="metric-note" style="background:#3b3237;border-color:#5a4c52;color:#eadcde"><b>Measurement note:</b> These are proposed evaluation metrics, not achieved results or official UN indicator values. Any real-world impact claim will require a defined pilot, baseline and documented evidence.</div></div></section>
 
-<section><div class="wrap"><div class="section-head center"><span class="kicker">09 · Frequently asked</span><h2>Questions, answered.</h2></div><div class="faq"><details><summary>Is this a real credit score?</summary><p>No. The dashboard uses fictional sample values to demonstrate a possible interface. It is not a credit bureau score, eligibility assessment or lending decision.</p></details><details><summary>Does this prototype collect personal data?</summary><p>No. The sample form runs in the browser only. Do not enter real personal, identity, bank or mobile wallet information.</p></details><details><summary>Can CREBIT approve a loan automatically?</summary><p>No. The concept is decision support only. Any real lending decision must follow an institution's policies and an authorised human review process.</p></details><details><summary>Is this connected to banks or mobile financial services?</summary><p>No. This Round 1 prototype has no backend, database, API integration or live financial data connection.</p></details></div></div></section>
+<section><div class="wrap"><div class="section-head center"><span class="kicker">10 · Frequently asked</span><h2>Questions, answered.</h2></div><div class="faq"><details><summary>Is this a real credit score?</summary><p>No. The dashboard uses fictional sample values to demonstrate a possible interface. It is not a credit bureau score, eligibility assessment or lending decision.</p></details><details><summary>Does this prototype collect personal data?</summary><p>No. The sample form runs in the browser only. Do not enter real personal, identity, bank or mobile wallet information.</p></details><details><summary>Can CREBIT approve a loan automatically?</summary><p>No. The concept is decision support only. Any real lending decision must follow an institution's policies and an authorised human review process.</p></details><details><summary>Is this connected to banks or mobile financial services?</summary><p>No. This Round 1 prototype has no backend, database, API integration or live financial data connection.</p></details></div></div></section>
 
 <div class="wrap" style="padding:0 0 72px"><div class="cta"><div><span class="kicker">CREBIT · Aethermind 2026</span><h2>Make every financial story easier to understand.</h2><p>A concept prototype exploring a more inclusive way to present financial readiness.</p></div><a class="btn" href="#demo">Explore the demo ↑</a></div></div>
 </main>
-<footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">C</span> CREBIT</a><p>Static concept prototype for Aethermind 2026. All names, values, queues and examples are fictional. No backend, database, API or AI model is connected.</p></div><div class="footlinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#impact">Impact</a></div></div></footer>
+<footer><div class="wrap foot"><div><a class="brand" href="#home"><span class="logo">C</span> CREBIT</a><p>Static concept prototype for Aethermind 2026. All names, values, queues and examples are fictional. No backend, database, API or AI model is connected.</p></div><div class="footlinks"><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#demo">Prototype</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a></div></div></footer>
 <div class="toast" id="toast">This is a static demo interaction.</div>
 <script>
 const tabButtons=[...document.querySelectorAll('[data-tab]')];
 tabButtons.forEach(btn=>btn.addEventListener('click',()=>{
-  tabButtons.forEach(b=>b.classList.toggle('active',b===btn));
+  tabButtons.forEach(b=>{const selected=b===btn;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});
   document.querySelectorAll('.tabcontent').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
 }));
+// This interaction is intentionally memory-only: it does not use localStorage,
+// cookies, a network request, an API, or a backend.
 document.getElementById('sampleForm').addEventListener('submit',e=>{
   e.preventDefault();
-  document.getElementById('formSuccess').style.display='block';
-  showToast('Sample preview only — nothing was submitted.');
+  const form=e.currentTarget;
+  if(!form.reportValidity()) return;
+  const name=document.getElementById('sampleName').value.trim()||'Demo applicant';
+  const work=document.getElementById('sampleWork').value;
+  const income=document.getElementById('sampleIncome').value;
+  const success=document.getElementById('formSuccess');
+  success.textContent='✓ Sample preview created for '+name+'. It is visible only in this browser session; nothing was transmitted or saved.';
+  success.style.display='block';
+  const status=document.getElementById('reviewStatus');
+  if(status) status.textContent='Demo preview';
+  const hint=document.getElementById('reviewStatusHint');
+  if(hint){hint.textContent='● Local preview only';hint.style.color='var(--green)';}
+  const queue=document.getElementById('reviewQueue');
+  if(queue){
+    const row=document.createElement('tr');
+    [name,work,income].forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.appendChild(cell);});
+    const state=document.createElement('td');state.innerHTML='<span class="status">Demo preview</span>';row.appendChild(state);
+    queue.prepend(row);
+  }
+  const activity=document.getElementById('activityList');
+  if(activity){
+    const item=document.createElement('div');item.className='activity-item';
+    const mark=document.createElement('span');mark.className='activity-mark';mark.textContent='✓';
+    const copy=document.createElement('div');copy.className='activity-copy';
+    const title=document.createElement('b');title.textContent='Sample application previewed';
+    const detail=document.createElement('span');detail.textContent='Local demo only · '+name;
+    copy.append(title,detail);const time=document.createElement('span');time.className='activity-time';time.textContent='Now';item.append(mark,copy,time);activity.prepend(item);
+  }
+  showToast('Demo preview created. No data was sent or saved.');
 });
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
