@@ -11,7 +11,7 @@
  const result=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
  const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function tab(name){$$('.workspace-panel').forEach(p=>p.classList.toggle('active',p.id==='ws-'+name));$$('.workspace-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.ws===name))}
+ function tab(name){$$('.workspace-panel').forEach(p=>p.classList.toggle('active',p.id==='ws-'+name));$('.workspace-tabs button').forEach(b=>{const active=b.dataset.ws===name;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))})}
  $$('.workspace-tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.ws)));
  function renderWallet(){const t=$('#ws-wallet-title'),body=$('#ws-transactions');if(!t||!body)return;t.textContent=wallet+' sample transactions';body.innerHTML=samples[wallet].map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');const r=$('#ws-wallet-result');if(r)r.textContent=wallet+' sample data loaded. These are fictional transactions, not provider records.'}
  $$('.wallet').forEach(b=>b.addEventListener('click',()=>{wallet=b.dataset.wallet;$$('.wallet').forEach(x=>x.classList.toggle('active',x===b));renderWallet()}));
