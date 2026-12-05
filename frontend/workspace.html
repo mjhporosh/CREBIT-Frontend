@@ -1791,76 +1791,48 @@ body.workspace-standalone .cc-relocated .cc-number{color:#23784f!important}
 
 
 <style id="crebit-workspace-toolbar-compact-fix">
+/* Keep the title and back control inside the centered workspace header. */
 body.workspace-standalone .financial-workspace-toolbar{
- box-sizing:border-box!important;
- width:min(1160px,calc(100% - 40px))!important;
- min-height:82px!important;
- margin:0 auto!important;
- padding:16px 22px!important;
- display:flex!important;
- flex-direction:row!important;
- align-items:center!important;
- justify-content:space-between!important;
- gap:20px!important;
- background:#fff!important;
- border:1px solid #e1e9e3!important;
- border-radius:0 0 18px 18px!important;
- box-shadow:0 7px 22px rgba(28,57,40,.055)!important;
+ box-sizing:border-box!important;position:relative!important;inset:auto!important;
+ left:auto!important;right:auto!important;transform:none!important;float:none!important;
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:18px!important;
+ width:calc(100% - 40px)!important;max-width:1160px!important;
+ min-height:82px!important;margin:0 auto!important;padding:16px 22px!important;
+ background:#fff!important;border:1px solid #e1e9e3!important;
+ border-radius:0 0 18px 18px!important;box-shadow:0 7px 22px rgba(28,57,40,.055)!important;
 }
 body.workspace-standalone .financial-workspace-toolbar>div{
- flex:1 1 auto!important;
- min-width:0!important;
- width:auto!important;
- display:flex!important;
- flex-direction:column!important;
- align-items:flex-start!important;
- justify-content:center!important;
- gap:4px!important;
+ position:static!important;inset:auto!important;transform:none!important;float:none!important;
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:4px!important;
 }
 body.workspace-standalone .financial-workspace-toolbar .financial-workspace-eyebrow{
- display:block!important;
- margin:0!important;
- font-size:10px!important;
- line-height:1.3!important;
- letter-spacing:.13em!important;
- color:#23784f!important;
+ display:block!important;margin:0!important;font-size:10px!important;line-height:1.3!important;
+ letter-spacing:.13em!important;color:#23784f!important;
 }
 body.workspace-standalone .financial-workspace-toolbar #financialWorkspaceDialogTitle{
- display:block!important;
- margin:0!important;
- color:#203128!important;
- font-size:21px!important;
- line-height:1.25!important;
- font-weight:800!important;
+ display:block!important;margin:0!important;color:#203128!important;
+ font-size:21px!important;line-height:1.25!important;font-weight:800!important;
  white-space:normal!important;
 }
-body.workspace-standalone .financial-workspace-toolbar .financial-workspace-close{
- flex:0 0 42px!important;
- width:42px!important;
- min-width:42px!important;
- max-width:42px!important;
- height:42px!important;
- min-height:42px!important;
- margin:0 0 0 auto!important;
- padding:0!important;
- display:inline-flex!important;
- align-items:center!important;
- justify-content:center!important;
- border:1px solid #dce7df!important;
- border-radius:12px!important;
- background:#f0f7f2!important;
- color:#216b48!important;
- font-size:25px!important;
- line-height:1!important;
- text-decoration:none!important;
+body.workspace-standalone .financial-workspace-toolbar a.financial-workspace-close{
+ position:static!important;inset:auto!important;top:auto!important;right:auto!important;
+ bottom:auto!important;left:auto!important;transform:none!important;float:none!important;
+ flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;
+ height:42px!important;min-height:42px!important;margin:0 0 0 auto!important;padding:0!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #dce7df!important;border-radius:12px!important;background:#f0f7f2!important;
+ color:#216b48!important;font-size:25px!important;line-height:1!important;text-decoration:none!important;
  box-sizing:border-box!important;
 }
-body.workspace-standalone .financial-workspace-toolbar .financial-workspace-close:hover{
+body.workspace-standalone .financial-workspace-toolbar a.financial-workspace-close:hover{
  background:#e3f1e8!important;border-color:#b8d5c2!important
 }
 @media(max-width:760px){
  body.workspace-standalone .financial-workspace-toolbar{
-  width:calc(100% - 24px)!important;padding:13px 15px!important;min-height:72px!important
+  width:calc(100% - 24px)!important;min-height:72px!important;padding:13px 15px!important;
  }
  body.workspace-standalone .financial-workspace-toolbar #financialWorkspaceDialogTitle{font-size:18px!important}
 }
