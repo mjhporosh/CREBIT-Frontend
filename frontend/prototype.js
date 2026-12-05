@@ -1,150 +1,28 @@
 (() => {
- const root = document.getElementById('financial-workspace');
- if (!root) return;
- const $ = s => root.querySelector(s);
- const $$ = s => [...root.querySelectorAll(s)];
- let demoUser = null;
- let wallet = 'bKash';
-
- const samples = {
-  bKash:[
-   ['Dec 01','Merchant payment','-৳850','Expense'],
-   ['Dec 02','Sample incoming payment','+৳4,500','Income'],
-   ['Dec 03','Mobile recharge','-৳150','Expense'],
-   ['Dec 04','Sample transfer received','+৳2,000','Income']
-  ],
-  Nagad:[
-   ['Dec 01','Sample payment','-৳500','Expense'],
-   ['Dec 02','Sample cash-in','+৳3,000','Income'],
-   ['Dec 03','Utility bill','-৳900','Expense']
-  ],
-  Rocket:[
-   ['Dec 01','Sample transfer','+৳2,500','Income'],
-   ['Dec 02','Sample payment','-৳700','Expense'],
-   ['Dec 04','Sample transfer','+৳1,200','Income']
-  ],
-  Upay:[
-   ['Dec 01','Sample payment','-৳350','Expense'],
-   ['Dec 02','Sample received','+৳1,800','Income'],
-   ['Dec 04','Sample bill','-৳450','Expense']
-  ]
+ const root=document.getElementById('financial-workspace'); if(!root)return;
+ const $=s=>root.querySelector(s), $$=s=>[...root.querySelectorAll(s)];
+ let wallet='bKash';
+ const samples={
+  bKash:[['Dec 01','Merchant payment','-৳850','Expense'],['Dec 02','Sample incoming payment','+৳4,500','Income'],['Dec 03','Mobile recharge','-৳150','Expense'],['Dec 04','Sample transfer received','+৳2,000','Income']],
+  Nagad:[['Dec 01','Sample payment','-৳500','Expense'],['Dec 02','Sample cash-in','+৳3,000','Income'],['Dec 03','Utility bill','-৳900','Expense']],
+  Rocket:[['Dec 01','Sample transfer','+৳2,500','Income'],['Dec 02','Sample payment','-৳700','Expense'],['Dec 04','Sample transfer','+৳1,200','Income']],
+  Upay:[['Dec 01','Sample payment','-৳350','Expense'],['Dec 02','Sample received','+৳1,800','Income'],['Dec 04','Sample bill','-৳450','Expense']]
  };
-
- function showResult(id,html){
-  const el=document.getElementById(id);
-  if(el) el.innerHTML=html;
- }
- function money(n){return '৳'+Number(n||0).toLocaleString('en-BD')}
- function switchTab(name){
-  $$('.workspace-panel').forEach(p=>p.classList.toggle('active',p.id==='ws-'+name));
-  $$('.workspace-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.ws===name));
- }
- $$('.workspace-tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.ws)));
-
- // MFS sample wallet selector.
- function renderWallet(){
-  const rows=samples[wallet];
-  $('#ws-wallet-title').textContent=wallet+' sample transactions';
-  $('#ws-transactions').innerHTML=rows.map(r=>
-   '<tr>'+r.map(v=>'<td>'+escapeHTML(v)+'</td>').join('')+'</tr>'
-  ).join('');
-  $('#ws-wallet-result').textContent=wallet+' sample data loaded. These are fictional transactions, not provider records.';
- }
- $$('.wallet').forEach(b=>b.addEventListener('click',()=>{
-  wallet=b.dataset.wallet;
-  $$('.wallet').forEach(x=>x.classList.toggle('active',x===b));
-  renderWallet();
- }));
- $('#ws-add-transaction').addEventListener('click',()=>{
-  const amount=Number($('#ws-amount').value);
-  const type=$('#ws-type').value;
-  const note=$('#ws-note').value.trim()||'Sample transaction';
-  if(!amount||amount<=0){showResult('ws-wallet-result','Enter a valid positive amount.');return}
-  samples[wallet].unshift(['Today',note,(type==='Income'?'+':'-')+money(amount),type]);
-  renderWallet();
-  showResult('ws-wallet-result','Sample transaction added to this temporary demo session.');
- });
-
- // Transparent illustrative credit readiness calculation, not AI.
- $('#ws-score-form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const income=Number($('#ws-income').value);
-  const expense=Number($('#ws-expense').value);
-  const savings=Number($('#ws-savings').value);
-  const ontime=Number($('#ws-ontime').value);
-  if(income<=0||expense<0||savings<0){showResult('ws-score-result','Please enter valid financial values.');return}
-  const surplus=Math.max(0,income-expense);
-  const affordability=Math.min(35,Math.round(surplus/income*35));
-  const savingPart=Math.min(25,Math.round(savings/income*100));
-  const paymentPart=Math.round(ontime*.4);
-  const score=Math.max(300,Math.min(850,300+affordability*5+Math.min(25,savingPart)+paymentPart*2));
-  const risk=expense>=income?'High':score>=700?'Lower (illustrative)':'Moderate (illustrative)';
-  showResult('ws-score-result',
-   '<div class="score-number">'+score+'</div><b>Illustrative readiness indicator</b><p>Monthly surplus: '+money(surplus)+'</p><p>Sample risk band: '+risk+'</p><small>This is a transparent arithmetic demonstration, not an AI credit score, bureau score, eligibility decision or lending recommendation.</small>');
- });
-
- // Verification demo: filenames are read locally, never uploaded.
- $$('.verification-form').forEach(form=>form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const file=form.querySelector('input[type=file]').files[0];
-  const result=form.querySelector('.verification-result');
-  if(!file){result.textContent='Choose a sample document first.';return}
-  result.textContent='Demo document selected: '+file.name+'. No upload, authenticity check, registry lookup or ownership verification was performed.';
- }));
-
- // Fraud and default risk illustrative examples.
- $('#ws-fraud-run').addEventListener('click',()=>{
-  const amount=Number($('#ws-fraud-amount').value);
-  const count=Number($('#ws-fraud-count').value);
-  if(amount<=0||count<1){showResult('ws-fraud-result','Enter valid sample transaction values.');return}
-  const flags=[];
-  if(amount>=50000) flags.push('Unusually large sample amount');
-  if(count>=8) flags.push('High sample transaction frequency');
-  showResult('ws-fraud-result',flags.length?
-   '<b>Illustrative review flags</b><p>'+flags.join('<br>')+'</p><small>Not a fraud finding. No real transaction was analysed.</small>':
-   '<b>No demo flags triggered.</b><p>This does not establish that a transaction is safe or genuine.</p>');
- });
- $('#ws-default-run').addEventListener('click',()=>{
-  const income=Number($('#ws-default-income').value);
-  const instalment=Number($('#ws-default-instalment').value);
-  if(income<=0||instalment<0){showResult('ws-default-result','Enter valid sample amounts.');return}
-  const ratio=instalment/income*100;
-  const band=ratio>50?'High illustrative burden':ratio>30?'Moderate illustrative burden':'Lower illustrative burden';
-  showResult('ws-default-result','<b>'+band+'</b><p>Sample instalment-to-income ratio: '+ratio.toFixed(1)+'%</p><small>This is a simple ratio demonstration, not a trained default-prediction model.</small>');
- });
- renderWallet();updateAuth();
-
-  // CREBIT MFS wallet brand logos
-  const walletLogos = {
-    bkash: './assets/mfs/bkash.png',
-    nagad: './assets/mfs/nagad.png',
-    rocket: './assets/mfs/rocket.png',
-    upay: './assets/mfs/upay.png'
-  };
-
-  function addWalletLogos() {
-    root.querySelectorAll('.wallet').forEach(card => {
-      const key = (card.dataset.wallet || '').toLowerCase();
-      if (!walletLogos[key]) return;
-
-      const img = document.createElement('img');
-      img.className = 'mfs-brand-logo';
-      img.src = walletLogos[key];
-      const walletName = ({bkash:'bKash',nagad:'Nagad',rocket:'Rocket',upay:'Upay'})[key] || key;
-      img.alt = walletName + ' logo';
-      img.loading = 'lazy';
-      img.onerror = () => { img.style.display = 'none'; };
-
-      const label = document.createElement('span');
-      label.className = 'wallet-name';
-      label.textContent = walletName;
-      card.setAttribute('aria-label', walletName + ' sample wallet');
-      card.setAttribute('title', walletName + ' sample wallet');
-      card.replaceChildren(img, label);
-    });
-  }
-  addWalletLogos();
-
+ const result=(id,html)=>{const e=document.getElementById(id);if(e)e.innerHTML=html};
+ const money=n=>'৳'+Number(n||0).toLocaleString('en-BD');
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function tab(name){$$('.workspace-panel').forEach(p=>p.classList.toggle('active',p.id==='ws-'+name));$$('.workspace-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.ws===name))}
+ $$('.workspace-tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.ws)));
+ function renderWallet(){const t=$('#ws-wallet-title'),body=$('#ws-transactions');if(!t||!body)return;t.textContent=wallet+' sample transactions';body.innerHTML=samples[wallet].map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');const r=$('#ws-wallet-result');if(r)r.textContent=wallet+' sample data loaded. These are fictional transactions, not provider records.'}
+ $$('.wallet').forEach(b=>b.addEventListener('click',()=>{wallet=b.dataset.wallet;$$('.wallet').forEach(x=>x.classList.toggle('active',x===b));renderWallet()}));
+ const add=$('#ws-add-transaction');if(add)add.addEventListener('click',()=>{const amount=Number($('#ws-amount')?.value),type=$('#ws-type')?.value||'Expense',note=$('#ws-note')?.value.trim()||'Sample transaction';if(!amount||amount<=0){result('ws-wallet-result','Enter a valid positive amount.');return}samples[wallet].unshift(['Today',note,(type==='Income'?'+':'-')+money(amount),type]);renderWallet();result('ws-wallet-result','Sample transaction added to this temporary demo session.')});
+ const form=$('#ws-score-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const income=Number($('#ws-income')?.value),expense=Number($('#ws-expense')?.value),savings=Number($('#ws-savings')?.value),ontime=Number($('#ws-ontime')?.value);if(income<=0||expense<0||savings<0){result('ws-score-result','Please enter valid financial values.');return}const surplus=Math.max(0,income-expense),aff=Math.min(35,Math.round(surplus/income*35)),save=Math.min(25,Math.round(savings/income*100)),pay=Math.round(ontime*.4),score=Math.max(300,Math.min(850,300+aff*5+Math.min(25,save)+pay*2)),risk=expense>=income?'High':score>=700?'Lower (illustrative)':'Moderate (illustrative)';result('ws-score-result','<div class="score-number">'+score+'</div><b>Illustrative readiness indicator</b><p>Monthly surplus: '+money(surplus)+'</p><p>Sample risk band: '+risk+'</p><small>This is a transparent arithmetic demonstration, not an AI credit score, bureau score, eligibility decision or lending recommendation.</small>')});
+ $$('.verification-form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const file=f.querySelector('input[type=file]')?.files?.[0],out=f.querySelector('.verification-result');if(out)out.textContent=file?'Demo document selected: '+file.name+'. No upload, authenticity check, registry lookup or ownership verification was performed.':'Choose a sample document first.'}));
+ const fraud=$('#ws-fraud-run');if(fraud)fraud.addEventListener('click',()=>{const amount=Number($('#ws-fraud-amount')?.value),count=Number($('#ws-fraud-count')?.value);if(amount<=0||count<1){result('ws-fraud-result','Enter valid sample transaction values.');return}const flags=[];if(amount>=50000)flags.push('Unusually large sample amount');if(count>=8)flags.push('High sample transaction frequency');result('ws-fraud-result',flags.length?'<b>Illustrative review flags</b><p>'+flags.join('<br>')+'</p><small>Not a fraud finding. No real transaction was analysed.</small>':'<b>No demo flags triggered.</b><p>This does not establish that a transaction is safe or genuine.</p>')});
+ const def=$('#ws-default-run');if(def)def.addEventListener('click',()=>{const income=Number($('#ws-default-income')?.value),inst=Number($('#ws-default-instalment')?.value);if(income<=0||inst<0){result('ws-default-result','Enter valid sample amounts.');return}const ratio=inst/income*100,band=ratio>50?'High illustrative burden':ratio>30?'Moderate illustrative burden':'Lower illustrative burden';result('ws-default-result','<b>'+band+'</b><p>Sample instalment-to-income ratio: '+ratio.toFixed(1)+'%</p><small>This is a simple ratio demonstration, not a trained default-prediction model.</small>')});
+ const logos={bkash:'./assets/mfs/bkash.png',nagad:'./assets/mfs/nagad.png',rocket:'./assets/mfs/rocket.png',upay:'./assets/mfs/upay.png'};
+ $$('.wallet').forEach(card=>{const key=(card.dataset.wallet||'').toLowerCase();if(!logos[key]||card.querySelector('img'))return;const img=document.createElement('img');img.className='mfs-brand-logo';img.src=logos[key];img.alt=key+' logo';img.loading='lazy';img.onerror=()=>img.style.display='none';const label=document.createElement('span');label.className='wallet-name';label.textContent=({bkash:'bKash',nagad:'Nagad',rocket:'Rocket',upay:'Upay'})[key];card.replaceChildren(img,label)});
+ renderWallet();
 })();
 
 /* CREBIT: bilingual correction for complete platform section */
