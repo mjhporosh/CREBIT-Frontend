@@ -1605,7 +1605,9 @@ body.workspace-page footer{display:block!important}
 </style><style id="crebit-workspace-standalone-page">
 /* Dedicated route: render ONLY the workspace, never the landing page. */
 body.workspace-standalone{margin:0!important;background:var(--cr-bg,#f4f8f3)!important}
-body.workspace-standalone> :not(#financialWorkspaceOverlay){display:none!important}
+body.workspace-standalone> :not(main){display:none!important}
+body.workspace-standalone>main{display:block!important;min-height:100vh!important}
+body.workspace-standalone>main> :not(#financialWorkspaceOverlay){display:none!important}
 body.workspace-standalone>#financialWorkspaceOverlay{
  position:relative!important;inset:auto!important;z-index:1!important;
  display:flex!important;align-items:flex-start!important;justify-content:center!important;
