@@ -1635,8 +1635,8 @@ html[lang="bn"] body *:not(svg):not(path) {
 <a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">C</span> CREBIT</a>
-<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a><a href="#demo">Customer Demo</a><a class="mobile-only-nav-link" href="./workspace.html">Financial Workspace</a><a class="mobile-only-nav-link" href="#login">Log In</a><a class="mobile-only-nav-link" href="#register">Create Account</a></nav>
-<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><button class="pill control-pill" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button><a class="pill" href="./workspace.html">Financial Workspace</a><a class="pill nav-auth-link" href="#login">Log In</a><a class="btn small nav-auth-link" href="#register">Create Account</a></div>
+<nav class="navlinks"><a href="#problem">The problem</a><a href="#solution">Solution</a><a href="#business">Business model</a><a href="#validation">Validation</a><a href="#architecture">Architecture</a><a href="#impact">Impact</a><a href="#demo">Customer Demo</a><a href="./workspace.html">Financial Workspace</a><a href="#login">Log In</a><a href="#register">Create Account</a><button class="pill control-pill mobile-menu-control" id="languageToggle" type="button" aria-label="Switch language">বাংলা</button><button class="pill control-pill mobile-menu-control" id="themeToggle" type="button" aria-label="Switch colour theme">☾ Dark</button></nav>
+<div class="navright"><button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">⋮</button></div>
 </div></header>
 
 
@@ -2066,7 +2066,7 @@ function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'sm
 // Mobile navigation
 const navToggle=document.getElementById('navToggle');
 const navLinks=document.querySelector('.navlinks');
-if(navToggle&&navLinks){navToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open));navToggle.textContent=open?'×':'☰';});navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.textContent='☰';}));}
+if(navToggle&&navLinks){navToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');navToggle.setAttribute('aria-expanded',String(open));navToggle.textContent=open?'×':'⋮';});navLinks.querySelectorAll('a,button').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.textContent='☰';}));}
 // Gentle reveal animations, disabled for reduced-motion preferences.
 if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}});},{threshold:.08});document.querySelectorAll('section .section-head,.card,.step,.proof-card,.roadmap-item,.impact-box').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el);});}
 
