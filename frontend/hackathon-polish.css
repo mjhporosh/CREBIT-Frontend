@@ -254,3 +254,19 @@ html[data-theme="dark"] .financial-workspace-toolbar{background:#1b2740;border-c
  .navlinks .mobile-menu-control+*{border-top:0!important}
  .navlinks a{color:var(--ink,#26352c)!important}
 }
+
+
+/* FINAL FIX: account actions must live only inside the main nav/menu */
+.navright .nav-auth-link,
+.navright a[href="#login"],
+.navright a[href="#register"],
+.navright [data-open-financial-workspace]{
+ display:none!important;
+}
+@media(max-width:620px){
+ .navright .nav-toggle{display:inline-grid!important;visibility:visible!important;opacity:1!important}
+ .navright .nav-auth-link,
+ .navright a[href="#login"],
+ .navright a[href="#register"],
+ .navright [data-open-financial-workspace]{display:none!important}
+}
