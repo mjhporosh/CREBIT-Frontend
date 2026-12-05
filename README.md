@@ -2,36 +2,39 @@
 
 CREBIT is a static concept prototype exploring how people with limited formal credit history could present a clearer financial profile to an authorised lender or reviewer.
 
-## Open the prototype
+## Run locally
 
-- Open `frontend/index.html` directly in a browser, or run a local static server:
+```bash
+cd frontend
+python3 -m http.server 5500
+```
 
-  ```bash
-  cd frontend
-  python3 -m http.server 5500
-  ```
+Open `http://localhost:5500`.
 
-  Then visit `http://localhost:5500`.
+## Interactive demo
 
-## What is demonstrated
+The frontend includes a browser-only, fictional workflow:
+- Customer, Officer and Admin demo workspaces with role switching.
+- Customer sample loan application submission.
+- Officer queue with request-more-information and mark-reviewed actions.
+- Admin overview of application statuses and recent demo activity.
+- MFS sample transaction exploration for bKash, Nagad, Rocket and Upay.
+- Illustrative financial-readiness, affordability, fraud-signal and repayment-burden calculators.
+- Light/dark theme and Bangla/English controls.
+- Demo profile, applications, review statuses and added sample transactions persist in this browser using `localStorage`.
 
-- Problem, concept, workflow and intended user segments
-- Partner-led business-model hypothesis and validation plan
-- Proposed technical architecture (not implemented in this Round 1 prototype)
-- Customer dashboard with clearly labelled illustrative indicators
-- Sample application preview flow
-- Reviewer workspace with human-led review framing
-- SDG 8.3 alignment and proposed pilot measures
-- Responsive layout, keyboard-accessible dashboard tabs and mobile navigation
+**Demo access:** use the Customer demo, Officer demo and Admin demo buttons in the interactive workspace. No real password is required. The demo does not store passwords.
 
-## Important scope and privacy notice
+## Scope, privacy and limitations
 
-This is a **static frontend-only prototype**. It does not include a backend, database, API integration, live financial data, or an AI/ML model. All names, records, metrics, and queue entries are fictional examples. The application interaction updates the current browser page only; it does not transmit or persist submitted values. Do not enter real personal, identity, banking, or mobile-wallet information.
+This is a **static frontend-only prototype**. It has no backend, database, API integration, live financial data, credit bureau connection or operational AI/ML model. All names, records, transactions, indicators, queue entries and decisions are fictional examples.
 
-The readiness indicator is illustrative only. It is not a credit score, eligibility assessment, lending offer, or automated decision. Any real lending decision must remain with an authorised institution and its human review process.
+Demo values are stored only in the current browser's local storage on the device used for the demo. They are not transmitted to CREBIT servers. Clearing the browser's site data removes them. Do not enter real identity, password, banking or mobile-wallet information.
 
-Market segments, revenue approach, impact measures, and technical architecture are hypotheses or proposed plans that require validation. No customer interviews, institutional partnerships, adoption results, or impact outcomes are claimed here.
+Readiness and risk indicators are illustrative demonstrations, not credit scores, eligibility assessments, fraud findings, lending offers or automated decisions. Officer actions update only the sample workflow; they do not approve or reject a real loan. Any real lending decision must remain with an authorised institution and its human review process.
 
-## Deployment
+Market segments, revenue approach, impact measures, integrations and technical architecture are hypotheses or proposed plans that require validation. No customer interviews, institutional partnerships, adoption results or impact outcomes are claimed here.
 
-Deploy the repository's `frontend` folder as a static site (for example, on Vercel). No build command is required; the output directory is `.`.
+## Vercel deployment
+
+Deploy the `frontend` directory as the project root. Framework preset: **Other**. Build command: leave empty. Output directory: `.`. No install or build step is required.
