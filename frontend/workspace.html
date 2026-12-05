@@ -1602,7 +1602,29 @@ body.workspace-page .workspace-page-overlay{margin-top:0}
 body.workspace-page .financial-workspace-overlay #financial-workspace{padding-top:36px}
 body.workspace-page footer{display:block!important}
 @media(max-width:760px){body.workspace-page .financial-workspace-toolbar{width:calc(100% - 28px);margin-top:16px}}
-</style></head>
+</style><style id="crebit-workspace-standalone-page">
+/* Dedicated route: render ONLY the workspace, never the landing page. */
+body.workspace-standalone{margin:0!important;background:var(--cr-bg,#f4f8f3)!important}
+body.workspace-standalone> :not(#financialWorkspaceOverlay){display:none!important}
+body.workspace-standalone>#financialWorkspaceOverlay{
+ position:relative!important;inset:auto!important;z-index:1!important;
+ display:flex!important;align-items:flex-start!important;justify-content:center!important;
+ width:100%!important;min-height:100vh!important;height:auto!important;
+ padding:0!important;background:transparent!important;backdrop-filter:none!important;
+}
+body.workspace-standalone>#financialWorkspaceOverlay .financial-workspace-dialog{
+ width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.workspace-standalone .financial-workspace-toolbar{position:sticky!important;top:0!important}
+body.workspace-standalone .financial-workspace-close{font-size:24px!important}
+body.workspace-standalone #financial-workspace{padding-top:24px!important}
+@media(max-width:760px){
+ body.workspace-standalone>#financialWorkspaceOverlay{display:block!important}
+ body.workspace-standalone>#financialWorkspaceOverlay .financial-workspace-dialog{min-height:100vh!important}
+}
+</style>
+</head>
 <body class="workspace-page">
 
 <div id="nature-scene" aria-hidden="true">
