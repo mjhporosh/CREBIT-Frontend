@@ -21,6 +21,11 @@ function addUI(){
  '<section class="crebit-role-view" data-role-view="admin"><div class="crebit-kpis"><article><small>Total applications</small><b id="a-total">0</b></article><article><small>Pending</small><b id="a-pending">0</b></article><article><small>Reviewed</small><b id="a-reviewed">0</b></article></div><div class="crebit-box"><h3>Operations analytics</h3><div id="a-breakdown"></div><h3>Recent activity</h3><div id="a-events"></div></div></section>'+
  '<p class="crebit-privacy">Privacy: demo profiles, applications and sample transactions are stored in localStorage on this device only. Passwords are never stored. Do not enter real NID, banking, wallet or personal information.</p>';
  host.insertBefore(el,host.firstChild);
+ // Keep the hackathon demo first; place the workspace title bar directly
+ // after it and immediately before the Financial Workspace section heading.
+ var toolbar=document.querySelector('.financial-workspace-toolbar');
+ var sectionHead=host.querySelector('.section-head');
+ if(toolbar&&sectionHead)host.insertBefore(toolbar,sectionHead);
 }
 function render(){
  var el=$('#crebit-demo-console');if(!el)return;
